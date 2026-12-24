@@ -10,7 +10,7 @@
       "title": "Kenalan",
       "titleZh": "先开口：介绍自己",
       "aim": "听过前几听后，试着跟读短句、回应一个问题，再自由说一句。不评分，也不用和示例一样。",
-      "sourceEpisodeIds": ["listen-01", "listen-02", "listen-03"],
+      "sourceEpisodeIds": ["listen-01", "listen-02"],
       "optional": true,
       "items": [
         {
@@ -32,8 +32,8 @@
         {
           "id": "sp-03",
           "kind": "shadow",
-          "episodeId": "listen-03",
-          "modelCueId": "c11",
+          "episodeId": "listen-01",
+          "modelCueId": "c04",
           "modelPauseAfterMs": 3000,
           "modelRepeat": 2
         },

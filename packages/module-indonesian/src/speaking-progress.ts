@@ -62,12 +62,21 @@ export class SpeakingProgressService {
     return record;
   }
 
-  async nextEpisode(course: SpeakingCourse): Promise<NextSpeakingEpisode | null> {
+  async nextEpisode(
+    course: SpeakingCourse,
+    availableSourceIds?: ReadonlySet<string>
+  ): Promise<NextSpeakingEpisode | null> {
     const records = await this.list();
     const completed = new Set(records.filter((record) => record.completed).map((record) => record.episodeId));
-    const next = course.episodes.find((episode) => !completed.has(episode.id));
+    const eligible = availableSourceIds
+      ? course.episodes.filter((episode) =>
+          episode.sourceEpisodeIds.every((sourceId) => availableSourceIds.has(sourceId))
+        )
+      : course.episodes;
+    const next = eligible.find((episode) => !completed.has(episode.id));
     if (next) return { episode: next, replay: false };
-    const first = course.episodes[0];
+    if (!course.episodes.every((episode) => completed.has(episode.id))) return null;
+    const first = eligible[0];
     return first ? { episode: first, replay: true } : null;
   }
 }

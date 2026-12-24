@@ -286,6 +286,20 @@ describe('Indonesian learning module', () => {
     expect(await h.runtime.speakingProgress.get('speak-01')).toMatchObject({ completed: true });
     expect((await h.runtime.evidence.list()).length).toBe(0);
     expect((await h.runtime.memory.all()).length).toBe(0);
+
+    // The next group only appears once the listening episodes it reuses are heard.
+    expect(
+      await h.runtime.speakingProgress.nextEpisode(
+        h.runtime.speakingCourse,
+        new Set(['listen-01', 'listen-02'])
+      )
+    ).toBeNull();
+    expect(
+      (await h.runtime.speakingProgress.nextEpisode(
+        h.runtime.speakingCourse,
+        new Set(['listen-01', 'listen-02', 'listen-05', 'listen-06', 'listen-07'])
+      ))?.episode.id
+    ).toBe('speak-02');
   });
 
   it('keeps a completed speaking group complete when replayed', async () => {

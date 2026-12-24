@@ -5,6 +5,7 @@ import {
   type SpeakingEpisode,
   type SpeakingView
 } from '@lifeos/learning';
+import type { ListeningProgressService } from './listening-progress.js';
 import type { SpeakingProgressService } from './speaking-progress.js';
 
 export interface SpeakingActivityData {
@@ -86,7 +87,8 @@ export class SpeakingActivityProvider implements ActivityProvider {
   constructor(
     private readonly course: SpeakingCourse,
     private readonly progress: SpeakingProgressService,
-    private readonly contentVersion: string
+    private readonly contentVersion: string,
+    private readonly listeningProgress?: ListeningProgressService
   ) {}
 
   async start(input: JsonValue | undefined, context: { now: string }): Promise<ActivityTransition> {
@@ -95,7 +97,14 @@ export class SpeakingActivityProvider implements ActivityProvider {
     if (requested) {
       episode = this.course.episodes.find((item) => item.id === requested);
     } else {
-      episode = (await this.progress.nextEpisode(this.course))?.episode;
+      const completedListening = this.listeningProgress
+        ? new Set(
+            (await this.listeningProgress.list())
+              .filter((record) => record.completed)
+              .map((record) => record.episodeId)
+          )
+        : undefined;
+      episode = (await this.progress.nextEpisode(this.course, completedListening))?.episode;
     }
     if (!episode) throw new InvalidSpeakingActionError('Speaking episode not found');
 

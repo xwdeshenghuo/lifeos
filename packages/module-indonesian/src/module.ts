@@ -146,7 +146,8 @@ export function createIndonesianModule(options: CreateIndonesianModuleOptions): 
   const speakingProvider = new SpeakingActivityProvider(
     speakingCourse,
     speakingProgress,
-    INDONESIAN_SPEAKING_VERSION
+    INDONESIAN_SPEAKING_VERSION,
+    listeningProgress
   );
 
   const plan = async (context: ModulePlanContext): Promise<PlanCandidate[]> => {
@@ -248,9 +249,13 @@ export function createIndonesianModule(options: CreateIndonesianModuleOptions): 
       });
     }
 
-    const completedListening = (await listeningProgress.list()).filter((record) => record.completed).length;
-    if (completedListening >= 2) {
-      const nextSpeaking = await speakingProgress.nextEpisode(speakingCourse);
+    const completedListening = new Set(
+      (await listeningProgress.list())
+        .filter((record) => record.completed)
+        .map((record) => record.episodeId)
+    );
+    if (completedListening.size >= 2) {
+      const nextSpeaking = await speakingProgress.nextEpisode(speakingCourse, completedListening);
       if (nextSpeaking) {
         const episode = nextSpeaking.episode;
         candidates.push({
