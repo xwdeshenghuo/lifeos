@@ -3,9 +3,10 @@
 ## 当前状态
 
 - 2026-12-24：已创建独立公开仓库并发布。
-- GitHub Actions workflow run `51584343345` 成功；旧站 `https://xwdeshenghuo.github.io/lifelong-learning/` 仍返回 200，未被覆盖。
-- 当前版本已改为“先听见”：默认听力片、自动连播、暂停/刷新恢复、可选开口、旧读写课程降为可选；本地单元测试、内容测试、无界面流程和 390px 浏览器冒烟均已通过。
-- 公网站点 `https://xwdeshenghuo.github.io/lifeos/` 的音频优先版本需要在本次提交触发 Pages 工作流后做最终复验，结果会补记在本节。
+- 早期版本由 workflow run `51584343345` 发布成功；本次音频优先版本由 run `51595708758` 发布成功。
+- 站点 `https://xwdeshenghuo.github.io/lifeos/` 当前为“先听见”版本：默认听力片、自动连播、暂停/刷新恢复、可选开口、旧读写课程降为可选。
+- 本地及公网站点均用同一套 390px 浏览器冒烟完成验收：默认听、自动连播、暂停/刷新/恢复、可选开口、可选读写、导出并导入到全新浏览器上下文。
+- 旧站 `https://xwdeshenghuo.github.io/lifelong-learning/` 返回 200，未被覆盖；单独访问新站的 `audio/speaking/speak-01/sp-05-prompt.mp3` 也返回 200。
 
 ## 目标
 
