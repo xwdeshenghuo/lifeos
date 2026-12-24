@@ -1,5 +1,13 @@
 # 独立部署
 
+## 当前状态
+
+- 2026-12-24：已创建独立公开仓库并发布。
+- GitHub Actions workflow run `51584343345` 成功。
+- 站点 `https://xwdeshenghuo.github.io/lifeos/` 返回 200。
+- 自动化浏览器验收已在公网站点完成全部 10 课、暂停/刷新/恢复、导出/导入。
+- 旧站 `https://xwdeshenghuo.github.io/lifelong-learning/` 仍返回 200，未被覆盖。
+
 ## 目标
 
 - 仓库：`https://github.com/xwdeshenghuo/lifeos`
