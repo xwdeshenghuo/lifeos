@@ -1,0 +1,751 @@
+{
+  "id": "id-listening-foundations",
+  "language": "id",
+  "version": "0.3.0",
+  "schemaVersion": 1,
+  "coreItems": [
+    { "id": "l1-saya", "idn": "saya", "zh": "我", "note": "礼貌、通用" },
+    { "id": "l1-nama", "idn": "nama", "zh": "名字" },
+    { "id": "l1-dari", "idn": "dari", "zh": "从；来自" },
+    { "id": "l1-mana", "idn": "mana", "zh": "哪里" },
+    { "id": "l1-terima-kasih", "idn": "terima kasih", "zh": "谢谢" },
+    { "id": "l2-maaf", "idn": "maaf", "zh": "对不起；抱歉" },
+    { "id": "l2-ini", "idn": "ini", "zh": "这；这个" },
+    { "id": "l2-itu", "idn": "itu", "zh": "那；那个" },
+    { "id": "l2-apa", "idn": "apa", "zh": "什么" },
+    { "id": "l2-bukan", "idn": "bukan", "zh": "不是" },
+    { "id": "l3-mau", "idn": "mau", "zh": "想；要" },
+    { "id": "l3-ke", "idn": "ke", "zh": "去；到" },
+    { "id": "l3-pasar", "idn": "pasar", "zh": "市场" },
+    { "id": "l3-beli", "idn": "beli", "zh": "买" },
+    { "id": "l4-berapa", "idn": "berapa", "zh": "多少" },
+    { "id": "l4-ribu", "idn": "ribu", "zh": "千" },
+    { "id": "l4-lima", "idn": "lima", "zh": "五" },
+    { "id": "l4-sepuluh", "idn": "sepuluh", "zh": "十" },
+    { "id": "core-dua-puluh", "idn": "dua puluh", "zh": "二十" },
+    { "id": "l5-bisa", "idn": "bisa", "zh": "可以；能" },
+    { "id": "l5-kurang", "idn": "kurang", "zh": "少；减" },
+    { "id": "core-di", "idn": "di", "zh": "在" },
+    { "id": "l7-jam", "idn": "jam", "zh": "点；钟" },
+    { "id": "l10-ada", "idn": "ada", "zh": "有；在" },
+    { "id": "l9-naik", "idn": "naik", "zh": "乘坐；上" },
+    { "id": "l9-taksi", "idn": "taksi", "zh": "出租车" },
+    { "id": "l9-tolong", "idn": "tolong", "zh": "请；帮忙" },
+    { "id": "l9-berhenti", "idn": "berhenti", "zh": "停" },
+    { "id": "l3-tidak", "idn": "tidak", "zh": "不；没有" },
+    { "id": "l10-paspor", "idn": "paspor", "zh": "护照" },
+    { "id": "core-butuh", "idn": "butuh", "zh": "需要" },
+    { "id": "core-sakit", "idn": "sakit", "zh": "生病；疼" },
+    { "id": "core-rumah-sakit", "idn": "rumah sakit", "zh": "医院" },
+    { "id": "core-kehilangan", "idn": "kehilangan", "zh": "丢失；失去" }
+  ],
+  "episodes": [
+    {
+      "id": "listen-01",
+      "number": 1,
+      "title": "Kenalan",
+      "titleZh": "先听见：我、名字、来自",
+      "aim": "只听三样：saya（我）、nama（名字）、dari（来自）。不用看，不用回答。",
+      "sourceLessonId": 1,
+      "newItemIds": ["l1-saya", "l1-nama", "l1-dari"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第一听。今天只听三样：我、名字、来自。不用看，不用回答。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "saya 是‘我’，nama 是‘名字’，dari 是‘来自’。现在只听声音。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Saya Wang.", "zh": "我叫王。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Nama saya Wang.", "zh": "我的名字叫王。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Saya dari Tiongkok.", "zh": "我来自中国。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Saya Sari.", "zh": "我叫萨莉。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Nama saya Sari.", "zh": "我的名字叫萨莉。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Wang dari Tiongkok.", "zh": "王来自中国。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "门口对话",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段门口对话。听不清也没关系，只抓你刚听到的词。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Selamat pagi.", "zh": "早上好。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Selamat pagi. Saya Wang.", "zh": "早上好。我叫王。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Saya Sari. Senang berkenalan.", "zh": "我叫萨莉。很高兴认识你。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Senang berkenalan. Saya dari Tiongkok.", "zh": "很高兴认识你。我来自中国。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Nama saya Sari.", "zh": "我的名字叫萨莉。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c15", "kind": "outro", "lang": "zh", "text": "第一听到这里。你只需要听见这三样。不用记住，也不用回答。想停就停。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-02",
+      "number": 2,
+      "title": "Dari mana?",
+      "titleZh": "先听见：哪里、谢谢、对不起",
+      "aim": "只听三样：mana（哪里）、terima kasih（谢谢）、maaf（对不起）。旧词 saya、nama、dari 会不断回来。",
+      "sourceLessonId": 2,
+      "newItemIds": ["l1-mana", "l1-terima-kasih", "l2-maaf"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第二听。这次听‘哪里、谢谢、对不起’，还有一句‘您从哪里来？’。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "mana 是‘哪里’，terima kasih 是‘谢谢’，maaf 是‘对不起’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Dari mana?", "zh": "从哪里来？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Terima kasih.", "zh": "谢谢。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Maaf.", "zh": "对不起。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Saya dari Tiongkok. Anda dari mana?", "zh": "我来自中国。您从哪里来？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Saya dari Tiongkok. Terima kasih.", "zh": "我来自中国。谢谢。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Maaf, nama saya Wang.", "zh": "对不起，我的名字叫王。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "再见面",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "再听一段门口对话。旧词会回来，不用回答。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Selamat pagi. Nama saya Sari.", "zh": "早上好。我的名字叫萨莉。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Selamat pagi. Nama saya Wang.", "zh": "早上好。我的名字叫王。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Anda dari mana?", "zh": "您从哪里来？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Saya dari Tiongkok.", "zh": "我来自中国。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Maaf, dari mana?", "zh": "对不起，从哪里来？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c15", "kind": "story", "lang": "id", "text": "Saya dari Tiongkok.", "zh": "我来自中国。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c16", "kind": "story", "lang": "id", "text": "Terima kasih.", "zh": "谢谢。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c17", "kind": "outro", "lang": "zh", "text": "第二听到这里。你只需要听见‘哪里、谢谢、对不起’。不用记住，也不用回答。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-03",
+      "number": 3,
+      "title": "Ini apa?",
+      "titleZh": "先听见：这、那、什么",
+      "aim": "只听三样：ini（这）、itu（那）、apa（什么）。旧词 saya、nama、dari 会回来。",
+      "sourceLessonId": 3,
+      "newItemIds": ["l2-ini", "l2-itu", "l2-apa"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第三听。这次只听‘这、那、什么’。钥匙、门禁卡、房间这些场景词，听到就好。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "ini 是‘这’，itu 是‘那’，apa 是‘什么’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Ini kunci.", "zh": "这是钥匙。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Itu kartu akses.", "zh": "那是门禁卡。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Ini apa?", "zh": "这是什么？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Ini kunci. Itu kartu akses.", "zh": "这是钥匙。那是门禁卡。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Itu apa? Itu kartu.", "zh": "那是什么？那是卡。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Ini kamar saya.", "zh": "这是我的房间。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "门口找钥匙",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段短对话。你只需要抓住‘这、那、什么’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Ini apa?", "zh": "这是什么？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Ini kunci.", "zh": "这是钥匙。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Itu apa?", "zh": "那是什么？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Itu kartu akses.", "zh": "那是门禁卡。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Ini kamar saya.", "zh": "这是我的房间。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c15", "kind": "outro", "lang": "zh", "text": "第三听到这里。你只需要听见‘这、那、什么’。不用记住，也不用回答。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-04",
+      "number": 4,
+      "title": "Bukan. Saya mau ke kamar.",
+      "titleZh": "先听见：不是、想、去",
+      "aim": "只听三样：bukan（不是）、mau（想、要）、ke（去、到）。旧词 ini、itu、apa、kunci 会回来。",
+      "sourceLessonId": 4,
+      "newItemIds": ["l2-bukan", "l3-mau", "l3-ke"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第四听。这次听‘不是、想、去’。不用看，不用回答。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "bukan 是‘不是’，mau 是‘想、要’，ke 是‘去、到’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Itu bukan kunci.", "zh": "那不是钥匙。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Saya mau kunci.", "zh": "我想要钥匙。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Saya mau ke kamar.", "zh": "我要去房间。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Ini bukan kunci. Itu kunci.", "zh": "这不是钥匙。那是钥匙。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Saya mau kartu akses.", "zh": "我想要门禁卡。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Bukan. Saya mau ke kamar.", "zh": "不是。我要去房间。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "钥匙与门禁卡",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段小对话。只抓‘不是、想、去’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Ini kunci?", "zh": "这是钥匙吗？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Bukan. Itu kartu akses.", "zh": "不是。那是门禁卡。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Saya mau ke kamar.", "zh": "我要去房间。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Ini kunci kamar.", "zh": "这是房间钥匙。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Terima kasih.", "zh": "谢谢。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c15", "kind": "outro", "lang": "zh", "text": "第四听到这里。你只需要听见‘不是、想、去’。不用记住，也不用回答。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-05",
+      "number": 5,
+      "title": "Ke pasar. Beli sayur.",
+      "titleZh": "先听见：市场、买、多少",
+      "aim": "只听三样：pasar（市场）、beli（买）、berapa（多少）。旧词 saya、mau、ke、ini、itu 会回来。",
+      "sourceLessonId": 5,
+      "newItemIds": ["l3-pasar", "l3-beli", "l4-berapa"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke", "l3-pasar", "l3-beli", "l4-berapa"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第五听。这次听‘市场、买、多少’。价格下一听再听。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "pasar 是‘市场’，beli 是‘买’，berapa 是‘多少’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Saya mau ke pasar.", "zh": "我要去市场。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Saya mau beli sayur.", "zh": "我想买蔬菜。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Sayur berapa?", "zh": "蔬菜多少钱？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Saya mau ke pasar. Saya mau beli sayur.", "zh": "我要去市场。我想买蔬菜。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Ini berapa? Itu berapa?", "zh": "这个多少钱？那个多少钱？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Saya mau beli sayur. Berapa?", "zh": "我想买蔬菜。多少钱？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "市场前",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段市场前的对话。最后的问题，下一听会回答。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Mau ke pasar?", "zh": "要去市场吗？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Ya. Saya mau ke pasar.", "zh": "嗯。我要去市场。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Beli apa?", "zh": "买什么？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Saya mau beli sayur.", "zh": "我想买蔬菜。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Sayur ini berapa?", "zh": "这些蔬菜多少钱？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c15", "kind": "outro", "lang": "zh", "text": "第五听到这里。价格是多少，下一听再听。不用回答。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-06",
+      "number": 6,
+      "title": "Berapa harganya?",
+      "titleZh": "先听见：千、五、十",
+      "aim": "只听三样：ribu（千）、lima（五）、sepuluh（十）。旧词 berapa、air、kecil、besar 会回来。",
+      "sourceLessonId": 6,
+      "newItemIds": ["l4-ribu", "l4-lima", "l4-sepuluh"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke", "l3-pasar", "l3-beli", "l4-berapa", "l4-ribu", "l4-lima", "l4-sepuluh"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第六听。这次听‘千、五、十’，还有一句‘多少钱？’。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "ribu 是‘千’，lima 是‘五’，sepuluh 是‘十’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Air lima ribu.", "zh": "水五千。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Lima ribu.", "zh": "五千。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Sepuluh ribu.", "zh": "一万。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Berapa harganya?", "zh": "多少钱？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Air kecil lima ribu.", "zh": "小瓶水五千。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Air besar sepuluh ribu.", "zh": "大瓶水一万。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "小摊买水",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段小摊对话。只抓价格里的‘千’、‘五’、‘十’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Mau apa?", "zh": "要什么？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Saya mau air.", "zh": "我想要水。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Air kecil?", "zh": "小瓶水？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Ya. Berapa harganya?", "zh": "嗯。多少钱？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Lima ribu.", "zh": "五千。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c15", "kind": "story", "lang": "id", "text": "Air besar?", "zh": "大瓶水呢？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c16", "kind": "story", "lang": "id", "text": "Sepuluh ribu.", "zh": "一万。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c17", "kind": "story", "lang": "id", "text": "Terima kasih.", "zh": "谢谢。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c18", "kind": "outro", "lang": "zh", "text": "第六听到这里。价格不是考试，听懂大意就够。想停就停。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-07",
+      "number": 7,
+      "title": "Dua puluh ribu. Bisa kurang?",
+      "titleZh": "先听见：二十、可以、少",
+      "aim": "只听三样：dua puluh（二十）、bisa（可以）、kurang（少）。旧词 berapa、ribu、mahal 会回来。",
+      "sourceLessonId": 7,
+      "newItemIds": ["core-dua-puluh", "l5-bisa", "l5-kurang"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke", "l3-pasar", "l3-beli", "l4-berapa", "l4-ribu", "l4-lima", "l4-sepuluh", "core-dua-puluh", "l5-bisa", "l5-kurang"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第七听。这次听‘二十、可以、少’，还有一句‘能便宜点吗？’。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "dua puluh 是‘二十’，bisa 是‘可以、能’，kurang 是‘少、减’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Dua puluh ribu.", "zh": "两万。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Bisa.", "zh": "可以。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Bisa kurang?", "zh": "能便宜点吗？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Mangga dua puluh ribu.", "zh": "芒果两万。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Mahal. Bisa kurang?", "zh": "贵。能便宜点吗？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Bisa. Lima belas ribu.", "zh": "可以。一万五。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "市场讲价",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段市场讲价。只抓‘二十、可以、少’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Mangga dua puluh ribu.", "zh": "芒果两万。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Mahal. Bisa kurang?", "zh": "贵。能便宜点吗？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Bisa.", "zh": "可以。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Lima belas ribu?", "zh": "一万五？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Bisa.", "zh": "可以。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c15", "kind": "story", "lang": "id", "text": "Terima kasih.", "zh": "谢谢。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c16", "kind": "outro", "lang": "zh", "text": "第七听到这里。能听懂‘太贵了，可以少一点吗’，就已经够用了。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-08",
+      "number": 8,
+      "title": "Di mana? Jam berapa? Ada?",
+      "titleZh": "先听见：在、点、有",
+      "aim": "只听三样：di（在）、jam（点）、ada（有）。旧词 maaf、terima kasih、kiri、kanan 会回来。",
+      "sourceLessonId": 8,
+      "newItemIds": ["core-di", "l7-jam", "l10-ada"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke", "l3-pasar", "l3-beli", "l4-berapa", "l4-ribu", "l4-lima", "l4-sepuluh", "core-dua-puluh", "l5-bisa", "l5-kurang", "core-di", "l7-jam", "l10-ada"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第八听。这次听‘在、点、有’，还有‘在哪里、几点、有没有’。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "di 是‘在’，jam 是‘点、钟’，ada 是‘有、在’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Di mana toilet?", "zh": "洗手间在哪里？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Jam berapa?", "zh": "几点了？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Ada toilet?", "zh": "有洗手间吗？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Di mana stasiun?", "zh": "车站在哪里？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Stasiun di kanan.", "zh": "车站在右边。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Jam sepuluh.", "zh": "十点。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "问路与时间",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段问路对话。只抓‘在、点、有’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Maaf, di mana toilet?", "zh": "对不起，洗手间在哪里？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Di kiri.", "zh": "在左边。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Terima kasih. Jam berapa?", "zh": "谢谢。几点了？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Jam sepuluh.", "zh": "十点。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Ada stasiun?", "zh": "有车站吗？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c15", "kind": "story", "lang": "id", "text": "Ada. Di kanan.", "zh": "有。在右边。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c16", "kind": "outro", "lang": "zh", "text": "第八听到这里。你只需要听见‘在、点、有’。不用回答。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-09",
+      "number": 9,
+      "title": "Naik apa? Naik taksi.",
+      "titleZh": "先听见：乘坐、出租车、请",
+      "aim": "只听三样：naik（乘坐）、taksi（出租车）、tolong（请、帮忙）。旧词 ke、stasiun、berapa、menit 会回来。",
+      "sourceLessonId": 9,
+      "newItemIds": ["l9-naik", "l9-taksi", "l9-tolong"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke", "l3-pasar", "l3-beli", "l4-berapa", "l4-ribu", "l4-lima", "l4-sepuluh", "core-dua-puluh", "l5-bisa", "l5-kurang", "core-di", "l7-jam", "l10-ada", "l9-naik", "l9-taksi", "l9-tolong"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第九听。这次听‘乘坐、出租车、请’。去车站，坐什么？", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "naik 是‘乘坐、上’，taksi 是‘出租车’，tolong 是‘请、帮忙’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Naik apa?", "zh": "坐什么？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Naik taksi.", "zh": "坐出租车。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Tolong.", "zh": "请；帮忙。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Naik ojek.", "zh": "坐摩的。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Ke stasiun naik apa?", "zh": "去车站坐什么？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Tolong, taksi.", "zh": "请，出租车。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "去车站",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段去车站的对话。只抓‘乘坐、出租车、请’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Ke stasiun naik apa?", "zh": "去车站坐什么？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Naik taksi.", "zh": "坐出租车。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Naik ojek?", "zh": "坐摩的？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Bisa.", "zh": "可以。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Berapa menit?", "zh": "要几分钟？", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c15", "kind": "story", "lang": "id", "text": "Sepuluh menit.", "zh": "十分钟。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c16", "kind": "story", "lang": "id", "text": "Terima kasih.", "zh": "谢谢。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c17", "kind": "outro", "lang": "zh", "text": "第九听到这里。会问‘坐什么’，就已经能走起来了。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-10",
+      "number": 10,
+      "title": "Tolong berhenti. Ada paspor?",
+      "titleZh": "先听见：停、不、护照",
+      "aim": "只听三样：berhenti（停）、tidak（不）、paspor（护照）。旧词 tolong、di、ada、bandara 会回来。",
+      "sourceLessonId": 10,
+      "newItemIds": ["l9-berhenti", "l3-tidak", "l10-paspor"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke", "l3-pasar", "l3-beli", "l4-berapa", "l4-ribu", "l4-lima", "l4-sepuluh", "core-dua-puluh", "l5-bisa", "l5-kurang", "core-di", "l7-jam", "l10-ada", "l9-naik", "l9-taksi", "l9-tolong", "l9-berhenti", "l3-tidak", "l10-paspor"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "第十听。这次听‘停、不、护照’。机场、行李、机票这些词，听到就好。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Three words",
+          "titleZh": "三个核心词",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "berhenti 是‘停’，tidak 是‘不、没有’，paspor 是‘护照’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Tolong berhenti di sini.", "zh": "请在这里停。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Tidak ada.", "zh": "没有。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Ini paspor.", "zh": "这是护照。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c06", "kind": "variation", "lang": "id", "text": "Di mana bandara?", "zh": "机场在哪里？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Ada paspor? Tidak ada.", "zh": "有护照吗？没有。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Ini koper. Itu tiket.", "zh": "这是行李。那是机票。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story",
+          "title": "Story",
+          "titleZh": "到机场",
+          "cues": [
+            { "id": "c09", "kind": "orient", "lang": "zh", "text": "听一段到机场的对话。只抓‘停、不、护照’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c10", "kind": "story", "lang": "id", "text": "Tolong berhenti di sini.", "zh": "请在这里停。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c11", "kind": "story", "lang": "id", "text": "Ini bandara?", "zh": "这是机场吗？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Ya, ini bandara.", "zh": "是的，这是机场。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Ada paspor?", "zh": "有护照吗？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Tidak ada.", "zh": "没有。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c15", "kind": "story", "lang": "id", "text": "Ini koper. Itu tiket.", "zh": "这是行李。那是机票。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c16", "kind": "story", "lang": "id", "text": "Terima kasih.", "zh": "谢谢。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c17", "kind": "outro", "lang": "zh", "text": "第十听到这里。十听的核心词已经反复出现过。你可以停，也可以从第一听再听一遍。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "listen-emergency",
+      "number": 11,
+      "title": "Ada masalah",
+      "titleZh": "应急听：需要帮忙",
+      "aim": "只在真的需要时用。Tolong!、Saya sakit.、Saya butuh bantuan.、Di mana rumah sakit?、Saya kehilangan paspor.",
+      "optional": true,
+      "newItemIds": ["core-butuh", "core-sakit", "core-rumah-sakit", "core-kehilangan"],
+      "coreItemIds": ["l1-saya", "l1-nama", "l1-dari", "l1-mana", "l1-terima-kasih", "l2-maaf", "l2-ini", "l2-itu", "l2-apa", "l2-bukan", "l3-mau", "l3-ke", "l3-pasar", "l3-beli", "l4-berapa", "l4-ribu", "l4-lima", "l4-sepuluh", "core-dua-puluh", "l5-bisa", "l5-kurang", "core-di", "l7-jam", "l10-ada", "l9-naik", "l9-taksi", "l9-tolong", "l9-berhenti", "l3-tidak", "l10-paspor", "core-butuh", "core-sakit", "core-rumah-sakit", "core-kehilangan"],
+      "sections": [
+        {
+          "id": "orient",
+          "title": "Orient",
+          "titleZh": "先听",
+          "cues": [
+            { "id": "c01", "kind": "orient", "lang": "zh", "text": "应急听。只用于真的需要帮忙时。不用现在记住。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Four phrases",
+          "titleZh": "四个应急词块",
+          "cues": [
+            { "id": "c02", "kind": "orient", "lang": "zh", "text": "butuh 是‘需要’，sakit 是‘生病、疼’，rumah sakit 是‘医院’，kehilangan 是‘丢了’。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c03", "kind": "model", "lang": "id", "text": "Saya butuh bantuan.", "zh": "我需要帮助。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c04", "kind": "model", "lang": "id", "text": "Saya sakit.", "zh": "我病了。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c05", "kind": "model", "lang": "id", "text": "Di mana rumah sakit?", "zh": "医院在哪里？", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 },
+            { "id": "c06", "kind": "model", "lang": "id", "text": "Saya kehilangan paspor.", "zh": "我的护照丢了。", "voice": "female", "repeat": 3, "pauseAfterMs": 2000 }
+          ]
+        },
+        {
+          "id": "recycle",
+          "title": "Recycle",
+          "titleZh": "换着听",
+          "cues": [
+            { "id": "c07", "kind": "variation", "lang": "id", "text": "Tolong! Saya butuh bantuan.", "zh": "帮忙！我需要帮助。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c08", "kind": "variation", "lang": "id", "text": "Tolong! Saya sakit.", "zh": "帮忙！我病了。", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c09", "kind": "variation", "lang": "id", "text": "Tolong! Di mana rumah sakit?", "zh": "帮忙！医院在哪里？", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 },
+            { "id": "c10", "kind": "variation", "lang": "id", "text": "Saya kehilangan paspor. Tolong!", "zh": "我的护照丢了。帮忙！", "voice": "female", "repeat": 2, "pauseAfterMs": 1500 }
+          ]
+        },
+        {
+          "id": "story-sick",
+          "title": "Sick",
+          "titleZh": "身体不舒服",
+          "cues": [
+            { "id": "c11", "kind": "orient", "lang": "zh", "text": "先听一段身体不舒服的对话。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c12", "kind": "story", "lang": "id", "text": "Tolong! Saya butuh bantuan.", "zh": "帮忙！我需要帮助。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c13", "kind": "story", "lang": "id", "text": "Ada masalah?", "zh": "有什么问题？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c14", "kind": "story", "lang": "id", "text": "Saya sakit.", "zh": "我病了。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c15", "kind": "story", "lang": "id", "text": "Di mana rumah sakit?", "zh": "医院在哪里？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c16", "kind": "story", "lang": "id", "text": "Saya mau ke rumah sakit.", "zh": "我要去医院。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "story-lost",
+          "title": "Lost passport",
+          "titleZh": "护照丢了",
+          "cues": [
+            { "id": "c17", "kind": "orient", "lang": "zh", "text": "再听一段护照丢了的对话。", "voice": "zh-female", "pauseAfterMs": 800 },
+            { "id": "c18", "kind": "story", "lang": "id", "text": "Tolong! Saya kehilangan paspor.", "zh": "帮忙！我的护照丢了。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c19", "kind": "story", "lang": "id", "text": "Ada paspor?", "zh": "有护照吗？", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c20", "kind": "story", "lang": "id", "text": "Tidak ada.", "zh": "没有。", "voice": "female", "speaker": "Sari", "repeat": 2, "pauseAfterMs": 1200 },
+            { "id": "c21", "kind": "story", "lang": "id", "text": "Maaf.", "zh": "对不起。", "voice": "male", "speaker": "Wang", "repeat": 2, "pauseAfterMs": 1200 }
+          ]
+        },
+        {
+          "id": "outro",
+          "title": "Close",
+          "titleZh": "收束",
+          "cues": [
+            { "id": "c22", "kind": "outro", "lang": "zh", "text": "应急听完了。希望你永远不用真的用上。想停就停。", "voice": "zh-female", "pauseAfterMs": 800 }
+          ]
+        }
+      ]
+    }
+  ]
+}

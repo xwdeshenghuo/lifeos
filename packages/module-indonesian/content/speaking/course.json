@@ -1,0 +1,181 @@
+{
+  "id": "indonesian-speaking",
+  "language": "id",
+  "version": "1",
+  "schemaVersion": 1,
+  "episodes": [
+    {
+      "id": "speak-01",
+      "number": 1,
+      "title": "Kenalan",
+      "titleZh": "先开口：介绍自己",
+      "aim": "听过前几听后，试着跟读短句、回应一个问题，再自由说一句。不评分，也不用和示例一样。",
+      "sourceEpisodeIds": ["listen-01", "listen-02", "listen-03"],
+      "optional": true,
+      "items": [
+        {
+          "id": "sp-01",
+          "kind": "shadow",
+          "episodeId": "listen-01",
+          "modelCueId": "c11",
+          "modelPauseAfterMs": 3000,
+          "modelRepeat": 2
+        },
+        {
+          "id": "sp-02",
+          "kind": "shadow",
+          "episodeId": "listen-02",
+          "modelCueId": "c13",
+          "modelPauseAfterMs": 3000,
+          "modelRepeat": 2
+        },
+        {
+          "id": "sp-03",
+          "kind": "shadow",
+          "episodeId": "listen-03",
+          "modelCueId": "c11",
+          "modelPauseAfterMs": 3000,
+          "modelRepeat": 2
+        },
+        {
+          "id": "sp-04",
+          "kind": "respond",
+          "episodeId": "listen-02",
+          "promptCueId": "c12",
+          "modelCueId": "c13",
+          "promptPauseAfterMs": 4000,
+          "modelPauseAfterMs": 2500
+        },
+        {
+          "id": "sp-05",
+          "kind": "free",
+          "episodeId": "listen-01",
+          "prompt": {
+            "lang": "zh",
+            "text": "在门口遇到新邻居，你想怎么介绍自己？请说一两句，不用和示例一模一样。",
+            "voice": "zh-female"
+          },
+          "modelCueId": "c13",
+          "promptPauseAfterMs": 9000,
+          "modelPauseAfterMs": 2500
+        }
+      ]
+    },
+    {
+      "id": "speak-02",
+      "number": 2,
+      "title": "Di pasar",
+      "titleZh": "在市场开口",
+      "aim": "跟读两个市场短句，回应摊主的问题，再试着自己问一次价。不评分。",
+      "sourceEpisodeIds": ["listen-05", "listen-06", "listen-07"],
+      "optional": true,
+      "items": [
+        {
+          "id": "sp-01",
+          "kind": "shadow",
+          "episodeId": "listen-06",
+          "modelCueId": "c11",
+          "modelPauseAfterMs": 3000,
+          "modelRepeat": 2
+        },
+        {
+          "id": "sp-02",
+          "kind": "shadow",
+          "episodeId": "listen-07",
+          "modelCueId": "c13",
+          "modelPauseAfterMs": 3000,
+          "modelRepeat": 2
+        },
+        {
+          "id": "sp-03",
+          "kind": "respond",
+          "episodeId": "listen-05",
+          "promptCueId": "c12",
+          "modelCueId": "c13",
+          "promptPauseAfterMs": 4000,
+          "modelPauseAfterMs": 2500
+        },
+        {
+          "id": "sp-04",
+          "kind": "respond",
+          "episodeId": "listen-06",
+          "promptCueId": "c10",
+          "modelCueId": "c11",
+          "promptPauseAfterMs": 4000,
+          "modelPauseAfterMs": 2500
+        },
+        {
+          "id": "sp-05",
+          "kind": "free",
+          "episodeId": "listen-07",
+          "prompt": {
+            "lang": "zh",
+            "text": "在市场买水，想还价。请自己说一句，不用和示例一模一样。",
+            "voice": "zh-female"
+          },
+          "modelCueId": "c13",
+          "promptPauseAfterMs": 9000,
+          "modelPauseAfterMs": 2500
+        }
+      ]
+    },
+    {
+      "id": "speak-03",
+      "number": 3,
+      "title": "Ke stasiun",
+      "titleZh": "问路和请人停车",
+      "aim": "跟读问路句，回应机场问题，再试着自己请人停车。不评分。",
+      "sourceEpisodeIds": ["listen-08", "listen-09", "listen-10"],
+      "optional": true,
+      "items": [
+        {
+          "id": "sp-01",
+          "kind": "shadow",
+          "episodeId": "listen-08",
+          "modelCueId": "c10",
+          "modelPauseAfterMs": 3000,
+          "modelRepeat": 2
+        },
+        {
+          "id": "sp-02",
+          "kind": "shadow",
+          "episodeId": "listen-09",
+          "modelCueId": "c10",
+          "modelPauseAfterMs": 3000,
+          "modelRepeat": 2
+        },
+        {
+          "id": "sp-03",
+          "kind": "respond",
+          "episodeId": "listen-09",
+          "promptCueId": "c10",
+          "modelCueId": "c11",
+          "promptPauseAfterMs": 4000,
+          "modelPauseAfterMs": 2500
+        },
+        {
+          "id": "sp-04",
+          "kind": "respond",
+          "episodeId": "listen-10",
+          "promptCueId": "c11",
+          "modelCueId": "c12",
+          "promptPauseAfterMs": 4000,
+          "modelPauseAfterMs": 2500
+        },
+        {
+          "id": "sp-05",
+          "kind": "free",
+          "episodeId": "listen-10",
+          "prompt": {
+            "lang": "zh",
+            "text": "在机场，你想请司机在这里停。请自己说一句，不用和示例一模一样。",
+            "voice": "zh-female"
+          },
+          "modelCueId": "c10",
+          "promptPauseAfterMs": 9000,
+          "modelPauseAfterMs": 2500
+        }
+      ]
+    }
+  ]
+}

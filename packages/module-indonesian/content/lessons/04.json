@@ -3,7 +3,7 @@
   "slug": "berapa-harganya",
   "anchor": "warung",
   "place": "Warung Bu Sri",
-  "placeZh": "布迪阿姨的小卖部",
+  "placeZh": "斯里阿姨的小卖部",
   "title": "Berapa harganya?",
   "titleZh": "多少钱？",
   "subtitle": "数字、量词、问价，和把价格听清楚",
@@ -258,7 +258,7 @@
       "idn": "kecil",
       "zh": "小",
       "kind": "word",
-      "note": "修饰语放在名词后：air kecil = 小瓶水/小份水；kamar kecil = 小房间。",
+      "note": "修饰语放在名词后：air kecil = 小瓶水，kamar ini kecil = 这个房间小。注意 kamar kecil 在口语里常指洗手间。",
       "contexts": [
         { "idn": "Air kecil lima ribu.", "zh": "小瓶水五千。", "scene": "warung" },
         { "idn": "Kamar ini kecil.", "zh": "这个房间很小。", "scene": "kamar" }
@@ -331,8 +331,70 @@
   "lab": {
     "kind": "numbers",
     "title": "Mesin Harga / 价格机",
-    "note": "点数字或输入金额，听印尼语读法。注意：5.000 是 lima ribu，50.000 是 lima puluh ribu，500.000 是 lima ratus ribu。",
-    "frames": []
+    "note": "先拼价格问句，再把“数量 + 量词 + 东西”和“东西 + 价格”拼起来。注意：5.000 是 lima ribu，50.000 是 lima puluh ribu，500.000 是 lima ratus ribu。",
+    "frames": [
+      {
+        "id": "l4-frame-price",
+        "slots": [
+          {
+            "key": "item",
+            "label": "东西",
+            "options": [
+              { "idn": "Air kecil", "zh": "小瓶水" },
+              { "idn": "Air besar", "zh": "大瓶水" }
+            ]
+          },
+          { "key": "q", "label": "问价", "fixed": "berapa harganya?" }
+        ],
+        "zhTemplate": "{item}多少钱？"
+      },
+      {
+        "id": "l4-frame-quantity",
+        "slots": [
+          { "key": "subject", "label": "我", "fixed": "Saya mau" },
+          {
+            "key": "amount",
+            "label": "数量",
+            "options": [
+              { "idn": "satu botol", "zh": "一瓶" },
+              { "idn": "dua botol", "zh": "两瓶" }
+            ]
+          },
+          {
+            "key": "item",
+            "label": "东西",
+            "options": [
+              { "idn": "air kecil", "zh": "小水" },
+              { "idn": "air besar", "zh": "大水" }
+            ]
+          }
+        ],
+        "zhTemplate": "我要{amount}{item}。"
+      },
+      {
+        "id": "l4-frame-numbers",
+        "slots": [
+          {
+            "key": "item",
+            "label": "东西",
+            "options": [
+              { "idn": "Air kecil", "zh": "小瓶水" },
+              { "idn": "Air besar", "zh": "大瓶水" }
+            ]
+          },
+          {
+            "key": "price",
+            "label": "价格",
+            "options": [
+              { "idn": "lima ribu", "zh": "五千" },
+              { "idn": "tujuh ribu", "zh": "七千" },
+              { "idn": "sepuluh ribu", "zh": "一万" }
+            ]
+          }
+        ],
+        "zhTemplate": "{item}{price}。"
+      }
+    ]
   },
   "ear": [
     {

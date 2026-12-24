@@ -15,8 +15,8 @@
     "请司机在车站前面或这里停车"
   ],
   "hook": {
-    "idn": "Ke stasiun naik apa? Sekitar lima belas menit.",
-    "zh": "去车站坐什么？大约十五分钟。"
+    "idn": "Ke stasiun naik apa? Sekitar sepuluh menit.",
+    "zh": "去车站坐什么？大约十分钟。"
   },
   "dialogue": [
     {
@@ -464,7 +464,7 @@
       "itemIds": ["l9-p-duration", "l9-berapa-lama", "l9-taksi"],
       "evidence": "production",
       "prompt": "用印尼语问：坐出租车要多久？",
-      "answer": ["Naik taksi berapa lama?", "Berapa lama naik taksi?"],
+      "answer": ["Naik taksi berapa lama?", "Berapa lama naik taksi?", "Kalau naik taksi berapa lama?", "Kalau taksi, berapa lama?"],
       "audio": "Naik taksi berapa lama?",
       "voice": "female",
       "hint": "Naik taksi + berapa lama?",
@@ -477,7 +477,7 @@
       "evidence": "production",
       "prompt": "把词块排成一句话：去车站坐摩的。",
       "tokens": ["Ke", "stasiun", "naik", "ojek"],
-      "answer": ["Ke stasiun naik ojek."],
+      "answer": ["Ke stasiun naik ojek.", "Naik ojek ke stasiun."],
       "audio": "Ke stasiun naik ojek.",
       "voice": "male",
       "hint": "Ke + 地点 + naik + 交通工具。",
@@ -501,7 +501,7 @@
       "itemIds": ["l9-p-stop", "l9-tolong", "l9-berhenti", "l6-depan"],
       "evidence": "production",
       "prompt": "用印尼语对司机说：请停在车站前面。",
-      "answer": ["Tolong berhenti di depan stasiun."],
+      "answer": ["Tolong berhenti di depan stasiun.", "Tolong berhenti di depan stasiun, ya.", "Berhenti di depan stasiun, ya."],
       "audio": "Tolong berhenti di depan stasiun.",
       "voice": "male",
       "hint": "Tolong + berhenti + di depan stasiun。",
@@ -516,7 +516,7 @@
       "evidence": "transfer",
       "prompt": "换个场景：朋友问你去市场坐什么、要多久。你回答“坐摩的，大约十分钟”。",
       "scenario": "另一个街区",
-      "answer": ["Ke pasar naik ojek. Sekitar sepuluh menit."],
+      "answer": ["Ke pasar naik ojek. Sekitar sepuluh menit.", "Naik ojek ke pasar. Sekitar sepuluh menit.", "Ke pasar naik ojek, sekitar sepuluh menit.", "Naik ojek, sekitar sepuluh menit."],
       "audio": "Ke pasar naik ojek. Sekitar sepuluh menit.",
       "voice": "female",
       "hint": "Ke pasar + naik ojek + Sekitar sepuluh menit。",
@@ -545,7 +545,7 @@
       "gate": true,
       "prompt": "出门条：把词块组成“请停在车站前面。”",
       "tokens": ["Tolong", "berhenti", "di", "depan", "stasiun"],
-      "answer": ["Tolong berhenti di depan stasiun."],
+      "answer": ["Tolong berhenti di depan stasiun.", "Tolong berhenti di depan stasiun, ya.", "Berhenti di depan stasiun, ya."],
       "audio": "Tolong berhenti di depan stasiun.",
       "voice": "male",
       "hint": "Tolong + berhenti + di + depan + stasiun。",
@@ -558,7 +558,7 @@
       "evidence": "production",
       "gate": true,
       "prompt": "出门条：不看选项，写出“坐出租车大约十五分钟。”",
-      "answer": ["Naik taksi sekitar lima belas menit.", "Naik taksi kira-kira lima belas menit."],
+      "answer": ["Naik taksi sekitar lima belas menit.", "Naik taksi kira-kira lima belas menit.", "Naik taksi lima belas menit.", "Sekitar lima belas menit naik taksi."],
       "audio": "Naik taksi sekitar lima belas menit.",
       "voice": "female",
       "hint": "Naik taksi + sekitar + lima belas menit。",

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>印尼语语音方案试听 · Life OS</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --canvas: #f2ede1;
+        --surface: #fffdf8;
+        --ink: #1f2d27;
+        --muted: #6f7a73;
+        --line: #ddd5c4;
+        --accent: #2f5b4a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 30px 18px 60px;
+        color: var(--ink);
+        background: radial-gradient(circle at 8% 0%, rgba(210, 227, 214, 0.8), transparent 42%), var(--canvas);
+        font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.7;
+      }
+      main { width: min(100% - 12px, 760px); margin: 0 auto; }
+      .back { color: var(--accent); font-size: 13px; text-decoration: none; }
+      h1 { margin: 22px 0 8px; font-size: clamp(30px, 7vw, 46px); line-height: 1.15; letter-spacing: -0.03em; }
+      .lead { color: var(--muted); margin: 0 0 26px; }
+      .sentence {
+        margin: 0 0 22px;
+        padding: 18px 20px;
+        border-left: 3px solid var(--accent);
+        border-radius: 0 16px 16px 0;
+        background: #edf4ee;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .sentence small { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; font-weight: 400; }
+      .sample {
+        margin-top: 14px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+      }
+      .sample h2 { margin: 0 0 4px; font-size: 18px; }
+      .sample p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+      audio { width: 100%; }
+      .note { margin-top: 24px; color: var(--muted); font-size: 13px; }
+      code { background: #ece5d5; border-radius: 6px; padding: 1px 6px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="../">← 回到 Life OS</a>
+      <h1>同一句话，三种语音</h1>
+      <p class="lead">请戴耳机试听。这里只比较声音；主课程已经默认使用其中的 Edge 双声线。</p>
+      <p class="sentence">Selamat pagi, Pak. Saya mau air.<small>早上好，先生。我想要水。</small></p>
+
+      <section class="sample">
+        <h2>Edge TTS · 女声</h2>
+        <p><code>id-ID-GadisNeural</code> · 在线生成后保存为静态 MP3</p>
+        <audio controls preload="metadata" src="edge-gadis.mp3"></audio>
+      </section>
+
+      <section class="sample">
+        <h2>Edge TTS · 男声</h2>
+        <p><code>id-ID-ArdiNeural</code> · 在线生成后保存为静态 MP3</p>
+        <audio controls preload="metadata" src="edge-ardi.mp3"></audio>
+      </section>
+
+      <section class="sample">
+        <h2>Piper · 本地离线</h2>
+        <p><code>id_ID-news_tts-medium</code> · 声音和程序都在本地运行</p>
+        <audio controls preload="metadata" src="piper-news-tts.wav"></audio>
+      </section>
+
+      <p class="note">
+        技术侧记录：三份样本都经过了本地 ASR 文本核对；更完整的方案比较、授权说明和已知限制见仓库的
+        <code>docs/11-audio-voice.md</code>。这里不能代替你的实际听感，请在安静环境下试听。
+      </p>
+    </main>
+  </body>
+</html>

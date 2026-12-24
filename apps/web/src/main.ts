@@ -29,11 +29,14 @@ import type {
   TaskResponse
 } from '@lifeos/learning';
 import type { LessonContentView, Lab, LabFrame } from '@lifeos/learning';
+import type { ListeningView } from '@lifeos/learning';
+import { ListeningPlayer } from './listening-player.js';
+import { playLessonAudio, stopLessonAudio } from './lesson-audio.js';
 
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.3.0';
 
 type Screen = 'home' | 'session' | 'data';
-type SessionKind = 'lesson' | 'review';
+type SessionKind = 'lesson' | 'review' | 'listen' | 'speak';
 type CommonTask = LessonTaskView | (ReviewTaskView & { gate: boolean });
 type CommonFeedback = {
   correct: boolean;
@@ -47,6 +50,7 @@ interface SessionState {
   kind: SessionKind;
   lessonView?: LessonSessionView;
   reviewView?: ReviewActivityView;
+  listeningView?: ListeningView;
 }
 
 interface AppState {
@@ -57,6 +61,10 @@ interface AppState {
   stats: {
     completed: number;
     totalLessons: number;
+    listeningCompleted: number;
+    listeningTotal: number;
+    speakingCompleted: number;
+    speakingTotal: number;
     evidence: number;
     memory: number;
     due: number;
@@ -69,6 +77,7 @@ interface AppState {
   hintShown: boolean;
   hintUsed: boolean;
   showAudioText: boolean;
+  showListenText: boolean;
   taskStartedAt: number;
   labValues: Record<string, number>;
   error: string;
@@ -87,6 +96,8 @@ let ctx: {
   store: DexieDocumentStore | LocalStorageDocumentStore;
 } | null = null;
 
+let listenPlayer: ListeningPlayer | null = null;
+
 const state: AppState = {
   screen: 'home',
   energy: 'low',
@@ -95,6 +106,10 @@ const state: AppState = {
   stats: {
     completed: 0,
     totalLessons: 0,
+    listeningCompleted: 0,
+    listeningTotal: 0,
+    speakingCompleted: 0,
+    speakingTotal: 0,
     evidence: 0,
     memory: 0,
     due: 0,
@@ -107,6 +122,7 @@ const state: AppState = {
   hintShown: false,
   hintUsed: false,
   showAudioText: false,
+  showListenText: false,
   taskStartedAt: 0,
   labValues: {},
   error: '',
@@ -169,6 +185,14 @@ async function boot(): Promise<void> {
   const bundle = new BundleService(store, clock, modules, APP_VERSION);
 
   ctx = { runtime, sessions, planner, bundle, store };
+  listenPlayer = new ListeningPlayer({
+    onAdvance: () => advanceAudio(),
+    onChange: () => {
+      if (state.screen === 'session' && (state.session?.kind === 'listen' || state.session?.kind === 'speak')) {
+        render();
+      }
+    }
+  });
   state.storageMode = mode;
   await refreshHome();
   render();
@@ -176,8 +200,10 @@ async function boot(): Promise<void> {
 
 async function loadStats(): Promise<void> {
   if (!ctx) return;
-  const [progress, evidence, memory, due, active] = await Promise.all([
+  const [progress, listeningProgress, speakingProgress, evidence, memory, due, active] = await Promise.all([
     ctx.runtime.progress.list(),
+    ctx.runtime.listeningProgress.list(),
+    ctx.runtime.speakingProgress.list(),
     ctx.runtime.evidence.list(),
     ctx.runtime.memory.all(),
     ctx.runtime.reviewProvider.preview(systemClock.now(), 20),
@@ -186,6 +212,10 @@ async function loadStats(): Promise<void> {
   state.stats = {
     completed: progress.length,
     totalLessons: ctx.runtime.catalog.listLessons().length,
+    listeningCompleted: listeningProgress.filter((record) => record.completed).length,
+    listeningTotal: ctx.runtime.listeningCourse.episodes.length,
+    speakingCompleted: speakingProgress.filter((record) => record.completed).length,
+    speakingTotal: ctx.runtime.speakingCourse.episodes.length,
     evidence: evidence.length,
     memory: memory.length,
     due: due.length,
@@ -199,15 +229,42 @@ async function refreshHome(): Promise<void> {
   await loadStats();
 }
 
+function sessionKindFor(activityType: PlanCandidate['activityType']): SessionKind {
+  if (activityType === 'review') return 'review';
+  if (activityType === 'listen') return 'listen';
+  if (activityType === 'speak') return 'speak';
+  return 'lesson';
+}
+
+function syncListeningPlayer(autoPlay?: boolean): void {
+  if (!listenPlayer) return;
+  const view =
+    state.session?.kind === 'listen' || state.session?.kind === 'speak'
+      ? state.session.listeningView
+      : undefined;
+  if (!view) return;
+  if (view.completed || !view.cue) {
+    listenPlayer.setCue(null, false);
+    return;
+  }
+  listenPlayer.setCue(view.cue, autoPlay);
+}
+
 function openSession(snapshot: ActivitySnapshot, kind: SessionKind): void {
   if (!ctx) return;
   const session: SessionState = { snapshot, kind };
   if (kind === 'lesson') session.lessonView = ctx.runtime.lessonProvider.view(snapshot.data);
-  else session.reviewView = ctx.runtime.reviewProvider.view(snapshot.data);
+  else if (kind === 'review') session.reviewView = ctx.runtime.reviewProvider.view(snapshot.data);
+  else if (kind === 'speak') session.listeningView = ctx.runtime.speakingProvider.view(snapshot.data);
+  else session.listeningView = ctx.runtime.listeningProvider.view(snapshot.data);
   state.session = session;
   state.screen = 'session';
   state.error = '';
   state.notice = '';
+  if (kind === 'listen' || kind === 'speak') {
+    state.showListenText = false;
+    syncListeningPlayer(true);
+  }
   syncTaskUi(true);
 }
 
@@ -216,8 +273,14 @@ function setSnapshot(snapshot: ActivitySnapshot): void {
   state.session.snapshot = snapshot;
   if (state.session.kind === 'lesson') {
     state.session.lessonView = ctx.runtime.lessonProvider.view(snapshot.data);
-  } else {
+  } else if (state.session.kind === 'review') {
     state.session.reviewView = ctx.runtime.reviewProvider.view(snapshot.data);
+  } else if (state.session.kind === 'speak') {
+    state.session.listeningView = ctx.runtime.speakingProvider.view(snapshot.data);
+    syncListeningPlayer();
+  } else {
+    state.session.listeningView = ctx.runtime.listeningProvider.view(snapshot.data);
+    syncListeningPlayer();
   }
   syncTaskUi();
 }
@@ -240,6 +303,9 @@ function currentFeedback(): CommonFeedback | null {
 function isCompleted(): boolean {
   if (!state.session) return false;
   if (state.session.kind === 'lesson') return state.session.lessonView?.completed ?? false;
+  if (state.session.kind === 'listen' || state.session.kind === 'speak') {
+    return state.session.listeningView?.completed ?? false;
+  }
   return state.session.reviewView?.completed ?? false;
 }
 
@@ -262,7 +328,27 @@ async function startCandidate(candidate: PlanCandidate): Promise<void> {
   if (!ctx) return;
   if (candidate.sessionId) {
     const snapshot = await ctx.sessions.resume(candidate.sessionId);
-    openSession(snapshot, candidate.activityType === 'review' ? 'review' : 'lesson');
+    openSession(snapshot, sessionKindFor(candidate.activityType));
+    return;
+  }
+  if (candidate.activityType === 'listen') {
+    const input = candidate.input as { episodeId?: string } | undefined;
+    const snapshot = await ctx.sessions.start({
+      moduleId: INDONESIAN_MODULE_ID,
+      activityType: 'listen',
+      input: input?.episodeId ? { episodeId: input.episodeId } : undefined
+    });
+    openSession(snapshot, 'listen');
+    return;
+  }
+  if (candidate.activityType === 'speak') {
+    const input = candidate.input as { episodeId?: string } | undefined;
+    const snapshot = await ctx.sessions.start({
+      moduleId: INDONESIAN_MODULE_ID,
+      activityType: 'speak',
+      input: input?.episodeId ? { episodeId: input.episodeId } : undefined
+    });
+    openSession(snapshot, 'speak');
     return;
   }
   if (candidate.activityType === 'review') {
@@ -310,9 +396,37 @@ async function dispatchSession(action: { type: 'advance' | 'skip' | 'retry' }): 
   setSnapshot(snapshot);
 }
 
+async function advanceAudio(): Promise<void> {
+  if (!ctx || !state.session) return;
+  if (state.session.kind !== 'listen' && state.session.kind !== 'speak') return;
+  try {
+    const snapshot = await ctx.sessions.dispatch(state.session.snapshot.id, { type: 'advance' });
+    setSnapshot(snapshot);
+  } catch (error) {
+    state.error = error instanceof Error ? error.message : String(error);
+    render();
+  }
+}
+
+async function replayAudioEpisode(): Promise<void> {
+  if (!ctx || !state.session) return;
+  const episodeId = state.session.listeningView?.episodeId;
+  if (!episodeId) return;
+  const kind = state.session.kind;
+  const activityType = kind === 'speak' ? 'speak' : 'listen';
+  const snapshot = await ctx.sessions.start({
+    moduleId: INDONESIAN_MODULE_ID,
+    activityType,
+    input: { episodeId }
+  });
+  openSession(snapshot, kind === 'speak' ? 'speak' : 'listen');
+}
+
 async function pauseSession(): Promise<void> {
   state.session = null;
   state.screen = 'home';
+  listenPlayer?.stop();
+  stopLessonAudio();
   state.notice = '已经停在这里。想回来时，今天页会给你一个继续的入口。';
   await refreshHome();
 }
@@ -323,6 +437,8 @@ async function discardSession(): Promise<void> {
   await ctx.sessions.discard(state.session.snapshot.id);
   state.session = null;
   state.screen = 'home';
+  listenPlayer?.stop();
+  stopLessonAudio();
   state.notice = '本次已经丢弃，没有产生债务。';
   await refreshHome();
 }
@@ -334,6 +450,8 @@ async function goHome(): Promise<void> {
   }
   state.session = null;
   state.screen = 'home';
+  listenPlayer?.stop();
+  stopLessonAudio();
   state.notice = '';
   await refreshHome();
 }
@@ -361,21 +479,23 @@ async function run(action: () => Promise<void>): Promise<void> {
   }
 }
 
-function speak(text: string): void {
-  if (!('speechSynthesis' in window) || !text.trim()) return;
+function speak(text: string, voice: 'female' | 'male' = 'female'): void {
+  if (!text.trim()) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (playLessonAudio(text, voice)) return;
+  if (!('speechSynthesis' in window)) return;
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'id-ID';
   utterance.rate = 0.92;
-  const voice = window.speechSynthesis
+  const browserVoice = window.speechSynthesis
     .getVoices()
     .find((candidate) => candidate.lang.toLowerCase().startsWith('id'));
-  if (voice) utterance.voice = voice;
-  window.speechSynthesis.cancel();
+  if (browserVoice) utterance.voice = browserVoice;
   window.speechSynthesis.speak(utterance);
 }
 
-function speakButton(text: string, label = '听'): string {
-  return `<button class="speak-btn" type="button" data-action="speak" data-text="${esc(text)}" aria-label="朗读：${esc(text)}">${label}</button>`;
+function speakButton(text: string, label = '听', voice: 'female' | 'male' = 'female'): string {
+  return `<button class="speak-btn" type="button" data-action="speak" data-text="${esc(text)}" data-voice="${voice}" aria-label="朗读：${esc(text)}">${label}</button>`;
 }
 
 function typeLabel(type: CommonTask['type']): string {
@@ -395,6 +515,8 @@ function typeLabel(type: CommonTask['type']): string {
 }
 
 function candidateLabel(candidate: PlanCandidate): string {
+  if (candidate.kind === 'listen') return candidate.sessionId ? '继续听' : '开始听';
+  if (candidate.kind === 'speak') return candidate.sessionId ? '继续开口' : '开始开口';
   if (candidate.sessionId) return '继续这一小步';
   if (candidate.kind === 'review') return '开始复习';
   if (candidate.kind === 'lesson') return '开始这一课';
@@ -428,12 +550,14 @@ function renderHome(): string {
   const planBody = primary
     ? `
       <div class="plan-card" data-testid="plan-card">
-        <div class="plan-kicker">给你的建议</div>
+        <div class="plan-kicker">${primary.kind === 'listen' ? '今天先听' : primary.kind === 'speak' ? '想开口时' : '给你的建议'}</div>
         <h2 class="plan-title">${esc(primary.title)}</h2>
         <p class="plan-reason">${esc(primary.reason)}</p>
         <div class="plan-meta">
           <span>约 ${esc(formatMinutes(primary.minutes))}</span>
           <span>力气 ${primary.effort}/5</span>
+          ${primary.kind === 'listen' || primary.kind === 'speak' ? '<span>不用看屏幕</span>' : ''}
+          ${primary.kind === 'speak' ? '<span>不评分</span>' : ''}
           ${primary.sessionId ? '<span>上次停在这里</span>' : ''}
         </div>
         <button class="primary-action" type="button" data-action="start-candidate" data-candidate="primary" data-testid="start-primary">
@@ -452,7 +576,7 @@ function renderHome(): string {
   const alternativeHtml = alternatives.length > 0
     ? `
       <div class="alternatives">
-        <p class="section-label">也可以只做这一小步</p>
+        <p class="section-label">其他可选 · 不做也没关系</p>
         ${alternatives
           .map(
             (candidate, index) => `
@@ -472,8 +596,8 @@ function renderHome(): string {
       ${state.error ? `<div class="error-banner" role="alert">${esc(state.error)}</div>` : ''}
       <section class="hero">
         <p class="eyebrow">今天 · ${esc(todayLabel())}</p>
-        <h1>只做眼前这一小步</h1>
-        <p class="hero-copy">不用清空待办，也不用先有状态。计划只在你需要时出现，离开不会变成任务债。</p>
+        <h1>戴上耳机，听一小段</h1>
+        <p class="hero-copy">不用看，不用回答。躺着、闭眼也可以。想停就停，位置会留在原处，不会变成任务债。</p>
       </section>
       <section class="energy-picker" aria-label="现在的力气">
         <span class="section-label">现在有多少力气</span>
@@ -492,9 +616,9 @@ function renderHome(): string {
       ${planBody}
       ${alternativeHtml}
       <section class="stats-grid" aria-label="进度">
-        <div class="stat"><strong>${state.stats.completed}/${state.stats.totalLessons}</strong><span>完成课程</span></div>
-        <div class="stat"><strong>${state.stats.due}</strong><span>到期复习</span></div>
-        <div class="stat"><strong>${state.stats.evidence}</strong><span>学习证据</span></div>
+        <div class="stat"><strong>${state.stats.listeningCompleted}/${state.stats.listeningTotal}</strong><span>听完（可以重复）</span></div>
+        <div class="stat"><strong>${state.stats.completed}/${state.stats.totalLessons}</strong><span>可选读写课程</span></div>
+        <div class="stat"><strong>${state.stats.due}</strong><span>可选到期词句</span></div>
       </section>
       <p class="footnote">不记连续天数，不追任务债。休息不是失败。</p>
     </main>
@@ -507,7 +631,7 @@ function renderDialogue(content: LessonContentView): string {
       (line) => `
         <div class="dialogue-line">
           <div class="dialogue-speaker">${esc(line.speaker)} <span>${esc(line.role)}</span></div>
-          <div class="dialogue-idn">${esc(line.idn)} ${speakButton(line.idn)}</div>
+          <div class="dialogue-idn">${esc(line.idn)} ${speakButton(line.idn, '听', line.voice)}</div>
           <div class="dialogue-zh">${esc(line.zh)}</div>
         </div>
       `
@@ -520,7 +644,7 @@ function renderReference(content: LessonContentView): string {
     .map(
       (item) => `
         <div class="vocab-row">
-          <div class="vocab-main"><strong>${esc(item.idn)}</strong><span>${esc(item.zh)}</span></div>
+          <div class="vocab-main"><strong>${esc(item.idn)}</strong> ${speakButton(item.idn)}<span>${esc(item.zh)}</span></div>
           ${item.note ? `<small>${esc(item.note)}</small>` : ''}
         </div>
       `
@@ -538,7 +662,7 @@ function renderReference(content: LessonContentView): string {
             .map(
               (example) => `
                 <div class="pattern-example">
-                  <span>${esc(example.idn)}</span>
+                  <span>${esc(example.idn)} ${speakButton(example.idn)}</span>
                   <small>${esc(example.zh)}</small>
                 </div>
               `
@@ -577,9 +701,9 @@ function renderExtraNotes(content: LessonContentView): string {
           .map(
             (form) => `
               <div class="family-form">
-                <div><strong>${esc(form.form)}</strong><span>${esc(form.zh)}</span></div>
+                <div><strong>${esc(form.form)}</strong> ${speakButton(form.form)}<span>${esc(form.zh)}</span></div>
                 <small>${esc(form.process)}</small>
-                <p>${esc(form.example)} <span>${esc(form.exampleZh)}</span></p>
+                <p>${esc(form.example)} ${speakButton(form.example)} <span>${esc(form.exampleZh)}</span></p>
               </div>
             `
           )
@@ -596,7 +720,7 @@ function renderExtraNotes(content: LessonContentView): string {
             (variant) => `
               <div class="variant-row">
                 <div><strong>${esc(variant.label)}</strong> <span>${esc(variant.zh)}</span></div>
-                <p>${esc(variant.text)}</p>
+                <p>${esc(variant.text)} ${speakButton(variant.text)}</p>
                 <small>${esc(variant.note)}</small>
               </div>
             `
@@ -635,7 +759,7 @@ function renderExtraNotes(content: LessonContentView): string {
             (point) => `
               <div class="variant-row">
                 <div><strong>${esc(point.spell)}</strong> <span>${esc(point.sound)}</span></div>
-                <p>${esc(point.example)} <span>${esc(point.zh)}</span></p>
+                <p>${esc(point.example)} ${speakButton(point.example)} <span>${esc(point.zh)}</span></p>
                 <small>${esc(point.note)}</small>
               </div>
             `
@@ -853,7 +977,7 @@ function renderTask(task: CommonTask, feedback: CommonFeedback | null, canSkip: 
   const audio = task.audio
     ? `
       <div class="audio-row">
-        ${speakButton(task.audio, '播放')}
+        ${speakButton(task.audio, '播放', task.voice)}
         <button class="text-btn" type="button" data-action="toggle-audio-text">${state.showAudioText ? '收起文本' : '看文本'}</button>
         ${state.showAudioText ? `<span class="audio-text">${esc(task.audio)}</span>` : ''}
       </div>
@@ -932,9 +1056,90 @@ function renderFeedback(feedback: CommonFeedback, gate: boolean): string {
   `;
 }
 
+function renderListening(): string {
+  const session = state.session;
+  if (!session?.listeningView) return '';
+  const view = session.listeningView;
+  const cue = view.cue;
+  const player = listenPlayer?.getState();
+  const episodeNumber = view.episodeIndex + 1;
+  const playerError = player?.error ?? '';
+  const isSpeaking = session.kind === 'speak';
+
+  if (view.completed || !cue) {
+    return `
+      <main class="session listening-session" data-testid="listen-complete" data-kind="${session.kind}">
+        ${state.error ? `<div class="error-banner" role="alert">${esc(state.error)}</div>` : ''}
+        <div class="listen-complete">
+          <p class="eyebrow">第 ${episodeNumber} ${isSpeaking ? '组' : '听'} · ${esc(view.titleZh)}</p>
+          <h1>${isSpeaking ? '今天开口到这里' : '今天听到了这里'}</h1>
+          <p>${isSpeaking ? '没有评分，也没有对错。想再说一遍就再来，不想说就去休息。' : '不需要答题，也不需要打卡。想再听一遍就再听，不想听就去休息。'}</p>
+          <div class="listen-complete-actions">
+            <button class="primary-action" type="button" data-action="listen-replay-episode">${isSpeaking ? '再开口一遍' : '再听一遍'}</button>
+            <button class="secondary-action" type="button" data-action="go-home">回到今天</button>
+          </div>
+        </div>
+      </main>
+    `;
+  }
+
+  const textBlock = state.showListenText
+    ? `
+      <div class="listen-text" data-testid="listen-text">
+        ${cue.speaker ? `<div class="listen-speaker">${esc(cue.speaker)}</div>` : ''}
+        <p class="${cue.lang === 'zh' ? 'listen-zh' : 'listen-idn'}">${esc(cue.text)}</p>
+        ${cue.lang === 'id' && cue.zh ? `<p class="listen-zh">${esc(cue.zh)}</p>` : ''}
+      </div>
+    `
+    : `<p class="listen-hint">文字收着。${isSpeaking ? '先听，再照着说；想核对时再点开。' : '听不清就重听，想核对时再点开。'}</p>`;
+
+  return `
+    <main class="session listening-session" data-testid="listen-screen" data-kind="${session.kind}">
+      ${state.error ? `<div class="error-banner" role="alert">${esc(state.error)}</div>` : ''}
+      ${playerError ? `<div class="error-banner" role="alert">${esc(playerError)}</div>` : ''}
+      <div class="session-top">
+        <button class="back-btn" type="button" data-action="pause">先到这里</button>
+        <span class="session-kind">${isSpeaking ? '可选开口' : view.optional ? '应急听' : '躺着听'}</span>
+      </div>
+      <div class="listen-heading">
+        <p class="eyebrow">第 ${episodeNumber} ${isSpeaking ? '组' : '听'} · 共 ${view.episodeTotal} ${isSpeaking ? '组' : '听'}</p>
+        <h1>${esc(view.title)}</h1>
+        <p class="title-zh">${esc(view.titleZh)}</p>
+        <p class="listen-aim">${esc(view.aim)}</p>
+      </div>
+      <div class="listen-now">
+        <div class="progress-row">
+          <span>${esc(cue.sectionTitleZh)}</span>
+          <span>第 ${cue.index + 1} / ${view.cueTotal} ${isSpeaking ? '步' : '段'}</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${view.cueTotal > 0 ? Math.round((view.playedCues / view.cueTotal) * 100) : 0}">
+          <div class="progress-fill" style="width: ${view.cueTotal > 0 ? Math.round((view.playedCues / view.cueTotal) * 100) : 0}%"></div>
+        </div>
+        <p class="listen-live">${player?.autoPlay ? '正在播放' : '已暂停'}。${isSpeaking ? '听到提示后，在停顿里开口；不评分。' : '不用看，不用回答。'}</p>
+      </div>
+      <div class="listen-controls">
+        <button class="primary-action listen-toggle" type="button" data-action="listen-toggle" data-testid="listen-play">
+          ${player?.autoPlay ? '暂停' : '播放'}
+        </button>
+        <button class="secondary-action" type="button" data-action="listen-replay">重听这段</button>
+        <button class="secondary-action" type="button" data-action="listen-next" data-testid="listen-next">下一段</button>
+      </div>
+      <div class="listen-text-toggle">
+        <button class="text-btn" type="button" data-action="listen-text-toggle">${state.showListenText ? '收起文字' : '看文字'}</button>
+      </div>
+      ${textBlock}
+      <p class="listen-note">${isSpeaking ? '可以在停顿里说，也可以只听。想停就停，位置会留在这一步。' : '不用回答，不用记住。想停就停，位置会留在这一段。'}</p>
+      <div class="session-footer">
+        <button class="text-btn" type="button" data-action="discard">丢弃本次</button>
+      </div>
+    </main>
+  `;
+}
+
 function renderSession(): string {
   if (!state.session) return '';
   const session = state.session;
+  if (session.kind === 'listen' || session.kind === 'speak') return renderListening();
   if (isCompleted()) {
     const title = session.kind === 'lesson' ? session.lessonView?.titleZh ?? '这一课' : '到期复习';
     return `
@@ -964,7 +1169,7 @@ function renderSession(): string {
   const heading = session.kind === 'lesson'
     ? `
       <p class="eyebrow">${esc(lessonView?.place ?? '场景')} · ${esc(lessonView?.placeZh ?? '')}</p>
-      <h1>${esc(lessonView?.title ?? '课程')}</h1>
+      <h1>${esc(lessonView?.title ?? '课程')} ${session.kind === 'lesson' ? speakButton(lessonView?.title ?? '', '听') : ''}</h1>
       <p class="title-zh">${esc(lessonView?.titleZh ?? '')}</p>
     `
     : `
@@ -1023,6 +1228,8 @@ function renderData(): string {
       </section>
       <section class="data-card">
         <div class="data-row"><span>存储方式</span><strong>${esc(state.storageMode)}</strong></div>
+        <div class="data-row"><span>听完的听</span><strong>${state.stats.listeningCompleted}/${state.stats.listeningTotal}</strong></div>
+        <div class="data-row"><span>开口过的组（可选）</span><strong>${state.stats.speakingCompleted}/${state.stats.speakingTotal}</strong></div>
         <div class="data-row"><span>完成课程</span><strong>${state.stats.completed}/${state.stats.totalLessons}</strong></div>
         <div class="data-row"><span>学习证据</span><strong>${state.stats.evidence} 条</strong></div>
         <div class="data-row"><span>记忆投影</span><strong>${state.stats.memory} 项</strong></div>
@@ -1043,6 +1250,7 @@ function renderData(): string {
         <input class="file-input" type="file" accept="application/json,.json" data-import-file />
         ${state.importMessage ? `<div class="import-message" role="status">${esc(state.importMessage)}</div>` : ''}
       </section>
+      <p class="footnote"><a href="audio-samples/">试听三种语音方案样本</a></p>
       <p class="footnote">旧站 https://xwdeshenghuo.github.io/lifelong-learning/ 保持原状，不会被本站覆盖。</p>
     </main>
   `;
@@ -1138,6 +1346,28 @@ function bindEvents(): void {
       render();
       return;
     }
+    if (action === 'listen-toggle') {
+      if (listenPlayer?.getState().autoPlay) listenPlayer.pause();
+      else listenPlayer?.play();
+      return;
+    }
+    if (action === 'listen-replay') {
+      listenPlayer?.replay();
+      return;
+    }
+    if (action === 'listen-next') {
+      void listenPlayer?.next();
+      return;
+    }
+    if (action === 'listen-text-toggle') {
+      state.showListenText = !state.showListenText;
+      render();
+      return;
+    }
+    if (action === 'listen-replay-episode') {
+      void run(replayAudioEpisode);
+      return;
+    }
     if (action === 'pause') {
       void run(pauseSession);
       return;
@@ -1147,7 +1377,8 @@ function bindEvents(): void {
       return;
     }
     if (action === 'speak') {
-      speak(target.dataset.text ?? '');
+      const voice = target.dataset.voice === 'male' ? 'male' : 'female';
+      speak(target.dataset.text ?? '', voice);
       return;
     }
     if (action === 'hint') {

@@ -126,7 +126,7 @@
       "zh": "楼层；地面",
       "kind": "word",
       "group": "place",
-      "note": "lantai dua = 二楼；数字放在 lantai 后。lantai juga 可指地板。",
+      "note": "lantai dua = 二楼；数字放在 lantai 后。lantai 也可指地板。",
       "contexts": [
         { "idn": "Peron di lantai dua.", "zh": "站台在二楼。", "scene": "stasiun" },
         { "idn": "Toilet di lantai satu.", "zh": "洗手间在一楼。", "scene": "kantor" }
@@ -420,7 +420,7 @@
     {
       "id": "l6-ear-4",
       "type": "listen",
-      "itemIds": ["l6-loket"],
+      "itemIds": ["l6-peron"],
       "evidence": "listening",
       "prompt": "Sari 说 Kalau peron? 她是什么意思？",
       "audio": "Kalau peron?",

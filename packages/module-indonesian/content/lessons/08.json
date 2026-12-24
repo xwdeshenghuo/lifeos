@@ -434,7 +434,7 @@
       "itemIds": ["l8-p-order", "l8-pesan", "l8-nasi-goreng"],
       "evidence": "production",
       "prompt": "用印尼语写：我要点炒饭。",
-      "answer": ["Saya mau pesan nasi goreng."],
+      "answer": ["Saya mau pesan nasi goreng.", "Saya pesan nasi goreng."],
       "audio": "Saya mau pesan nasi goreng.",
       "voice": "female",
       "hint": "Saya + mau + pesan + nasi goreng。",
@@ -471,7 +471,7 @@
       "itemIds": ["l8-dibungkus"],
       "evidence": "production",
       "prompt": "用印尼语说：打包。",
-      "answer": ["Dibungkus, ya.", "Dibungkus."],
+      "answer": ["Dibungkus, ya.", "Dibungkus.", "Bungkus, ya.", "Bungkus."],
       "audio": "Dibungkus, ya.",
       "voice": "male",
       "hint": "Dibungkus + ya。",
@@ -500,7 +500,9 @@
       "scenario": "办公室",
       "answer": [
         "Saya mau satu porsi nasi goreng, tidak pedas.",
-        "Saya mau pesan satu porsi nasi goreng, tidak pedas."
+        "Saya mau pesan satu porsi nasi goreng, tidak pedas.",
+        "Saya mau satu porsi nasi goreng yang tidak pedas.",
+        "Saya mau pesan satu porsi nasi goreng yang tidak pedas."
       ],
       "audio": "Saya mau satu porsi nasi goreng, tidak pedas.",
       "voice": "female",
@@ -543,7 +545,7 @@
       "evidence": "production",
       "gate": true,
       "prompt": "出门条：不看选项，写出“打包，好吗？”",
-      "answer": ["Dibungkus, ya."],
+      "answer": ["Dibungkus, ya.", "Dibungkus.", "Bungkus, ya.", "Bungkus."],
       "audio": "Dibungkus, ya.",
       "voice": "male",
       "hint": "Dibungkus + ya。",

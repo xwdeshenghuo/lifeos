@@ -53,18 +53,16 @@ async function primaryTitle(page: Page): Promise<string> {
   return (await page.locator('.plan-title').innerText()).trim();
 }
 
-async function chooseOption(page: Page, task: Task, index: number): Promise<void> {
-  await page.locator('.choice-btn').nth(index).click();
-  await page.waitForSelector('[data-testid="feedback"]');
+async function firstStat(page: Page): Promise<string> {
+  return (await page.locator('.stats-grid .stat').first().innerText()).trim();
 }
 
-async function submitCorrect(page: Page, task: Task, forceWrong = false): Promise<void> {
+async function submitCorrect(page: Page, task: Task): Promise<void> {
   await page.waitForSelector(`.task-card[data-task-id="${task.id}"]`);
   if (task.type === 'choose' || task.type === 'listen') {
     const correctIndex = (task.choices ?? []).findIndex((choice) => choice.text === task.answer[0]);
     if (correctIndex < 0) throw new Error(`Task ${task.id} has no matching choice`);
-    const index = forceWrong ? (correctIndex === 0 ? 1 : 0) : correctIndex;
-    await chooseOption(page, task, index);
+    await page.locator('.choice-btn').nth(correctIndex).click();
   } else if (task.type === 'build') {
     for (const token of buildTokens(task)) {
       const pool = page.locator('.build-pool .token');
@@ -86,7 +84,6 @@ async function submitCorrect(page: Page, task: Task, forceWrong = false): Promis
   }
 
   await page.waitForSelector('[data-testid="feedback"]');
-  if (forceWrong) return;
   const correct = await page.locator('[data-testid="feedback"]').getAttribute('data-correct');
   if (correct !== 'true') {
     const body = await page.locator('.task-card').innerText();
@@ -111,194 +108,289 @@ async function completeReadSteps(page: Page): Promise<void> {
   await page.waitForSelector('.task-card');
 }
 
-async function completeReview(page: Page): Promise<void> {
-  await page.locator('[data-testid="start-primary"]').click();
-  await waitForScreen(page, 'session');
-  for (let guard = 0; guard < 100; guard += 1) {
-    if ((await page.locator('.completion').count()) > 0) break;
-    const card = page.locator('.task-card');
-    await card.waitFor({ state: 'visible' });
-    const taskId = await card.getAttribute('data-task-id');
-    const task = taskId ? tasks.get(taskId) : undefined;
-    if (!task) throw new Error(`Unknown review task: ${taskId}`);
-    await submitCorrect(page, task);
+async function skipListeningToEnd(page: Page): Promise<void> {
+  for (let guard = 0; guard < 50; guard += 1) {
+    if ((await page.locator('[data-testid="listen-complete"]').count()) > 0) return;
+    const current = await page.locator('.listen-now .progress-row span').nth(1).innerText();
+    await page.locator('[data-testid="listen-next"]').click();
+    await page.waitForFunction(
+      (previous) => {
+        if (document.querySelector('[data-testid="listen-complete"]')) return true;
+        const spans = document.querySelectorAll('.listen-now .progress-row span');
+        return spans[1]?.textContent?.trim() !== previous;
+      },
+      current
+    );
   }
-  await page.locator('.completion').waitFor({ state: 'visible' });
-  await page.locator('.completion [data-action="go-home"]').click();
-  await waitForScreen(page, 'home');
+  throw new Error('Listening episode did not complete');
+}
+
+async function pauseListeningIfPlaying(page: Page): Promise<void> {
+  const label = (await page.locator('[data-testid="listen-play"]').innerText()).trim();
+  if (label === '暂停') {
+    await page.locator('[data-testid="listen-play"]').click();
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="listen-play"]')?.textContent?.trim() === '播放'
+    );
+  }
 }
 
 async function main(): Promise<void> {
   await mkdir(ARTIFACTS, { recursive: true });
   const browser = await chromium.launch({
     executablePath: CHROME,
-    headless: true
+    headless: true,
+    args: ['--mute-audio']
   });
   try {
-  const errors: string[] = [];
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true
-  });
-  const page = await context.newPage();
-  page.setDefaultTimeout(20000);
-  page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
-  page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
-  });
+    const errors: string[] = [];
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(20000);
+    page.on('dialog', (dialog) => void dialog.accept());
+    page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+    });
+    let audioRequests = 0;
+    page.on('request', (request) => {
+      if (request.url().includes('/audio/listening/')) audioRequests += 1;
+    });
 
-  await page.goto(BASE_URL, { waitUntil: 'networkidle' });
-  await waitForScreen(page, 'home');
-  await page.waitForSelector('[data-testid="start-primary"]');
-  await assertNoOverflow(page, 'home');
-  await page.screenshot({ path: path.join(ARTIFACTS, 'home-mobile.png'), fullPage: true });
-  const firstTitle = await primaryTitle(page);
-  if (!firstTitle.includes('第 1 课')) throw new Error(`Expected lesson 1, got: ${firstTitle}`);
+    await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+    await waitForScreen(page, 'home');
+    await page.waitForSelector('[data-testid="start-primary"]');
+    await assertNoOverflow(page, 'home');
+    await page.screenshot({ path: path.join(ARTIFACTS, 'home-mobile.png'), fullPage: true });
+    const firstTitle = await primaryTitle(page);
+    if (!firstTitle.includes('第 1 听')) throw new Error(`Expected list 1, got: ${firstTitle}`);
 
-  for (let lessonIndex = 0; lessonIndex < 10; lessonIndex += 1) {
-    let title = await primaryTitle(page);
-    if (title.includes('复习')) {
-      await completeReview(page);
-      title = await primaryTitle(page);
-    }
-    if (!title.includes(`第 ${lessonIndex + 1} 课`)) {
-      throw new Error(`Expected lesson ${lessonIndex + 1}, got: ${title}`);
-    }
     await page.locator('[data-testid="start-primary"]').click();
     await waitForScreen(page, 'session');
-    if (lessonIndex === 0) {
-      await page.screenshot({ path: path.join(ARTIFACTS, 'arrive-mobile.png'), fullPage: true });
-    }
-    await assertNoOverflow(page, `lesson ${lessonIndex + 1} read`);
-    await completeReadSteps(page);
+    await page.waitForSelector('[data-testid="listen-screen"]');
+    if ((await page.locator('.task-card').count()) > 0) throw new Error('Listening shows a task card');
+    if ((await page.locator('[data-task-input]').count()) > 0) throw new Error('Listening shows a typing input');
+    if ((await page.locator('[data-testid="listen-text"]').count()) > 0) throw new Error('Listening text should start hidden');
+    await assertNoOverflow(page, 'listening');
+    await page.screenshot({ path: path.join(ARTIFACTS, 'listening-mobile.png'), fullPage: true });
 
-    let wrongTested = false;
+    await page.waitForFunction(
+      () => {
+        const spans = document.querySelectorAll('.listen-now .progress-row span');
+        return Boolean(spans[1]?.textContent && !spans[1].textContent.includes('第 1 /'));
+      },
+      undefined,
+      { timeout: 30000 }
+    );
+    if (audioRequests === 0) throw new Error('No listening audio requests were made');
+
+    await page.locator('[data-testid="listen-play"]').click();
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="listen-play"]')?.textContent?.trim() === '播放'
+    );
+    await page.locator('[data-testid="listen-play"]').click();
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="listen-play"]')?.textContent?.trim() === '暂停'
+    );
+
+    await page.locator('[data-action="listen-text-toggle"]').click();
+    await page.waitForSelector('[data-testid="listen-text"]');
+    await page.locator('[data-action="listen-text-toggle"]').click();
+    await page.waitForSelector('[data-testid="listen-text"]', { state: 'detached' });
+
+    await pauseListeningIfPlaying(page);
+    await skipListeningToEnd(page);
+    await page.waitForSelector('[data-testid="listen-complete"]');
+    await assertNoOverflow(page, 'listening completion');
+    await page.screenshot({ path: path.join(ARTIFACTS, 'listening-complete-mobile.png'), fullPage: true });
+
+    await page.locator('[data-action="listen-replay-episode"]').click();
+    await page.waitForSelector('[data-testid="listen-screen"]');
+    await page.locator('[data-action="discard"]').click();
+    await waitForScreen(page, 'home');
+    await page.waitForSelector('[data-testid="plan-card"]');
+    const secondTitle = await primaryTitle(page);
+    if (!secondTitle.includes('第 2 听')) throw new Error(`Expected list 2 after completion, got: ${secondTitle}`);
+    const statAfterFirst = await firstStat(page);
+    if (!statAfterFirst.includes('1/11')) throw new Error(`Expected 1/11 listening progress, got: ${statAfterFirst}`);
+
+    await page.locator('[data-testid="start-primary"]').click();
+    await waitForScreen(page, 'session');
+    await page.waitForSelector('[data-testid="listen-screen"]');
+    await page.locator('[data-testid="listen-next"]').click();
+    await page.waitForFunction(() => {
+      const spans = document.querySelectorAll('.listen-now .progress-row span');
+      return spans[1]?.textContent?.includes('第 2 /');
+    });
+    await page.locator('[data-action="pause"]').click();
+    await waitForScreen(page, 'home');
+    const resumeTitle = await primaryTitle(page);
+    if (!resumeTitle.includes('继续听')) throw new Error(`Expected listen resume, got: ${resumeTitle}`);
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await waitForScreen(page, 'home');
+    await page.waitForSelector('[data-testid="plan-card"]');
+    const reloadTitle = await primaryTitle(page);
+    if (!reloadTitle.includes('继续听')) throw new Error(`Expected resume after reload, got: ${reloadTitle}`);
+
+    await page.locator('[data-testid="start-primary"]').click();
+    await waitForScreen(page, 'session');
+    await page.waitForSelector('[data-testid="listen-screen"]');
+    const resumedPosition = await page.locator('.listen-now .progress-row span').nth(1).innerText();
+    if (!resumedPosition.includes('第 2 /')) {
+      throw new Error(`Expected cue 2 after resume, got: ${resumedPosition}`);
+    }
+    await pauseListeningIfPlaying(page);
+    await skipListeningToEnd(page);
+    await page.waitForSelector('[data-testid="listen-complete"]');
+    await page.locator('[data-testid="listen-complete"] [data-action="go-home"]').click();
+    await waitForScreen(page, 'home');
+    await page.waitForSelector('[data-testid="plan-card"]');
+    const thirdTitle = await primaryTitle(page);
+    if (!thirdTitle.includes('第 3 听')) throw new Error(`Expected list 3, got: ${thirdTitle}`);
+    const statAfterSecond = await firstStat(page);
+    if (!statAfterSecond.includes('2/11')) throw new Error(`Expected 2/11 listening progress, got: ${statAfterSecond}`);
+
+    // After two listening episodes an optional speaking path appears. It has no
+    // tasks, no typing, no microphone, and no score.
+    const speakingOption = page.locator('.alternative', { hasText: '可选开口' });
+    if ((await speakingOption.count()) !== 1) {
+      throw new Error('Expected one optional speaking alternative after two listening episodes');
+    }
+    await speakingOption.click();
+    await waitForScreen(page, 'session');
+    await page.waitForSelector('[data-testid="listen-screen"][data-kind="speak"]');
+    if ((await page.locator('.task-card').count()) > 0) throw new Error('Speaking shows a task card');
+    if ((await page.locator('[data-task-input]').count()) > 0) throw new Error('Speaking shows a typing input');
+    if ((await page.locator('[data-testid="listen-text"]').count()) > 0) throw new Error('Speaking text should start hidden');
+    await pauseListeningIfPlaying(page);
+    await skipListeningToEnd(page);
+    await page.waitForSelector('[data-testid="listen-complete"][data-kind="speak"]');
+    const speakComplete = await page.locator('[data-testid="listen-complete"]').innerText();
+    if (!speakComplete.includes('今天开口到这里')) throw new Error('Speaking completion copy is missing');
+    await assertNoOverflow(page, 'speaking completion');
+    await page.screenshot({ path: path.join(ARTIFACTS, 'speaking-complete-mobile.png'), fullPage: true });
+    await page.locator('[data-action="listen-replay-episode"]').click();
+    await page.waitForSelector('[data-testid="listen-screen"][data-kind="speak"]');
+    await page.locator('[data-action="discard"]').click();
+    await waitForScreen(page, 'home');
+    await page.waitForSelector('[data-testid="plan-card"]');
+    const afterSpeakingTitle = await primaryTitle(page);
+    if (!afterSpeakingTitle.includes('第 3 听')) {
+      throw new Error(`Listening should stay primary after optional speaking, got: ${afterSpeakingTitle}`);
+    }
+
+    // The old task lessons are still reachable, but only as an explicit optional path.
+    await page.locator('.alternative', { hasText: '可选读写' }).first().click();
+    await waitForScreen(page, 'session');
+    await page.waitForSelector('.session-kind');
+    await completeReadSteps(page);
     for (let guard = 0; guard < 100; guard += 1) {
       if ((await page.locator('.completion').count()) > 0) break;
       const card = page.locator('.task-card');
       await card.waitFor({ state: 'visible' });
       const taskId = await card.getAttribute('data-task-id');
       const task = taskId ? tasks.get(taskId) : undefined;
-      if (!task) throw new Error(`Unknown task: ${taskId}`);
-      await assertNoOverflow(page, task.id);
-      if (task.id === 'l1-ear-1' && !wrongTested) {
-        await submitCorrect(page, task, true);
-        await page.locator('[data-testid="feedback"] [data-action="retry"]').click();
-        await page.waitForSelector('[data-testid="feedback"]', { state: 'detached' });
-        wrongTested = true;
-        await assertNoOverflow(page, 'wrong feedback');
-      }
+      if (!task) throw new Error(`Unknown optional lesson task: ${taskId}`);
       await submitCorrect(page, task);
-      if (task.id === 'l1-ear-1') {
-        await page.locator('.task-card[data-task-id="l1-ear-2"]').waitFor({ state: 'visible' });
-        await page.locator('[data-action="pause"]').click();
-        await waitForScreen(page, 'home');
-        await page.reload({ waitUntil: 'networkidle' });
-        await waitForScreen(page, 'home');
-        await page.waitForSelector('[data-testid="plan-card"]');
-        const resumedTitle = await primaryTitle(page);
-        if (!resumedTitle.includes('继续')) throw new Error(`Expected resume plan, got: ${resumedTitle}`);
-        await page.locator('[data-testid="start-primary"]').click();
-        await waitForScreen(page, 'session');
-        await page.waitForSelector('.task-card[data-task-id="l1-ear-2"]');
-        await page.locator('[data-action="skip"]').click();
-        await page.waitForSelector('.task-card[data-task-id="l1-ear-3"]');
-      }
     }
-
     await page.locator('.completion').waitFor({ state: 'visible' });
-    await assertNoOverflow(page, `lesson ${lessonIndex + 1} completion`);
-    if (lessonIndex === 0) {
-      await page.screenshot({ path: path.join(ARTIFACTS, 'completion-mobile.png'), fullPage: true });
-    }
     await page.locator('.completion [data-action="go-home"]').click();
     await waitForScreen(page, 'home');
     await page.waitForSelector('[data-testid="plan-card"]');
-  }
+    const afterLessonTitle = await primaryTitle(page);
+    if (!afterLessonTitle.includes('第 3 听')) throw new Error(`Listening should stay primary, got: ${afterLessonTitle}`);
 
-  let finalTitle = await primaryTitle(page);
-  while (finalTitle.includes('复习')) {
-    await completeReview(page);
-    finalTitle = await primaryTitle(page);
-  }
-  if (!finalTitle.includes('没有必须完成的事')) {
-    throw new Error(`Expected rest after 10 lessons, got: ${finalTitle}`);
-  }
-  const statText = await page.locator('.stats-grid .stat').first().innerText();
-  if (!statText.includes('10/10')) throw new Error(`Expected 10/10 progress, got: ${statText}`);
+    await page.locator('.nav-btn', { hasText: '数据' }).click();
+    await waitForScreen(page, 'data');
+    await page.waitForSelector('[data-action="export"]');
+    await assertNoOverflow(page, 'data');
+    const listeningRow = await page.locator('.data-row').filter({ hasText: '听完的听' }).innerText();
+    if (!listeningRow.includes('2/11')) throw new Error(`Expected 2/11 listening data, got: ${listeningRow}`);
+    const lessonRow = await page.locator('.data-row').filter({ hasText: '完成课程' }).innerText();
+    if (!lessonRow.includes('1/10')) throw new Error(`Expected 1/10 optional lesson data, got: ${lessonRow}`);
+    const speakingRow = await page.locator('.data-row').filter({ hasText: '开口过的组' }).innerText();
+    if (!speakingRow.includes('1/3')) throw new Error(`Expected 1/3 speaking data, got: ${speakingRow}`);
+    await page.screenshot({ path: path.join(ARTIFACTS, 'data-mobile.png'), fullPage: true });
 
-  await page.locator('.nav-btn', { hasText: '数据' }).click();
-  await waitForScreen(page, 'data');
-  await page.waitForSelector('[data-action="export"]');
-  await assertNoOverflow(page, 'data');
-  await page.screenshot({ path: path.join(ARTIFACTS, 'data-mobile.png'), fullPage: true });
+    const exportPath = path.join(ARTIFACTS, 'lifeos-export.json');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('[data-action="export"]').click()
+    ]);
+    await download.saveAs(exportPath);
+    const bundle = JSON.parse(await readFile(exportPath, 'utf8')) as {
+      format: string;
+      formatVersion: number;
+      partitions: Array<{ id: string; records: unknown[] }>;
+    };
+    if (bundle.format !== 'lifeos.bundle' || bundle.formatVersion !== 1) {
+      throw new Error('Exported file is not a lifeos.bundle v1');
+    }
+    const listeningPartition = bundle.partitions.find(
+      (partition) => partition.id === 'module.indonesian.listening'
+    );
+    const lessonPartition = bundle.partitions.find(
+      (partition) => partition.id === 'module.indonesian.progress'
+    );
+    const speakingPartition = bundle.partitions.find(
+      (partition) => partition.id === 'module.indonesian.speaking'
+    );
+    if (!listeningPartition || listeningPartition.records.length !== 2) {
+      throw new Error('Exported bundle does not contain two listening progress records');
+    }
+    if (!lessonPartition || lessonPartition.records.length !== 1) {
+      throw new Error('Exported bundle does not contain the optional lesson progress record');
+    }
+    if (!speakingPartition || speakingPartition.records.length !== 1) {
+      throw new Error('Exported bundle does not contain the optional speaking progress record');
+    }
 
-  const exportPath = path.join(ARTIFACTS, 'lifeos-export.json');
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.locator('[data-action="export"]').click()
-  ]);
-  await download.saveAs(exportPath);
-  const bundle = JSON.parse(await readFile(exportPath, 'utf8')) as {
-    format: string;
-    formatVersion: number;
-    partitions: Array<{ id: string; records: unknown[] }>;
-  };
-  if (bundle.format !== 'lifeos.bundle' || bundle.formatVersion !== 1) {
-    throw new Error('Exported file is not a lifeos.bundle v1');
-  }
-  const progressPartition = bundle.partitions.find(
-    (partition) => partition.id === 'module.indonesian.progress'
-  );
-  const evidencePartition = bundle.partitions.find(
-    (partition) => partition.id === 'module.indonesian.evidence'
-  );
-  if (!progressPartition || progressPartition.records.length !== 10) {
-    throw new Error('Exported bundle does not contain 10 progress records');
-  }
-  if (!evidencePartition || evidencePartition.records.length === 0) {
-    throw new Error('Exported bundle has no evidence records');
-  }
+    const freshContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true
+    });
+    const freshPage = await freshContext.newPage();
+    freshPage.setDefaultTimeout(20000);
+    freshPage.on('dialog', (dialog) => void dialog.accept());
+    freshPage.on('pageerror', (error) => errors.push(`import pageerror: ${error.message}`));
+    freshPage.on('console', (message) => {
+      if (message.type() === 'error') errors.push(`import console: ${message.text()}`);
+    });
+    await freshPage.goto(BASE_URL, { waitUntil: 'networkidle' });
+    await waitForScreen(freshPage, 'home');
+    const freshTitle = await primaryTitle(freshPage);
+    if (!freshTitle.includes('第 1 听')) throw new Error(`Fresh context should start at list 1, got: ${freshTitle}`);
+    await freshPage.locator('.nav-btn', { hasText: '数据' }).click();
+    await waitForScreen(freshPage, 'data');
+    await freshPage.locator('[data-import-file]').setInputFiles(exportPath);
+    await freshPage.waitForSelector('.import-message');
+    const importMessage = await freshPage.locator('.import-message').innerText();
+    if (!importMessage.includes('导入完成')) throw new Error(`Import failed: ${importMessage}`);
+    const freshListeningStat = await freshPage.locator('.data-row').filter({ hasText: '听完的听' }).innerText();
+    if (!freshListeningStat.includes('2/11')) throw new Error(`Import did not restore listening data: ${freshListeningStat}`);
+    const freshLessonStat = await freshPage.locator('.data-row').filter({ hasText: '完成课程' }).innerText();
+    if (!freshLessonStat.includes('1/10')) throw new Error(`Import did not restore lesson data: ${freshLessonStat}`);
+    const freshSpeakingStat = await freshPage.locator('.data-row').filter({ hasText: '开口过的组' }).innerText();
+    if (!freshSpeakingStat.includes('1/3')) throw new Error(`Import did not restore speaking data: ${freshSpeakingStat}`);
+    await freshPage.locator('.nav-btn', { hasText: '今天' }).click();
+    await waitForScreen(freshPage, 'home');
+    await freshPage.waitForSelector('[data-testid="plan-card"]');
+    const restoredTitle = await primaryTitle(freshPage);
+    if (!restoredTitle.includes('第 3 听')) throw new Error(`Restored data should continue at list 3, got: ${restoredTitle}`);
+    await assertNoOverflow(freshPage, 'restored home');
+    await freshPage.screenshot({ path: path.join(ARTIFACTS, 'restored-mobile.png'), fullPage: true });
 
-  const freshContext = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 2,
-    isMobile: true,
-    hasTouch: true
-  });
-  const freshPage = await freshContext.newPage();
-  freshPage.setDefaultTimeout(20000);
-  freshPage.on('pageerror', (error) => errors.push(`import pageerror: ${error.message}`));
-  freshPage.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`import console: ${message.text()}`);
-  });
-  await freshPage.goto(BASE_URL, { waitUntil: 'networkidle' });
-  await waitForScreen(freshPage, 'home');
-  const freshTitle = await primaryTitle(freshPage);
-  if (!freshTitle.includes('第 1 课')) throw new Error(`Fresh context should start at lesson 1, got: ${freshTitle}`);
-  await freshPage.locator('.nav-btn', { hasText: '数据' }).click();
-  await waitForScreen(freshPage, 'data');
-  await freshPage.locator('[data-import-file]').setInputFiles(exportPath);
-  await freshPage.waitForSelector('.import-message');
-  const importMessage = await freshPage.locator('.import-message').innerText();
-  if (!importMessage.includes('导入完成')) throw new Error(`Import failed: ${importMessage}`);
-  const freshStat = await freshPage.locator('.data-row').filter({ hasText: '完成课程' }).innerText();
-  if (!freshStat.includes('10/10')) throw new Error(`Import did not restore progress: ${freshStat}`);
-  await freshPage.locator('.nav-btn', { hasText: '今天' }).click();
-  await waitForScreen(freshPage, 'home');
-  await freshPage.waitForSelector('[data-testid="plan-card"]');
-  const restoredTitle = await primaryTitle(freshPage);
-  if (!restoredTitle.includes('没有必须完成的事')) {
-    throw new Error(`Restored data should be complete, got: ${restoredTitle}`);
-  }
-  await assertNoOverflow(freshPage, 'restored home');
-  await freshPage.screenshot({ path: path.join(ARTIFACTS, 'restored-mobile.png'), fullPage: true });
-
-  if (errors.length > 0) throw new Error(`Browser errors:\n${errors.join('\n')}`);
-  console.log('Browser smoke passed: 10 lessons completed, pause/reload/resume verified, export/import restored.');
-  console.log(`Artifacts: ${ARTIFACTS}`);
+    if (errors.length > 0) throw new Error(`Browser errors:\n${errors.join('\n')}`);
+    console.log('Browser smoke passed: audio-first listening, auto-continue, pause/reload/resume, optional speaking, optional literacy, export/import.');
+    console.log(`Artifacts: ${ARTIFACTS}`);
   } finally {
     await browser.close();
   }

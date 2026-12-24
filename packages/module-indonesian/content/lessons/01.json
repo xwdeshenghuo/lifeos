@@ -372,7 +372,7 @@
         { "text": "jari" }
       ],
       "answer": ["cari"],
-      "hint": "c 像拼音 q（不送气），j 像拼音 j。",
+      "hint": "c 像英语 check 的 ch，j 像 judge 的 j。",
       "why": "cari = 找，jari = 手指。c 在印尼语中读 /tʃ/，j 读 /dʒ/；听的时候注意开头那一下。"
     }
   ],
@@ -497,8 +497,8 @@
     "title": "先听四个不一样的声音",
     "intro": "印尼语拼写很“诚实”，看到字母基本能读。汉语母语者先注意 c、j、ng、ny 四个。",
     "points": [
-      { "spell": "c", "sound": "/tʃ/", "example": "cinta", "zh": "爱", "note": "像拼音 q，但不送气；不要读成 k。" },
-      { "spell": "j", "sound": "/dʒ/", "example": "jalan", "zh": "路", "note": "像拼音 j，声带要振动；不要读成 y。" },
+      { "spell": "c", "sound": "/tʃ/", "example": "cinta", "zh": "爱", "note": "像英语 check 里的 ch；不要读成 k 或 s。" },
+      { "spell": "j", "sound": "/dʒ/", "example": "jalan", "zh": "路", "note": "像英语 judge 里的 j；不要读成 y。" },
       { "spell": "ng", "sound": "/ŋ/", "example": "orang", "zh": "人", "note": "后鼻音，像“英”的尾音。" },
       { "spell": "ny", "sound": "/ɲ/", "example": "nyamuk", "zh": "蚊子", "note": "像“娘”的声母。" }
     ],

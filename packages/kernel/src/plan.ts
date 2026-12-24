@@ -5,7 +5,7 @@ import type { Clock } from './time.js';
 
 export type EnergyLevel = 'low' | 'medium' | 'high';
 
-export type PlanKind = 'resume' | 'review' | 'lesson' | 'scene' | 'other';
+export type PlanKind = 'resume' | 'listen' | 'speak' | 'review' | 'lesson' | 'scene' | 'other';
 
 export interface PlanCandidate {
   id: string;

@@ -8,3 +8,5 @@ export * from './answer-checker.js';
 export * from './lesson-engine.js';
 export * from './adaptive.js';
 export * from './scene.js';
+export * from './listening.js';
+export * from './speaking.js';

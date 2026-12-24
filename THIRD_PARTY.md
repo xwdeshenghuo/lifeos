@@ -35,6 +35,13 @@
 
 许可证全文随 `apps/web/src/assets/fonts/OFL.txt` 保留，并在构建产物中复制为 `OFL.txt`。对外分发前应继续核对字体版本与许可证。当前没有 AI 生成图片、购买的插画或复制的课程素材。
 
+## 语音素材
+
+- `apps/web/public/audio/listening/` 与 `apps/web/public/audio/lessons/` 下的 MP3 由 Edge TTS 7.4.2 生成（`id-ID-GadisNeural`、`id-ID-ArdiNeural`、`zh-CN-XiaoxiaoNeural`）。生成工具不在运行时加载；音频是静态文件。**微软语音服务的生成内容再分发条款需要另行确认，这里不把它声明为开源素材。**
+- `apps/web/public/audio-samples/` 保留了 Piper 1.9.2（MIT 运行时）与 `rhasspy/piper-voices` 的 `id_ID-news_tts-medium`（MIT）样本，用于试听比较；当前生产音频未使用 Piper。
+- 曾比较 Meta MMS TTS `facebook/mms-tts-ind`（CC-BY-NC 4.0），未采用、未打包。
+- 具体比较、试听入口和重新生成脚本见 `docs/11-audio-voice.md`。正式对外发布前应重新核对语音服务条款或改用许可明确的本地方案。
+
 ## 研究与设计参考
 
 以下项目只用于理解产品机制，未复制代码、界面、课程内容或音频：

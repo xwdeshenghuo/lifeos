@@ -147,7 +147,7 @@
       "zh": "房间",
       "kind": "word",
       "group": "place",
-      "note": "kamar saya = 我的房间；kamar kecil = 小房间。名词中心词在前。",
+      "note": "kamar saya = 我的房间。kamar kecil 也可按字面指小房间，但口语里常指洗手间；这一课先说“我的房间”。",
       "contexts": [
         { "idn": "Ini kunci kamar.", "zh": "这是房间钥匙。", "scene": "kamar" },
         { "idn": "Kamar saya ada di lantai dua.", "zh": "我的房间在二楼。", "scene": "kamar" }
@@ -325,7 +325,7 @@
             ]
           }
         ],
-        "zhTemplate": "那{neg}{thing}"
+        "zhTemplate": "那不是{thing}"
       }
     ]
   },
