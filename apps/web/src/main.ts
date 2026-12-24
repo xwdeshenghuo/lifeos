@@ -833,7 +833,7 @@ function renderLab(lab: Lab): string {
         <div class="lab-frame">
           <div class="lab-slots">${slots}</div>
           <div class="lab-result">
-            <span class="lab-result-idn">${esc(sentence)}</span>
+            <span class="lab-result-idn">${esc(sentence)} ${speakButton(sentence)}</span>
             <span class="lab-result-zh">${esc(translation)}</span>
           </div>
         </div>

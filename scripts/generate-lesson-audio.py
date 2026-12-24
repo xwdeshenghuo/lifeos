@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import hashlib
+import itertools
 import json
 import pathlib
 import sys
@@ -73,6 +74,15 @@ def collect() -> dict[str, str]:
             *lesson.get("exit", []),
         ]:
             add(task.get("audio"), task.get("voice", "female"))
+        for frame in (lesson.get("lab") or {}).get("frames", []):
+            choices: list[list[str]] = []
+            for slot in frame.get("slots", []):
+                if slot.get("fixed") is not None:
+                    choices.append([slot["fixed"]])
+                else:
+                    choices.append([option.get("idn") for option in slot.get("options", []) if option.get("idn")])
+            for combination in itertools.product(*choices):
+                add(" ".join(combination))
     return texts
 
 

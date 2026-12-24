@@ -29,7 +29,7 @@
 
 - 听力课：`apps/web/public/audio/listening/<episode>/<cue>.mp3`，共 183 段；核心词另生成 34 个 `audio/listening/core/<id>.mp3`。
 - 可选开口：`apps/web/public/audio/speaking/<episode>/<item>-prompt.mp3`，共 3 条中文情境提示；其余步骤复用听力课音频。
-- 可选读写课：`apps/web/public/audio/lessons/<voice>/<hash>.mp3`，共 563 段；映射在 `apps/web/src/lesson-audio-manifest.json`。
+- 可选读写课：`apps/web/public/audio/lessons/<voice>/<hash>.mp3`，共 713 段；其中包含 10 课实验室的全部 154 个拼句组合，映射在 `apps/web/src/lesson-audio-manifest.json`。
 - 听力播放器：`apps/web/src/listening-player.ts`，按“播放 → 间隔 → 重复 → 自动下一段”推进。
 - 生成脚本：
   - `scripts/generate-audio.py --core-items`：听力课静态音频。
