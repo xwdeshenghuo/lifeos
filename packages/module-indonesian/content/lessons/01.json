@@ -1,0 +1,507 @@
+{
+  "id": 1,
+  "slug": "kenalan",
+  "anchor": "gerbang",
+  "place": "Gerbang Perumahan",
+  "placeZh": "小区门口",
+  "title": "Kenalan",
+  "titleZh": "认识你",
+  "subtitle": "问候、名字、来处，以及“我”和“您”",
+  "minutes": 9,
+  "canDo": [
+    "按早上/中午/下午/晚上选对问候语",
+    "说出自己的名字和来自哪里",
+    "用 Bapak/Ibu 礼貌地问对方从哪里来",
+    "听出对方在问来处，并用一句话回答"
+  ],
+  "hook": {
+    "idn": "Saya Wang. Saya dari Tiongkok.",
+    "zh": "我叫王。我来自中国。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Sari",
+      "role": "邻居",
+      "voice": "female",
+      "idn": "Selamat pagi, Pak.",
+      "zh": "早上好，先生。"
+    },
+    {
+      "speaker": "Wang",
+      "role": "你",
+      "voice": "male",
+      "idn": "Selamat pagi, Bu. Saya Wang.",
+      "zh": "早上好，女士。我叫王。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "邻居",
+      "voice": "female",
+      "idn": "Saya Sari. Bapak dari mana?",
+      "zh": "我叫萨莉。您从哪里来？"
+    },
+    {
+      "speaker": "Wang",
+      "role": "你",
+      "voice": "male",
+      "idn": "Saya dari Tiongkok. Senang berkenalan, Bu.",
+      "zh": "我来自中国。很高兴认识您，女士。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "邻居",
+      "voice": "female",
+      "idn": "Senang berkenalan juga. Selamat bekerja, Pak.",
+      "zh": "我也很高兴认识您。工作顺利，先生。"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l1-selamat-pagi",
+      "idn": "selamat pagi",
+      "zh": "早上好",
+      "kind": "phrase",
+      "group": "time",
+      "note": "大约 04:00–11:00。selamat 本义是“平安、顺利”。",
+      "contexts": [
+        { "idn": "Selamat pagi, Pak.", "zh": "早上好，先生。", "scene": "gerbang" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-selamat-siang",
+      "idn": "selamat siang",
+      "zh": "中午好",
+      "kind": "phrase",
+      "group": "time",
+      "note": "大约 11:00–15:00。",
+      "contexts": [
+        { "idn": "Selamat siang, Bu.", "zh": "中午好，女士。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-selamat-sore",
+      "idn": "selamat sore",
+      "zh": "下午好",
+      "kind": "phrase",
+      "group": "time",
+      "note": "大约 15:00–18:00。",
+      "contexts": [
+        { "idn": "Selamat sore, Pak.", "zh": "下午好，先生。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-selamat-malam",
+      "idn": "selamat malam",
+      "zh": "晚上好；晚安",
+      "kind": "phrase",
+      "group": "time",
+      "note": "天黑以后。分开时说也可以表示“晚安”。",
+      "contexts": [
+        { "idn": "Selamat malam, Bu.", "zh": "晚上好，女士。", "scene": "rumah" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-saya",
+      "idn": "saya",
+      "zh": "我（礼貌、通用）",
+      "kind": "word",
+      "group": "person",
+      "note": "中性/礼貌。对朋友可用 aku，但正式场合和陌生人面前先用 saya。",
+      "contexts": [
+        { "idn": "Saya Wang.", "zh": "我叫王。", "scene": "gerbang" },
+        { "idn": "Saya dari Tiongkok.", "zh": "我来自中国。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-anda",
+      "idn": "Anda",
+      "zh": "您（礼貌）",
+      "kind": "word",
+      "group": "person",
+      "note": "比 kamu 礼貌，但在当面称呼时 Bapak/Ibu/Kak 更自然；Anda 常见于书面、标识和服务场合。",
+      "contexts": [
+        { "idn": "Anda dari mana?", "zh": "您从哪里来？", "scene": "gerbang" }
+      ],
+      "tags": ["core", "formal"]
+    },
+    {
+      "id": "l1-bapak",
+      "idn": "Bapak",
+      "zh": "先生；叔叔（礼貌称呼）",
+      "kind": "word",
+      "group": "person",
+      "note": "可缩为 Pak，放在名字或问候前后。不是“父亲”的直译。",
+      "contexts": [
+        { "idn": "Selamat pagi, Pak.", "zh": "早上好，先生。", "scene": "gerbang" },
+        { "idn": "Bapak dari mana?", "zh": "您从哪里来？", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-ibu",
+      "idn": "Ibu",
+      "zh": "女士；阿姨（礼貌称呼）",
+      "kind": "word",
+      "group": "person",
+      "note": "可缩为 Bu。对成年女性工作人员/长辈都可用。",
+      "contexts": [
+        { "idn": "Selamat pagi, Bu.", "zh": "早上好，女士。", "scene": "gerbang" },
+        { "idn": "Ibu dari mana?", "zh": "您从哪里来？", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-nama",
+      "idn": "nama",
+      "zh": "名字",
+      "kind": "word",
+      "group": "thing",
+      "note": "Nama saya Wang = 我的名字是王。所有格放在名词后面。",
+      "contexts": [
+        { "idn": "Nama saya Wang.", "zh": "我叫王。", "scene": "gerbang" },
+        { "idn": "Nama saya Sari.", "zh": "我叫萨莉。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-dari",
+      "idn": "dari",
+      "zh": "从；来自",
+      "kind": "word",
+      "note": "表示来源。问来处：dari mana；回答：dari + 地方。",
+      "contexts": [
+        { "idn": "Saya dari Tiongkok.", "zh": "我来自中国。", "scene": "gerbang" },
+        { "idn": "Saya dari Jakarta.", "zh": "我来自雅加达。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-mana",
+      "idn": "mana",
+      "zh": "哪里",
+      "kind": "word",
+      "group": "place",
+      "note": "常与 dari/di/ke 连用，疑问词通常放在句尾。",
+      "contexts": [
+        { "idn": "Anda dari mana?", "zh": "您从哪里来？", "scene": "gerbang" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-senang-berkenalan",
+      "idn": "senang berkenalan",
+      "zh": "很高兴认识你",
+      "kind": "phrase",
+      "note": "第一次见面用。berkenalan = 互相认识；senang = 高兴。",
+      "contexts": [
+        { "idn": "Senang berkenalan, Bu.", "zh": "很高兴认识您，女士。", "scene": "gerbang" },
+        { "idn": "Senang berkenalan dengan Bapak.", "zh": "很高兴认识您，先生。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l1-terima-kasih",
+      "idn": "terima kasih",
+      "zh": "谢谢",
+      "kind": "phrase",
+      "note": "任何场合都可用。回答可以是 sama-sama（不客气）。",
+      "contexts": [
+        { "idn": "Terima kasih, Pak.", "zh": "谢谢，先生。", "scene": "gerbang" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l1-p-zero",
+      "label": "直接说身份",
+      "pattern": "[Saya] + [nama/orang]",
+      "zh": "我是…… / 我叫……",
+      "explain": "印尼语不需要一个对应的“是”。Saya Wang 就是“我叫王”。不要说 Saya adalah Wang，那会很书面、生硬。",
+      "examples": [
+        { "idn": "Saya Wang.", "zh": "我叫王。", "scene": "gerbang" },
+        { "idn": "Nama saya Sari.", "zh": "我叫萨莉。", "scene": "kantor" }
+      ]
+    },
+    {
+      "id": "l1-p-origin",
+      "label": "来自哪里",
+      "pattern": "[Orang] + dari + [tempat] + mana?",
+      "zh": "某人从哪里来？",
+      "explain": "陈述句 Saya dari Tiongkok；问句只需把 mana 放在最后，不用倒装、不用助动词。",
+      "examples": [
+        { "idn": "Anda dari mana?", "zh": "您从哪里来？", "scene": "gerbang" },
+        { "idn": "Saya dari Tiongkok.", "zh": "我来自中国。", "scene": "kantor" },
+        { "idn": "Dia dari mana?", "zh": "他/她从哪里来？", "scene": "jalan" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Saya dari Tiongkok.",
+    "zh": "我来自中国。",
+    "blocks": [
+      { "text": "Saya", "role": "subject", "roleZh": "谁：我" },
+      { "text": "dari", "role": "prep", "roleZh": "方向：从" },
+      { "text": "Tiongkok", "role": "place", "roleZh": "地方：中国" }
+    ],
+    "why": "先找到“谁”和“从哪里”，句子就站住了。中间没有“是”，也不需要动词变形。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "把来处换一换",
+    "note": "每次只换一块，看句子和中文一起变。注意：dari 后面的地方可以换，但 mana 问句要放最后。",
+    "frames": [
+      {
+        "id": "l1-frame-origin",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Saya", "zh": "我" },
+              { "idn": "Anda", "zh": "您" },
+              { "idn": "Dia", "zh": "他/她" }
+            ]
+          },
+          { "key": "from", "label": "从", "fixed": "dari" },
+          {
+            "key": "place",
+            "label": "地方",
+            "options": [
+              { "idn": "Tiongkok", "zh": "中国" },
+              { "idn": "Indonesia", "zh": "印度尼西亚" },
+              { "idn": "Jakarta", "zh": "雅加达" }
+            ]
+          }
+        ],
+        "zhTemplate": "{subject}来自{place}"
+      },
+      {
+        "id": "l1-frame-question",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Anda", "zh": "您" },
+              { "idn": "Dia", "zh": "他/她" }
+            ]
+          },
+          { "key": "from", "label": "从", "fixed": "dari" },
+          { "key": "q", "label": "哪里", "fixed": "mana?" }
+        ],
+        "zhTemplate": "{subject}从哪里来？"
+      },
+      {
+        "id": "l1-frame-name",
+        "slots": [
+          { "key": "word", "label": "名字", "fixed": "Nama" },
+          {
+            "key": "owner",
+            "label": "谁的",
+            "options": [
+              { "idn": "saya", "zh": "我" },
+              { "idn": "Anda", "zh": "您" },
+              { "idn": "Dia", "zh": "他/她" }
+            ]
+          },
+          {
+            "key": "name",
+            "label": "名字",
+            "options": [
+              { "idn": "Wang", "zh": "王" },
+              { "idn": "Sari", "zh": "萨莉" },
+              { "idn": "Budi", "zh": "布迪" }
+            ]
+          }
+        ],
+        "zhTemplate": "{owner}的名字是{name}"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l1-ear-1",
+      "type": "listen",
+      "itemIds": ["l1-p-origin", "l1-dari"],
+      "evidence": "listening",
+      "prompt": "听，选出你听到的意思",
+      "audio": "Saya dari Tiongkok.",
+      "voice": "female",
+      "choices": [
+        { "text": "我来自中国。" },
+        { "text": "我要去中国。" },
+        { "text": "我是中国人。" }
+      ],
+      "answer": ["我来自中国。"],
+      "hint": "先抓 dari 这个词，它在说“来处”。",
+      "why": "dari = 从/来自；Saya dari Tiongkok 是“我来自中国”。“我是中国人”则是 Saya orang Tiongkok。"
+    },
+    {
+      "id": "l1-ear-2",
+      "type": "listen",
+      "itemIds": ["l1-p-origin", "l1-bapak", "l1-mana"],
+      "evidence": "listening",
+      "prompt": "听，选出正确的意思",
+      "audio": "Bapak dari mana?",
+      "voice": "female",
+      "choices": [
+        { "text": "您从哪里来？" },
+        { "text": "您好吗？" },
+        { "text": "您叫什么名字？" }
+      ],
+      "answer": ["您从哪里来？"],
+      "hint": "句尾的 mana 是“哪里”。",
+      "why": "Bapak 是礼貌称呼，dari mana 问来处；语序不需要倒装。"
+    },
+    {
+      "id": "l1-ear-3",
+      "type": "listen",
+      "itemIds": [],
+      "evidence": "listening",
+      "prompt": "只凭耳朵：你听到的是哪一个词？",
+      "audio": "cari",
+      "voice": "female",
+      "choices": [
+        { "text": "cari" },
+        { "text": "jari" }
+      ],
+      "answer": ["cari"],
+      "hint": "c 像拼音 q（不送气），j 像拼音 j。",
+      "why": "cari = 找，jari = 手指。c 在印尼语中读 /tʃ/，j 读 /dʒ/；听的时候注意开头那一下。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l1-prod-1",
+      "type": "type",
+      "itemIds": ["l1-p-zero", "l1-nama"],
+      "evidence": "production",
+      "prompt": "用印尼语写：我叫王。",
+      "answer": ["Saya Wang.", "Nama saya Wang."],
+      "audio": "Saya Wang.",
+      "voice": "female",
+      "hint": "从 Saya 或 Nama saya 开始。",
+      "why": "两个说法都自然：Saya Wang 直截了当；Nama saya Wang 更明确。不需要 adalah。"
+    },
+    {
+      "id": "l1-prod-2",
+      "type": "respond",
+      "itemIds": ["l1-p-origin", "l1-dari"],
+      "evidence": "production",
+      "prompt": "对方问：Bapak dari mana? 你是中国人，怎么回答？",
+      "scenario": "小区门口的邻居",
+      "audio": "Bapak dari mana?",
+      "voice": "female",
+      "answer": ["Saya dari Tiongkok."],
+      "hint": "Saya + dari + 国家。",
+      "why": "用 dari 回答来处。对 Bapak 的问题，回答时用 saya 很自然；不必重复 Bapak。"
+    },
+    {
+      "id": "l1-prod-3",
+      "type": "build",
+      "itemIds": ["l1-senang-berkenalan"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：很高兴认识您，女士。",
+      "tokens": ["Senang", "berkenalan", "Bu"],
+      "answer": ["Senang berkenalan, Bu."],
+      "audio": "Senang berkenalan, Bu.",
+      "voice": "female",
+      "hint": "先说感受，再说称呼。",
+      "why": "senang berkenalan 是一个整体表达；称呼 Bu 放在句尾，并用逗号隔开。"
+    },
+    {
+      "id": "l1-prod-4",
+      "type": "type",
+      "itemIds": ["l1-terima-kasih", "l1-bapak"],
+      "evidence": "production",
+      "prompt": "用印尼语写：谢谢，先生。",
+      "answer": ["Terima kasih, Pak.", "Terima kasih, Bapak."],
+      "audio": "Terima kasih, Pak.",
+      "voice": "female",
+      "hint": "感谢 + 称呼。",
+      "why": "Terima kasih 后面可以直接加称呼；Pak 是 Bapak 的常用缩略形式。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l1-transfer-1",
+      "type": "respond",
+      "itemIds": ["l1-p-origin", "l1-dari", "l1-saya"],
+      "evidence": "transfer",
+      "prompt": "换个场景：办公室新同事问你：Selamat pagi. Anda dari mana? 请回答你来自中国。",
+      "scenario": "办公室",
+      "audio": "Selamat pagi. Anda dari mana?",
+      "voice": "male",
+      "answer": ["Saya dari Tiongkok.", "Selamat pagi. Saya dari Tiongkok."],
+      "hint": "先不用重复问候，直接回答来处也可以。",
+      "why": "问的是来处，用 dari 回答；句首是否重复问候都可以，但不要只回答“Tiongkok”就停下。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l1-exit-1",
+      "type": "build",
+      "itemIds": ["l1-p-origin", "l1-dari"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“我来自中国。”",
+      "tokens": ["Saya", "dari", "Tiongkok"],
+      "answer": ["Saya dari Tiongkok."],
+      "audio": "Saya dari Tiongkok.",
+      "voice": "female",
+      "hint": "S + dari + 地方。",
+      "why": "这句话是本课最核心的来处表达。先有 Saya，再有 dari，最后是地方。"
+    },
+    {
+      "id": "l1-exit-2",
+      "type": "type",
+      "itemIds": ["l1-p-zero", "l1-nama"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“我叫王。”",
+      "answer": ["Saya Wang.", "Nama saya Wang."],
+      "audio": "Saya Wang.",
+      "voice": "female",
+      "hint": "任选一种：Saya + 名字；或 Nama saya + 名字。",
+      "why": "不需要“是”。写完后试着不看屏幕，把这句话说给自己听。"
+    }
+  ],
+  "wordFamily": null,
+  "variants": [
+    {
+      "label": "标准 / 礼貌",
+      "text": "Saya dari Tiongkok. Senang berkenalan.",
+      "zh": "我来自中国。很高兴认识您。",
+      "note": "对同事、客户、长辈都安全；正式场合优先用这一组。"
+    },
+    {
+      "label": "日常口语",
+      "text": "Aku dari Tiongkok. Senang kenalan.",
+      "zh": "我来自中国。很高兴认识你。",
+      "note": "对朋友或同龄人。aku = saya（更亲近）；kenalan 是 berkenalan 的口语省略。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Bapak dari mana?",
+    "zh": "您从哪里来？",
+    "use": "邻里/同事的寒暄。听到时可以简单回答来处，不必讲很长的故事。"
+  },
+  "culture": "在印尼，Bapak/Ibu + 名字或直接 Pak/Bu 是最稳妥的称呼。很多印尼人只有一个名字，不要拆成姓和名。Tiongkok 是“中国”的正式、尊重说法之一；避免使用可能冒犯的旧称。",
+  "pronunciation": {
+    "title": "先听四个不一样的声音",
+    "intro": "印尼语拼写很“诚实”，看到字母基本能读。汉语母语者先注意 c、j、ng、ny 四个。",
+    "points": [
+      { "spell": "c", "sound": "/tʃ/", "example": "cinta", "zh": "爱", "note": "像拼音 q，但不送气；不要读成 k。" },
+      { "spell": "j", "sound": "/dʒ/", "example": "jalan", "zh": "路", "note": "像拼音 j，声带要振动；不要读成 y。" },
+      { "spell": "ng", "sound": "/ŋ/", "example": "orang", "zh": "人", "note": "后鼻音，像“英”的尾音。" },
+      { "spell": "ny", "sound": "/ɲ/", "example": "nyamuk", "zh": "蚊子", "note": "像“娘”的声母。" }
+    ],
+    "eNote": "字母 e 常见两种读法：meja 更接近“诶”，besar/enam 更接近轻短的“呃”。先听，不必一开始就分得清。"
+  }
+}

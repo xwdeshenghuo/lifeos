@@ -1,0 +1,14 @@
+{
+  "name": "@lifeos/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@lifeos/data": "0.1.0",
+    "@lifeos/kernel": "0.1.0",
+    "@lifeos/learning": "0.1.0",
+    "@lifeos/module-indonesian": "0.1.0",
+    "@lifeos/presentation": "0.1.0",
+    "@lifeos/srs-fsrs": "0.1.0"
+  }
+}

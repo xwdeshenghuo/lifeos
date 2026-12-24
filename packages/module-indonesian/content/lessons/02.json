@@ -1,0 +1,518 @@
+{
+  "id": 2,
+  "slug": "ini-apa",
+  "anchor": "kamar",
+  "place": "Kamar Kos",
+  "placeZh": "租住的房间",
+  "title": "Ini apa?",
+  "titleZh": "这是什么？",
+  "subtitle": "把东西、距离、归属和不属于说清楚",
+  "minutes": 9,
+  "canDo": [
+    "用 Ini/Itu 指出近处和远处的东西",
+    "问“这是什么/那是谁”，并回答",
+    "说某物是谁的，理解修饰语后置",
+    "用 bukan 否定名词或身份"
+  ],
+  "hook": {
+    "idn": "Ini kunci kamar saya. Itu bukan kunci.",
+    "zh": "这是我的房间钥匙。那不是钥匙。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Sari",
+      "role": "住客",
+      "voice": "female",
+      "idn": "Permisi, Bu. Ini apa?",
+      "zh": "打扰一下，女士。这是什么？"
+    },
+    {
+      "speaker": "Ibu Kos",
+      "role": "房东",
+      "voice": "female",
+      "idn": "Ini kunci kamar. Ini kunci Anda.",
+      "zh": "这是房间钥匙。这是您的钥匙。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "住客",
+      "voice": "female",
+      "idn": "Itu juga kunci?",
+      "zh": "那也是钥匙吗？"
+    },
+    {
+      "speaker": "Ibu Kos",
+      "role": "房东",
+      "voice": "female",
+      "idn": "Bukan. Itu bukan kunci. Itu kartu akses.",
+      "zh": "不是。那不是钥匙。那是门禁卡。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "住客",
+      "voice": "female",
+      "idn": "Oh, maaf. Terima kasih, Bu.",
+      "zh": "哦，抱歉。谢谢，女士。"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l2-ini",
+      "idn": "ini",
+      "zh": "这；这个",
+      "kind": "word",
+      "note": "指离说话人近的东西；放在名词前表示“这……”，放在名词后表示“……这个”。",
+      "contexts": [
+        { "idn": "Ini kunci kamar.", "zh": "这是房间钥匙。", "scene": "kamar" },
+        { "idn": "Kamar ini kecil.", "zh": "这个房间很小。", "scene": "kamar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-itu",
+      "idn": "itu",
+      "zh": "那；那个",
+      "kind": "word",
+      "note": "指离说话人远的东西；也可以指“你说的那件事”。",
+      "contexts": [
+        { "idn": "Itu bukan kunci.", "zh": "那不是钥匙。", "scene": "kamar" },
+        { "idn": "Itu kartu akses.", "zh": "那是门禁卡。", "scene": "kamar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-apa",
+      "idn": "apa",
+      "zh": "什么",
+      "kind": "word",
+      "note": "问事物。可以放句首（Apa ini?）或名词后（Ini apa?），两种都对。",
+      "contexts": [
+        { "idn": "Ini apa?", "zh": "这是什么？", "scene": "kamar" },
+        { "idn": "Apa itu?", "zh": "那是什么？", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-siapa",
+      "idn": "siapa",
+      "zh": "谁",
+      "kind": "word",
+      "note": "问人。Siapa itu? 和 Itu siapa? 都可以。",
+      "contexts": [
+        { "idn": "Siapa itu?", "zh": "那是谁？", "scene": "kamar" },
+        { "idn": "Dia siapa?", "zh": "他/她是谁？", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-bukan",
+      "idn": "bukan",
+      "zh": "不是（否定名词/身份）",
+      "kind": "word",
+      "note": "否定“什么东西/什么身份”。This is not a key = Ini bukan kunci。否定动作/形容词用 tidak（第 3 课）。",
+      "contexts": [
+        { "idn": "Itu bukan kunci.", "zh": "那不是钥匙。", "scene": "kamar" },
+        { "idn": "Dia bukan guru.", "zh": "他/她不是老师。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-juga",
+      "idn": "juga",
+      "zh": "也",
+      "kind": "word",
+      "note": "放在被补充的成分后面：Itu juga kunci?（那也是钥匙吗？）；Saya juga. = 我也是。",
+      "contexts": [
+        { "idn": "Itu juga kunci?", "zh": "那也是钥匙吗？", "scene": "kamar" },
+        { "idn": "Saya juga mau.", "zh": "我也想要。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-kunci",
+      "idn": "kunci",
+      "zh": "钥匙",
+      "kind": "word",
+      "group": "thing",
+      "note": "kunci kamar = 房间钥匙；kunci saya = 我的钥匙。修饰语/所有者在后面。",
+      "contexts": [
+        { "idn": "Ini kunci kamar.", "zh": "这是房间钥匙。", "scene": "kamar" },
+        { "idn": "Kunci Anda ada di meja.", "zh": "您的钥匙在桌上。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-kamar",
+      "idn": "kamar",
+      "zh": "房间",
+      "kind": "word",
+      "group": "place",
+      "note": "kamar saya = 我的房间；kamar kecil = 小房间。名词中心词在前。",
+      "contexts": [
+        { "idn": "Ini kunci kamar.", "zh": "这是房间钥匙。", "scene": "kamar" },
+        { "idn": "Kamar saya ada di lantai dua.", "zh": "我的房间在二楼。", "scene": "kamar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-kartu",
+      "idn": "kartu",
+      "zh": "卡；卡片",
+      "kind": "word",
+      "group": "thing",
+      "note": "kartu akses = 门禁卡；kartu debit = 借记卡。",
+      "contexts": [
+        { "idn": "Ini kartu akses.", "zh": "这是门禁卡。", "scene": "kamar" },
+        { "idn": "Saya bayar pakai kartu.", "zh": "我用卡付款。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-permisi",
+      "idn": "permisi",
+      "zh": "打扰一下；借过",
+      "kind": "phrase",
+      "note": "引起注意、穿过人群、打断别人之前说。比 maaf 更偏“借过/打扰”。",
+      "contexts": [
+        { "idn": "Permisi, Bu. Ini apa?", "zh": "打扰一下，女士。这是什么？", "scene": "kamar" },
+        { "idn": "Permisi, mau lewat.", "zh": "借过一下，我想过去。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-maaf",
+      "idn": "maaf",
+      "zh": "对不起；抱歉",
+      "kind": "phrase",
+      "note": "做错事、打扰、没听清都可以用。Maaf, saya tidak paham 是“抱歉，我没听懂”。",
+      "contexts": [
+        { "idn": "Oh, maaf. Terima kasih, Bu.", "zh": "哦，抱歉。谢谢，女士。", "scene": "kamar" },
+        { "idn": "Maaf, saya telat.", "zh": "抱歉，我迟到了。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l2-dia",
+      "idn": "dia",
+      "zh": "他；她",
+      "kind": "word",
+      "group": "person",
+      "note": "不分性别，一个词通用。正式和口语都可以。",
+      "contexts": [
+        { "idn": "Dia siapa?", "zh": "他/她是谁？", "scene": "kantor" },
+        { "idn": "Dia bukan guru.", "zh": "他/她不是老师。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l2-p-point",
+      "label": "这/那 + 东西 + 谁的",
+      "pattern": "[Ini/Itu] + [benda] + [pemilik]",
+      "zh": "这/那是 + 某物 + 谁的",
+      "explain": "名词是中心，修饰语和所有者在后面：kunci kamar（房间钥匙）、kunci saya（我的钥匙）。中文的“我的房间钥匙”要倒过来。",
+      "examples": [
+        { "idn": "Ini kunci kamar.", "zh": "这是房间钥匙。", "scene": "kamar" },
+        { "idn": "Ini kunci Anda.", "zh": "这是您的钥匙。", "scene": "kamar" },
+        { "idn": "Itu kartu akses.", "zh": "那是门禁卡。", "scene": "kamar" }
+      ]
+    },
+    {
+      "id": "l2-p-question",
+      "label": "问是什么、是谁",
+      "pattern": "[Ini/Itu] + [apa/siapa]?",
+      "zh": "这/那是什么/谁？",
+      "explain": "问东西用 apa，问人用 siapa；语序可以不变，疑问词放句尾，也可以放句首：Ini apa? = Apa ini?",
+      "examples": [
+        { "idn": "Ini apa?", "zh": "这是什么？", "scene": "kamar" },
+        { "idn": "Itu siapa?", "zh": "那是谁？", "scene": "kantor" },
+        { "idn": "Dia siapa?", "zh": "他/她是谁？", "scene": "kantor" }
+      ]
+    },
+    {
+      "id": "l2-p-bukan",
+      "label": "不是某物/某身份",
+      "pattern": "[S] + bukan + [N]",
+      "zh": "……不是（名词）",
+      "explain": "bukan 专门否定名词或身份：Itu bukan kunci（那不是钥匙）、Dia bukan guru（他/她不是老师）。否定动作要在第 3 课学 tidak。",
+      "examples": [
+        { "idn": "Itu bukan kunci.", "zh": "那不是钥匙。", "scene": "kamar" },
+        { "idn": "Dia bukan guru.", "zh": "他/她不是老师。", "scene": "kantor" },
+        { "idn": "Ini bukan kartu akses.", "zh": "这不是门禁卡。", "scene": "kamar" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Itu bukan kunci.",
+    "zh": "那不是钥匙。",
+    "blocks": [
+      { "text": "Itu", "role": "subject", "roleZh": "指哪：那个" },
+      { "text": "bukan", "role": "negative", "roleZh": "否定名词：不是" },
+      { "text": "kunci", "role": "object", "roleZh": "被否定的事物：钥匙" }
+    ],
+    "why": "看到 bukan，先找它后面的名词：它否定的是“钥匙”这个身份/事物，不是某个动作。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "指一指，换一换",
+    "note": "先听每一种组合，再注意中文和印尼语的名词顺序：东西在前，修饰/所有者在后。",
+    "frames": [
+      {
+        "id": "l2-frame-possessive",
+        "slots": [
+          {
+            "key": "dem",
+            "label": "这/那",
+            "options": [
+              { "idn": "Ini", "zh": "这" },
+              { "idn": "Itu", "zh": "那" }
+            ]
+          },
+          {
+            "key": "thing",
+            "label": "东西",
+            "options": [
+              { "idn": "kunci", "zh": "钥匙" },
+              { "idn": "kartu", "zh": "卡" },
+              { "idn": "kamar", "zh": "房间" }
+            ]
+          },
+          {
+            "key": "owner",
+            "label": "谁的",
+            "options": [
+              { "idn": "saya", "zh": "我" },
+              { "idn": "Anda", "zh": "您" }
+            ]
+          }
+        ],
+        "zhTemplate": "{dem}是{owner}的{thing}"
+      },
+      {
+        "id": "l2-frame-question",
+        "slots": [
+          {
+            "key": "dem",
+            "label": "这/那",
+            "options": [
+              { "idn": "Ini", "zh": "这" },
+              { "idn": "Itu", "zh": "那" }
+            ]
+          },
+          {
+            "key": "q",
+            "label": "问什么",
+            "options": [
+              { "idn": "apa?", "zh": "什么" },
+              { "idn": "siapa?", "zh": "谁" }
+            ]
+          }
+        ],
+        "zhTemplate": "{dem}是{q}？"
+      },
+      {
+        "id": "l2-frame-bukan",
+        "slots": [
+          { "key": "subject", "label": "哪个", "fixed": "Itu" },
+          { "key": "neg", "label": "不是", "fixed": "bukan" },
+          {
+            "key": "thing",
+            "label": "什么",
+            "options": [
+              { "idn": "kunci", "zh": "钥匙" },
+              { "idn": "kartu", "zh": "卡" }
+            ]
+          }
+        ],
+        "zhTemplate": "那{neg}{thing}"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l2-ear-1",
+      "type": "listen",
+      "itemIds": ["l2-p-bukan", "l2-bukan", "l2-kunci"],
+      "evidence": "listening",
+      "prompt": "听，选出你听到的意思",
+      "audio": "Itu bukan kunci.",
+      "voice": "female",
+      "choices": [
+        { "text": "那不是钥匙。" },
+        { "text": "那是钥匙。" },
+        { "text": "那不是房间。" }
+      ],
+      "answer": ["那不是钥匙。"],
+      "hint": "听到 bukan，就知道是在否定后面的名词。",
+      "why": "bukan kunci 否定的是“钥匙”这个名词；不是“钥匙不开/不工作”。"
+    },
+    {
+      "id": "l2-ear-2",
+      "type": "listen",
+      "itemIds": ["l2-p-point", "l2-kamar", "l2-kunci"],
+      "evidence": "listening",
+      "prompt": "听，选出正确的意思",
+      "audio": "Ini kunci kamar Anda.",
+      "voice": "female",
+      "choices": [
+        { "text": "这是您房间的钥匙。" },
+        { "text": "这是房间钥匙的您。" },
+        { "text": "那是您的房间。" }
+      ],
+      "answer": ["这是您房间的钥匙。"],
+      "hint": "kunci kamar = 房间钥匙；Anda 说明钥匙归谁。",
+      "why": "kunci kamar Anda 的中心词是 kunci，kamar 说明类型，Anda 说明归属。中文要倒过来译。"
+    },
+    {
+      "id": "l2-ear-3",
+      "type": "listen",
+      "itemIds": ["l2-p-question", "l2-siapa"],
+      "evidence": "listening",
+      "prompt": "听，选出你听到的意思",
+      "audio": "Siapa itu?",
+      "voice": "female",
+      "choices": [
+        { "text": "那是谁？" },
+        { "text": "那是什么？" },
+        { "text": "那是哪里？" }
+      ],
+      "answer": ["那是谁？"],
+      "hint": "siapa 专门问人。",
+      "why": "siapa = 谁；问东西用 apa，问地方用 mana。"
+    },
+    {
+      "id": "l2-ear-4",
+      "type": "listen",
+      "itemIds": ["l2-kartu", "l2-p-point"],
+      "evidence": "listening",
+      "prompt": "女房东说的是什么卡？",
+      "audio": "Ini kartu akses.",
+      "voice": "female",
+      "choices": [
+        { "text": "门禁卡" },
+        { "text": "银行卡" },
+        { "text": "房间钥匙" }
+      ],
+      "answer": ["门禁卡"],
+      "hint": "akses 是“进出/访问”。",
+      "why": "kartu akses 是进入房间/楼道的门禁卡；kartu debit 才是借记卡。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l2-prod-1",
+      "type": "type",
+      "itemIds": ["l2-p-point", "l2-kunci", "l2-kamar"],
+      "evidence": "production",
+      "prompt": "用印尼语写：这是我的房间钥匙。",
+      "answer": ["Ini kunci kamar saya."],
+      "audio": "Ini kunci kamar saya.",
+      "voice": "female",
+      "hint": "Ini + kunci + kamar + saya。",
+      "why": "所有者和类型都放在名词后面；中文“我的房间钥匙”是反过来的。"
+    },
+    {
+      "id": "l2-prod-2",
+      "type": "type",
+      "itemIds": ["l2-p-bukan", "l2-bukan", "l2-kunci"],
+      "evidence": "production",
+      "prompt": "用印尼语写：那不是钥匙。",
+      "answer": ["Itu bukan kunci."],
+      "audio": "Itu bukan kunci.",
+      "voice": "female",
+      "hint": "Itu + bukan + kunci。",
+      "why": "否定名词用 bukan；不要说 Itu tidak kunci。"
+    },
+    {
+      "id": "l2-prod-3",
+      "type": "build",
+      "itemIds": ["l2-p-question", "l2-siapa", "l2-dia"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：他/她是谁？",
+      "tokens": ["Dia", "siapa"],
+      "answer": ["Dia siapa?"],
+      "audio": "Dia siapa?",
+      "voice": "female",
+      "hint": "主语 + 问人的词。",
+      "why": "问人用 siapa；Dia siapa? 语序不变，句尾问号就够。"
+    },
+    {
+      "id": "l2-prod-4",
+      "type": "type",
+      "itemIds": ["l2-p-question", "l2-apa"],
+      "evidence": "production",
+      "prompt": "用印尼语问：这是什么？",
+      "answer": ["Ini apa?", "Apa ini?"],
+      "audio": "Ini apa?",
+      "voice": "female",
+      "hint": "Ini 和 apa 可以互换位置。",
+      "why": "两种语序都自然。先记住一种即可：Ini apa?"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l2-transfer-1",
+      "type": "respond",
+      "itemIds": ["l2-p-point", "l2-kartu"],
+      "evidence": "transfer",
+      "prompt": "换个场景：在办公室，同事指着一张卡问：Ini apa? 你回答：这是门禁卡。",
+      "scenario": "办公室",
+      "audio": "Ini apa?",
+      "voice": "male",
+      "answer": ["Ini kartu akses."],
+      "hint": "Ini + kartu + akses。",
+      "why": "同一个“这/那是 + 东西”结构，在房间叫 kunci kamar，在办公室可以是 kartu akses。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l2-exit-1",
+      "type": "build",
+      "itemIds": ["l2-p-bukan", "l2-bukan", "l2-kunci"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“那不是我的钥匙。”",
+      "tokens": ["Itu", "bukan", "kunci", "saya"],
+      "answer": ["Itu bukan kunci saya."],
+      "audio": "Itu bukan kunci saya.",
+      "voice": "female",
+      "hint": "Itu + bukan + kunci + 谁的。",
+      "why": "否定名词用 bukan；所有者在最后。"
+    },
+    {
+      "id": "l2-exit-2",
+      "type": "type",
+      "itemIds": ["l2-p-point", "l2-kamar", "l2-kunci"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“这是您的房间钥匙。”",
+      "answer": ["Ini kunci kamar Anda."],
+      "audio": "Ini kunci kamar Anda.",
+      "voice": "female",
+      "hint": "Ini + kunci + kamar + Anda。",
+      "why": "名词中心词在前，类型和所有者依次在后。"
+    }
+  ],
+  "wordFamily": null,
+  "variants": [
+    {
+      "label": "标准 / 礼貌",
+      "text": "Ini kunci Anda.",
+      "zh": "这是您的钥匙。",
+      "note": "对房东、同事、陌生人都稳妥。"
+    },
+    {
+      "label": "日常口语",
+      "text": "Ini kunci kamu.",
+      "zh": "这是你的钥匙。",
+      "note": "对朋友/熟人用 kamu；更口语还可以说 kuncimu。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Permisi, Bu. Ini apa?",
+    "zh": "打扰一下，女士。这是什么？",
+    "use": "看到不认识的东西，或需要打断别人时。先 Permisi，再问问题。"
+  },
+  "culture": "进别人家、办公室或房间前，先说 Permisi。指东西可以用 Ini/Itu；不要用手指着人。Bukan 可以单独回答“不是”，但对长辈/工作人员最好补一句完整句。"
+}

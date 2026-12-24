@@ -1,0 +1,535 @@
+{
+  "id": 3,
+  "slug": "mau-ke-mana",
+  "anchor": "jalan",
+  "place": "Jalan Melati",
+  "placeZh": "茉莉街口",
+  "title": "Mau ke mana?",
+  "titleZh": "去哪儿？",
+  "subtitle": "想去哪里、想做什么，以及“不”放在哪里",
+  "minutes": 9,
+  "canDo": [
+    "说自己想去哪里、想做什么",
+    "问别人要去哪里",
+    "用 tidak 否定动词/意愿，而不是用 bukan",
+    "区分 kita（含听者）和 kami（不含听者）"
+  ],
+  "hook": {
+    "idn": "Saya mau ke pasar. Saya mau beli sayur.",
+    "zh": "我想去市场。我想买菜。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Budi",
+      "role": "同事",
+      "voice": "male",
+      "idn": "Selamat pagi, Bu. Mau ke mana?",
+      "zh": "早上好，女士。您要去哪儿？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "邻居",
+      "voice": "female",
+      "idn": "Saya mau ke pasar. Mau beli sayur.",
+      "zh": "我要去市场。想买菜。"
+    },
+    {
+      "speaker": "Budi",
+      "role": "同事",
+      "voice": "male",
+      "idn": "Saya mau ke kantor. Kantor saya dekat pasar.",
+      "zh": "我要去办公室。我的办公室在市场附近。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "邻居",
+      "voice": "female",
+      "idn": "Oh, kita searah. Ayo!",
+      "zh": "哦，我们同路。走吧！"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l3-mau",
+      "idn": "mau",
+      "zh": "想；要",
+      "kind": "word",
+      "note": "后面直接接动词或 ke + 地方：mau beli（想买）、mau ke pasar（想去市场）。更正式可用 ingin。",
+      "contexts": [
+        { "idn": "Saya mau ke pasar.", "zh": "我想去市场。", "scene": "jalan" },
+        { "idn": "Dia mau beli sayur.", "zh": "他/她想买菜。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-ke",
+      "idn": "ke",
+      "zh": "到；向",
+      "kind": "word",
+      "note": "表示移动的方向/目的地：ke pasar（去市场）。所在位置用 di（第 6 课）：di pasar（在市场）。",
+      "contexts": [
+        { "idn": "Saya mau ke kantor.", "zh": "我想去办公室。", "scene": "jalan" },
+        { "idn": "Dia mau ke pasar.", "zh": "他/她想去市场。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-pasar",
+      "idn": "pasar",
+      "zh": "市场",
+      "kind": "word",
+      "group": "place",
+      "note": "pasar tradisional = 传统市场；pasar modern = 现代市场。",
+      "contexts": [
+        { "idn": "Saya mau ke pasar.", "zh": "我想去市场。", "scene": "jalan" },
+        { "idn": "Pasar dekat kantor.", "zh": "市场离办公室近。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-kantor",
+      "idn": "kantor",
+      "zh": "办公室",
+      "kind": "word",
+      "group": "place",
+      "note": "Kantor saya dekat pasar = 我的办公室在市场附近。",
+      "contexts": [
+        { "idn": "Saya mau ke kantor.", "zh": "我想去办公室。", "scene": "jalan" },
+        { "idn": "Kantor saya dekat pasar.", "zh": "我的办公室在市场附近。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-beli",
+      "idn": "beli",
+      "zh": "买",
+      "kind": "word",
+      "note": "日常口语直接用 beli；正式/书面常用 membeli。",
+      "contexts": [
+        { "idn": "Saya mau beli sayur.", "zh": "我想买菜。", "scene": "pasar" },
+        { "idn": "Dia mau beli makan.", "zh": "他/她想买吃的。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-sayur",
+      "idn": "sayur",
+      "zh": "蔬菜",
+      "kind": "word",
+      "group": "thing",
+      "note": "sayur 是蔬菜总称；sayuran 更偏“蔬菜类/菜”。",
+      "contexts": [
+        { "idn": "Saya mau beli sayur.", "zh": "我想买菜。", "scene": "pasar" },
+        { "idn": "Sayur ini segar.", "zh": "这菜很新鲜。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-dekat",
+      "idn": "dekat",
+      "zh": "近；附近",
+      "kind": "word",
+      "note": "Kantor saya dekat pasar = 我的办公室在市场附近。问离这里远不远：Jauh dari sini?",
+      "contexts": [
+        { "idn": "Kantor saya dekat pasar.", "zh": "我的办公室在市场附近。", "scene": "kantor" },
+        { "idn": "Pasar dekat sini.", "zh": "市场离这里很近。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-jauh",
+      "idn": "jauh",
+      "zh": "远",
+      "kind": "word",
+      "note": "dekat 的近邻反义词；Tidak jauh = 不远。",
+      "contexts": [
+        { "idn": "Kantor saya tidak jauh.", "zh": "我的办公室不远。", "scene": "kantor" },
+        { "idn": "Pasar jauh dari sini?", "zh": "市场离这里远吗？", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-sekarang",
+      "idn": "sekarang",
+      "zh": "现在",
+      "kind": "word",
+      "group": "time",
+      "note": "放在句首或句尾都可以：Sekarang saya mau ke kantor. / Saya mau ke kantor sekarang.",
+      "contexts": [
+        { "idn": "Sekarang saya mau ke kantor.", "zh": "我现在想去办公室。", "scene": "jalan" },
+        { "idn": "Kita mulai sekarang.", "zh": "我们现在开始。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-kita",
+      "idn": "kita",
+      "zh": "咱们（包含听者）",
+      "kind": "word",
+      "group": "person",
+      "note": "kita = 我 + 你（以及可能还有别人）。说“我们一起走吧”用 kita。",
+      "contexts": [
+        { "idn": "Kita searah.", "zh": "咱们同路。", "scene": "jalan" },
+        { "idn": "Kita mulai sekarang.", "zh": "咱们现在开始。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-kami",
+      "idn": "kami",
+      "zh": "我们（不包含听者）",
+      "kind": "word",
+      "group": "person",
+      "note": "kami = 我 + 他/她/他们，不含正在对话的对方。向客户/上级说“我们会处理”用它。",
+      "contexts": [
+        { "idn": "Kami mau ke kantor.", "zh": "我们要去办公室（不含听者）。", "scene": "kantor" },
+        { "idn": "Kami kerja di sini.", "zh": "我们在这里工作。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-ayo",
+      "idn": "ayo",
+      "zh": "走吧；来吧",
+      "kind": "phrase",
+      "note": "邀请/催促大家一起行动。Ayo ke pasar. = 走，去市场。",
+      "contexts": [
+        { "idn": "Ayo!", "zh": "走吧！", "scene": "jalan" },
+        { "idn": "Ayo ke pasar.", "zh": "走，去市场。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-tidak",
+      "idn": "tidak",
+      "zh": "不；没有（否定动词/形容词）",
+      "kind": "word",
+      "note": "tidak 否定动作/状态：tidak mau（不想）、tidak jauh（不远）。否定名词/身份用 bukan。",
+      "contexts": [
+        { "idn": "Saya tidak mau ke pasar.", "zh": "我不想去市场。", "scene": "jalan" },
+        { "idn": "Kantor saya tidak jauh.", "zh": "我的办公室不远。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l3-pergi",
+      "idn": "pergi",
+      "zh": "去；离开",
+      "kind": "word",
+      "note": "pergi 可以单独用，也可以说 pergi ke + 地方；问去哪儿常说 mau ke mana，不一定用 pergi。",
+      "contexts": [
+        { "idn": "Saya mau pergi ke pasar.", "zh": "我想去市场。", "scene": "jalan" },
+        { "idn": "Dia tidak pergi hari ini.", "zh": "他/她今天不去。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l3-p-mau",
+      "label": "想做 / 想去",
+      "pattern": "[S] + mau + [verb] / [ke + tempat]",
+      "zh": "某人想（做某事 / 去某地）",
+      "explain": "mau 后面直接接动词，不用加相当于“to”的词；去某地则用 mau + ke + 地方。动词不随人称变化。",
+      "examples": [
+        { "idn": "Saya mau ke pasar.", "zh": "我想去市场。", "scene": "jalan" },
+        { "idn": "Saya mau beli sayur.", "zh": "我想买菜。", "scene": "pasar" },
+        { "idn": "Dia mau ke kantor.", "zh": "他/她想去办公室。", "scene": "kantor" }
+      ]
+    },
+    {
+      "id": "l3-p-tidak",
+      "label": "否定意愿",
+      "pattern": "[S] + tidak + mau + [...]",
+      "zh": "某人不想……",
+      "explain": "tidak 放在动词/形容词前面。不要说 Saya bukan mau；bukan 是留给名词的。",
+      "examples": [
+        { "idn": "Saya tidak mau ke pasar.", "zh": "我不想去市场。", "scene": "jalan" },
+        { "idn": "Dia tidak mau beli sayur.", "zh": "他/她不想买菜。", "scene": "pasar" },
+        { "idn": "Kantor saya tidak jauh.", "zh": "我的办公室不远。", "scene": "kantor" }
+      ]
+    },
+    {
+      "id": "l3-p-kita",
+      "label": "咱们 / 我们",
+      "pattern": "[Kita] + ... vs [Kami] + ...",
+      "zh": "kita 含听者；kami 不含听者",
+      "explain": "kita 把正在对话的人也包含进来；kami 把对方排除在外。说“咱们走吧”用 kita；向客户/上级汇报“我们会做”用 kami。",
+      "examples": [
+        { "idn": "Kita mau ke pasar.", "zh": "咱们要去市场（包括你）。", "scene": "jalan" },
+        { "idn": "Kami mau ke kantor.", "zh": "我们要去办公室（不包括你）。", "scene": "kantor" },
+        { "idn": "Kita mulai sekarang.", "zh": "咱们现在开始。", "scene": "kantor" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Saya mau ke pasar.",
+    "zh": "我想去市场。",
+    "blocks": [
+      { "text": "Saya", "role": "subject", "roleZh": "谁：我" },
+      { "text": "mau", "role": "verb", "roleZh": "意愿：想" },
+      { "text": "ke", "role": "prep", "roleZh": "方向：去" },
+      { "text": "pasar", "role": "place", "roleZh": "地方：市场" }
+    ],
+    "why": "mau 像一块“想”的积木，后面可以接动作（beli sayur），也可以接方向（ke pasar）。没有 to，也没有动词变形。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "想看什么、想去哪里",
+    "note": "选一个主语，再选一个动作。注意 kita 包含听者，kami 不包含听者。",
+    "frames": [
+      {
+        "id": "l3-frame-mau",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Saya", "zh": "我" },
+              { "idn": "Anda", "zh": "您" },
+              { "idn": "Kita", "zh": "咱们（含听者）" },
+              { "idn": "Kami", "zh": "我们（不含听者）" }
+            ]
+          },
+          { "key": "mau", "label": "想", "fixed": "mau" },
+          {
+            "key": "action",
+            "label": "做什么",
+            "options": [
+              { "idn": "ke pasar", "zh": "去市场" },
+              { "idn": "ke kantor", "zh": "去办公室" },
+              { "idn": "beli sayur", "zh": "买菜" }
+            ]
+          }
+        ],
+        "zhTemplate": "{subject}想{action}"
+      },
+      {
+        "id": "l3-frame-not-want",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Saya", "zh": "我" },
+              { "idn": "Dia", "zh": "他/她" }
+            ]
+          },
+          { "key": "not", "label": "不", "fixed": "tidak" },
+          { "key": "mau", "label": "想", "fixed": "mau" },
+          {
+            "key": "action",
+            "label": "做什么",
+            "options": [
+              { "idn": "ke pasar", "zh": "去市场" },
+              { "idn": "ke kantor", "zh": "去办公室" }
+            ]
+          }
+        ],
+        "zhTemplate": "{subject}不想{action}"
+      },
+      {
+        "id": "l3-frame-question",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Anda", "zh": "您" },
+              { "idn": "Dia", "zh": "他/她" }
+            ]
+          },
+          { "key": "mau", "label": "想", "fixed": "mau" },
+          { "key": "ke", "label": "去", "fixed": "ke" },
+          { "key": "q", "label": "哪里", "fixed": "mana?" }
+        ],
+        "zhTemplate": "{subject}想去哪里？"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l3-ear-1",
+      "type": "listen",
+      "itemIds": ["l3-p-mau", "l3-pasar", "l3-mau"],
+      "evidence": "listening",
+      "prompt": "听，选出你听到的意思",
+      "audio": "Saya mau ke pasar.",
+      "voice": "female",
+      "choices": [
+        { "text": "我想去市场。" },
+        { "text": "我买了市场。" },
+        { "text": "我在市场。" }
+      ],
+      "answer": ["我想去市场。"],
+      "hint": "mau = 想；ke = 去/到。",
+      "why": "mau ke pasar 表示意愿和方向；不是已经在市场（那是 di pasar）。"
+    },
+    {
+      "id": "l3-ear-2",
+      "type": "listen",
+      "itemIds": ["l3-p-mau", "l3-kantor", "l3-dekat"],
+      "evidence": "listening",
+      "prompt": "听，选出正确的意思",
+      "audio": "Kantor saya dekat pasar.",
+      "voice": "male",
+      "choices": [
+        { "text": "我的办公室在市场附近。" },
+        { "text": "我的办公室在市场里面。" },
+        { "text": "市场离办公室很远。" }
+      ],
+      "answer": ["我的办公室在市场附近。"],
+      "hint": "dekat = 近/附近。",
+      "why": "dekat pasar = 在市场附近；不是“在……里面”（di dalam）。"
+    },
+    {
+      "id": "l3-ear-3",
+      "type": "listen",
+      "itemIds": ["l3-p-tidak", "l3-tidak", "l3-mau"],
+      "evidence": "listening",
+      "prompt": "听，选出正确的意思",
+      "audio": "Saya tidak mau ke kantor.",
+      "voice": "female",
+      "choices": [
+        { "text": "我不想去办公室。" },
+        { "text": "我没去办公室。" },
+        { "text": "我不是办公室。" }
+      ],
+      "answer": ["我不想去办公室。"],
+      "hint": "tidak 放在 mau 前面。",
+      "why": "tidak mau = 不想；“还没去”是 belum pergi；“不是办公室”会用 bukan。"
+    },
+    {
+      "id": "l3-ear-4",
+      "type": "listen",
+      "itemIds": ["l3-p-kita", "l3-kami", "l3-kita"],
+      "evidence": "listening",
+      "prompt": "说话人的“我们”包含听话的人吗？",
+      "audio": "Kami mau ke kantor.",
+      "voice": "female",
+      "choices": [
+        { "text": "不包含听话的人。" },
+        { "text": "包含听话的人。" }
+      ],
+      "answer": ["不包含听话的人。"],
+      "hint": "kami 和 kita 哪一个含听者？",
+      "why": "kami = 我们（不含听者）；kita = 咱们（含听者）。这是本课最容易忽略的差别。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l3-prod-1",
+      "type": "type",
+      "itemIds": ["l3-p-mau", "l3-mau", "l3-pasar"],
+      "evidence": "production",
+      "prompt": "用印尼语写：我想去市场。",
+      "answer": ["Saya mau ke pasar."],
+      "audio": "Saya mau ke pasar.",
+      "voice": "female",
+      "hint": "Saya + mau + ke + pasar。",
+      "why": "mau 后面直接接 ke + 地方；不用加“是/去”的助动词。"
+    },
+    {
+      "id": "l3-prod-2",
+      "type": "type",
+      "itemIds": ["l3-p-tidak", "l3-tidak", "l3-mau"],
+      "evidence": "production",
+      "prompt": "用印尼语写：我不想去办公室。",
+      "answer": ["Saya tidak mau ke kantor."],
+      "audio": "Saya tidak mau ke kantor.",
+      "voice": "female",
+      "hint": "Saya + tidak + mau + ke kantor。",
+      "why": "否定意愿用 tidak 放在 mau 前。bukan 不能否定 mau。"
+    },
+    {
+      "id": "l3-prod-3",
+      "type": "build",
+      "itemIds": ["l3-p-mau", "l3-beli", "l3-sayur"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：我想买菜。",
+      "tokens": ["Saya", "mau", "beli", "sayur"],
+      "answer": ["Saya mau beli sayur."],
+      "audio": "Saya mau beli sayur.",
+      "voice": "female",
+      "hint": "谁 + 想 + 买 + 菜。",
+      "why": "mau 后面是动词 beli，再接宾语 sayur。印尼语动词不需要变形。"
+    },
+    {
+      "id": "l3-prod-4",
+      "type": "type",
+      "itemIds": ["l3-p-kita", "l3-kita"],
+      "evidence": "production",
+      "prompt": "你想约上正在和你说话的对方一起去市场。用 kita 写：咱们想去市场。",
+      "answer": ["Kita mau ke pasar."],
+      "audio": "Kita mau ke pasar.",
+      "voice": "female",
+      "hint": "用 kita，因为听者也要一起去。",
+      "why": "kita 包含听者；如果你想说的是“我们（不包括你）要去市场”，才用 Kami mau ke pasar。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l3-transfer-1",
+      "type": "respond",
+      "itemIds": ["l3-p-mau", "l3-p-tidak"],
+      "evidence": "transfer",
+      "prompt": "换个场景：在办公室，同事问 Mau ke mana? 你回答：我现在想先去市场，再回办公室。",
+      "scenario": "办公室门口",
+      "audio": "Mau ke mana?",
+      "voice": "male",
+      "answer": ["Sekarang saya mau ke pasar.", "Saya mau ke pasar sekarang.", "Saya mau ke pasar lalu ke kantor."],
+      "hint": "用 Sekarang + Saya + mau + ke pasar 即可；不必一次说两件事。",
+      "why": "问去向时先说目的地就够。sekarang 可放句首或句尾。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l3-exit-1",
+      "type": "build",
+      "itemIds": ["l3-p-mau", "l3-beli", "l3-sayur"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“我想买菜。”",
+      "tokens": ["Saya", "mau", "beli", "sayur"],
+      "answer": ["Saya mau beli sayur."],
+      "audio": "Saya mau beli sayur.",
+      "voice": "female",
+      "hint": "谁 + 想 + 动作 + 东西。",
+      "why": "mau + 动词原形；不用加 to，也不用改变 beli。"
+    },
+    {
+      "id": "l3-exit-2",
+      "type": "type",
+      "itemIds": ["l3-p-tidak", "l3-tidak", "l3-mau"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“我不想去市场。”",
+      "answer": ["Saya tidak mau ke pasar."],
+      "audio": "Saya tidak mau ke pasar.",
+      "voice": "female",
+      "hint": "tidak 放在 mau 前。",
+      "why": "否定意愿：Saya + tidak + mau + ke pasar。"
+    }
+  ],
+  "wordFamily": null,
+  "variants": [
+    {
+      "label": "标准 / 中性",
+      "text": "Saya mau ke pasar.",
+      "zh": "我想去市场。",
+      "note": "同事、客户、陌生人都可以用。更书面的“想要”是 ingin。"
+    },
+    {
+      "label": "日常口语",
+      "text": "Aku mau ke pasar.",
+      "zh": "我想去市场。",
+      "note": "对朋友或同龄人。注意：aku 只适用于亲近关系；对长辈/客户仍用 saya。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Mau ke mana?",
+    "zh": "去哪儿？",
+    "use": "熟人打招呼的常用问句，常省略 Anda。回答一个目的地就行，不必解释全部计划。"
+  },
+  "culture": "kita（咱们，含听者）和 kami（我们，不含听者）是印尼语里非常重要的礼貌/立场区分。和同事一起行动用 kita；代表团队向客户/上级说话用 kami。"
+}

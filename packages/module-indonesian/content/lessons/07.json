@@ -1,0 +1,603 @@
+{
+  "id": 7,
+  "slug": "jam-berapa",
+  "anchor": "kantor",
+  "place": "Kantor",
+  "placeZh": "办公室",
+  "title": "Jam berapa?",
+  "titleZh": "几点了？",
+  "subtitle": "报时、日程，以及 sudah / belum / akan",
+  "minutes": 9,
+  "canDo": [
+    "问现在几点，并报出整点、半点或“差几分”",
+    "用 sudah / belum / akan 说已经、还没、将要",
+    "问会议几点开始、几点结束",
+    "说一个简单的明天日程"
+  ],
+  "hook": {
+    "idn": "Sekarang jam setengah sembilan. Rapat belum mulai.",
+    "zh": "现在八点半。会议还没开始。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Rina",
+      "role": "同事",
+      "voice": "female",
+      "idn": "Pagi, Budi. Sekarang jam berapa?",
+      "zh": "早，Budi。现在几点？"
+    },
+    {
+      "speaker": "Budi",
+      "role": "同事",
+      "voice": "male",
+      "idn": "Jam setengah sembilan.",
+      "zh": "八点半。"
+    },
+    {
+      "speaker": "Rina",
+      "role": "同事",
+      "voice": "female",
+      "idn": "Rapat mulai jam sembilan, ya?",
+      "zh": "会议九点开始，对吧？"
+    },
+    {
+      "speaker": "Budi",
+      "role": "同事",
+      "voice": "male",
+      "idn": "Iya. Saya belum mulai. Di mana ruang rapat?",
+      "zh": "对。我还没开始。会议室在哪里？"
+    },
+    {
+      "speaker": "Rina",
+      "role": "同事",
+      "voice": "female",
+      "idn": "Di lantai tiga. Kita naik lift.",
+      "zh": "在三楼。我们坐电梯。"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l7-jam",
+      "idn": "jam",
+      "zh": "点；小时；钟表",
+      "kind": "word",
+      "group": "time",
+      "note": "Jam berapa? 问时间；jam sembilan 九点；sejam 一小时。",
+      "contexts": [
+        { "idn": "Sekarang jam delapan.", "zh": "现在八点。", "scene": "kantor" },
+        { "idn": "Saya kerja sejam.", "zh": "我工作一小时。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-jam-berapa",
+      "idn": "jam berapa",
+      "zh": "几点",
+      "kind": "phrase",
+      "group": "time",
+      "note": "Sekarang jam berapa? 和 Jam berapa sekarang? 都自然。",
+      "contexts": [
+        { "idn": "Sekarang jam berapa?", "zh": "现在几点？", "scene": "kantor" },
+        { "idn": "Jam berapa sekarang?", "zh": "现在几点？", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-lewat",
+      "idn": "lewat",
+      "zh": "过；经过",
+      "kind": "word",
+      "group": "time",
+      "note": "时间：jam delapan lewat lima belas = 8:15。lewat 也可表示“经过”。",
+      "contexts": [
+        { "idn": "Jam delapan lewat lima belas.", "zh": "八点一刻。", "scene": "kantor" },
+        { "idn": "Saya lewat kantor pos.", "zh": "我经过邮局。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-setengah",
+      "idn": "setengah",
+      "zh": "一半；半",
+      "kind": "word",
+      "group": "number",
+      "note": "jam setengah sembilan 字面是“到九点的一半”，实际是 8:30，不是 9:30。",
+      "contexts": [
+        { "idn": "Sekarang jam setengah sembilan.", "zh": "现在八点半。", "scene": "kantor" },
+        { "idn": "Jam setengah delapan.", "zh": "七点半。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-sudah",
+      "idn": "sudah",
+      "zh": "已经",
+      "kind": "word",
+      "group": "time",
+      "note": "sudah + 动词/形容词，表示已经发生。",
+      "contexts": [
+        { "idn": "Rapat sudah mulai.", "zh": "会议已经开始了。", "scene": "kantor" },
+        { "idn": "Saya sudah makan.", "zh": "我已经吃过了。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-belum",
+      "idn": "belum",
+      "zh": "还没",
+      "kind": "word",
+      "group": "time",
+      "note": "belum + 动词/形容词，表示尚未发生；和 sudah 相对。",
+      "contexts": [
+        { "idn": "Rapat belum selesai.", "zh": "会议还没结束。", "scene": "kantor" },
+        { "idn": "Saya belum mulai.", "zh": "我还没开始。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-akan",
+      "idn": "akan",
+      "zh": "将要",
+      "kind": "word",
+      "group": "time",
+      "note": "akan + 动词，表示将来。口语里也可以直接用时间词 + 动词。",
+      "contexts": [
+        { "idn": "Rapat akan mulai jam sembilan.", "zh": "会议将在九点开始。", "scene": "kantor" },
+        { "idn": "Saya akan kerja besok.", "zh": "我明天将要工作。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-rapat",
+      "idn": "rapat",
+      "zh": "会议",
+      "kind": "word",
+      "group": "thing",
+      "contexts": [
+        { "idn": "Rapat mulai jam sembilan.", "zh": "会议九点开始。", "scene": "kantor" },
+        { "idn": "Rapat belum selesai.", "zh": "会议还没结束。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-mulai",
+      "idn": "mulai",
+      "zh": "开始",
+      "kind": "word",
+      "group": "action",
+      "note": "mulai 放在时间前面：mulai jam sembilan = 九点开始。",
+      "contexts": [
+        { "idn": "Rapat mulai jam sembilan.", "zh": "会议九点开始。", "scene": "kantor" },
+        { "idn": "Saya mulai kerja.", "zh": "我开始工作。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-selesai",
+      "idn": "selesai",
+      "zh": "结束；完成",
+      "kind": "word",
+      "group": "action",
+      "note": "selesai 可以表示“结束”，也可以表示“做完了”。",
+      "contexts": [
+        { "idn": "Rapat selesai jam sebelas.", "zh": "会议十一点结束。", "scene": "kantor" },
+        { "idn": "Saya sudah selesai.", "zh": "我已经完成了。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-ruang-rapat",
+      "idn": "ruang rapat",
+      "zh": "会议室",
+      "kind": "phrase",
+      "group": "place",
+      "note": "ruang = 房间；rapat = 会议。",
+      "contexts": [
+        { "idn": "Ruang rapat di lantai tiga.", "zh": "会议室在三楼。", "scene": "kantor" },
+        { "idn": "Di mana ruang rapat?", "zh": "会议室在哪里？", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-lift",
+      "idn": "lift",
+      "zh": "电梯",
+      "kind": "word",
+      "group": "place",
+      "note": "印尼日常常用 lift；naik lift = 坐电梯。",
+      "contexts": [
+        { "idn": "Kita naik lift.", "zh": "我们坐电梯。", "scene": "kantor" },
+        { "idn": "Lift ada di sebelah kiri.", "zh": "电梯在左边。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l7-kerja",
+      "idn": "kerja",
+      "zh": "工作；上班",
+      "kind": "word",
+      "group": "action",
+      "note": "口语常用 kerja；更正式可以写 bekerja。",
+      "contexts": [
+        { "idn": "Saya kerja jam sembilan.", "zh": "我九点上班。", "scene": "kantor" },
+        { "idn": "Besok saya kerja.", "zh": "我明天上班。", "scene": "kantor" }
+      ],
+      "tags": ["core", "colloquial"]
+    },
+    {
+      "id": "l7-besok",
+      "idn": "besok",
+      "zh": "明天",
+      "kind": "word",
+      "group": "time",
+      "contexts": [
+        { "idn": "Besok rapat mulai jam sembilan.", "zh": "明天会议九点开始。", "scene": "kantor" },
+        { "idn": "Saya akan kerja besok.", "zh": "我明天将要工作。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l7-p-time",
+      "label": "问时间",
+      "pattern": "[Sekarang] + jam berapa?",
+      "zh": "现在几点？",
+      "explain": "问时间用 jam berapa；回答用 Sekarang jam + 数字。也可以把 sekarang 放后面：Jam berapa sekarang?",
+      "examples": [
+        { "idn": "Sekarang jam berapa?", "zh": "现在几点？", "scene": "kantor" },
+        { "idn": "Jam berapa sekarang?", "zh": "现在几点？", "scene": "kantor" },
+        { "idn": "Sekarang jam sembilan.", "zh": "现在九点。", "scene": "kantor" }
+      ]
+    },
+    {
+      "id": "l7-p-status",
+      "label": "已经 / 还没 / 将要",
+      "pattern": "[S] + sudah/belum/akan + [V]",
+      "zh": "已经 / 还没 / 将要……",
+      "explain": "三个词都放在动词前；印尼语动词不随人称或时间变形。sudah 已经，belum 还没，akan 将要。",
+      "examples": [
+        { "idn": "Rapat sudah mulai.", "zh": "会议已经开始了。", "scene": "kantor" },
+        { "idn": "Rapat belum selesai.", "zh": "会议还没结束。", "scene": "kantor" },
+        { "idn": "Rapat akan mulai jam sembilan.", "zh": "会议将在九点开始。", "scene": "kantor" }
+      ]
+    },
+    {
+      "id": "l7-p-schedule",
+      "label": "日程",
+      "pattern": "[Acara] + mulai/selesai + jam + [angka]",
+      "zh": "……在……点开始/结束",
+      "explain": "口语里常直接用 mulai / selesai + jam + 数字；更正式可以用 dimulai pada pukul。",
+      "examples": [
+        { "idn": "Rapat mulai jam sembilan.", "zh": "会议九点开始。", "scene": "kantor" },
+        { "idn": "Rapat selesai jam sebelas.", "zh": "会议十一点结束。", "scene": "kantor" },
+        { "idn": "Besok rapat mulai jam delapan.", "zh": "明天会议八点开始。", "scene": "kantor" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Rapat belum mulai.",
+    "zh": "会议还没开始。",
+    "blocks": [
+      { "text": "Rapat", "role": "subject", "roleZh": "什么：会议" },
+      { "text": "belum", "role": "negative", "roleZh": "还没" },
+      { "text": "mulai", "role": "verb", "roleZh": "做什么：开始" }
+    ],
+    "why": "belum 放在动词前；它和 sudah 相对。印尼语没有动词变位，时间关系由 sudah / belum / akan 和时间词表示。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "时间和会议",
+    "note": "换时间、换状态、换开始/结束。注意 sudah / belum / akan 都在动词前。",
+    "frames": [
+      {
+        "id": "l7-frame-time",
+        "slots": [
+          { "key": "sekarang", "label": "现在", "fixed": "Sekarang" },
+          { "key": "jam", "label": "点", "fixed": "jam" },
+          {
+            "key": "hour",
+            "label": "几点",
+            "options": [
+              { "idn": "delapan", "zh": "八" },
+              { "idn": "sembilan", "zh": "九" },
+              { "idn": "sepuluh", "zh": "十" },
+              { "idn": "sebelas", "zh": "十一" }
+            ]
+          }
+        ],
+        "zhTemplate": "现在{hour}点"
+      },
+      {
+        "id": "l7-frame-status",
+        "slots": [
+          { "key": "event", "label": "什么", "fixed": "Rapat" },
+          {
+            "key": "status",
+            "label": "状态",
+            "options": [
+              { "idn": "sudah", "zh": "已经" },
+              { "idn": "belum", "zh": "还没" },
+              { "idn": "akan", "zh": "将要" }
+            ]
+          },
+          {
+            "key": "verb",
+            "label": "做什么",
+            "options": [
+              { "idn": "mulai", "zh": "开始" },
+              { "idn": "selesai", "zh": "结束" }
+            ]
+          }
+        ],
+        "zhTemplate": "会议{status}{verb}"
+      },
+      {
+        "id": "l7-frame-schedule",
+        "slots": [
+          { "key": "event", "label": "什么", "fixed": "Rapat" },
+          {
+            "key": "verb",
+            "label": "开始/结束",
+            "options": [
+              { "idn": "mulai", "zh": "开始" },
+              { "idn": "selesai", "zh": "结束" }
+            ]
+          },
+          { "key": "jam", "label": "点", "fixed": "jam" },
+          {
+            "key": "hour",
+            "label": "几点",
+            "options": [
+              { "idn": "delapan", "zh": "八" },
+              { "idn": "sembilan", "zh": "九" },
+              { "idn": "sebelas", "zh": "十一" }
+            ]
+          }
+        ],
+        "zhTemplate": "会议在{hour}点{verb}"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l7-ear-1",
+      "type": "listen",
+      "itemIds": ["l7-jam", "l7-setengah"],
+      "evidence": "listening",
+      "prompt": "听，现在几点？",
+      "audio": "Sekarang jam setengah sembilan.",
+      "voice": "female",
+      "choices": [
+        { "text": "8点半" },
+        { "text": "9点半" },
+        { "text": "9点" }
+      ],
+      "answer": ["8点半"],
+      "hint": "setengah 是“到下一个整点的一半”。",
+      "why": "jam setengah sembilan 字面是“到九点的一半”，即 8:30。"
+    },
+    {
+      "id": "l7-ear-2",
+      "type": "listen",
+      "itemIds": ["l7-belum", "l7-rapat", "l7-mulai"],
+      "evidence": "listening",
+      "prompt": "听，会议开始了吗？",
+      "audio": "Rapat belum mulai.",
+      "voice": "male",
+      "choices": [
+        { "text": "还没开始" },
+        { "text": "已经开始了" },
+        { "text": "已经结束了" }
+      ],
+      "answer": ["还没开始"],
+      "hint": "belum = 还没。",
+      "why": "belum mulai = 还没开始；sudah mulai = 已经开始了。"
+    },
+    {
+      "id": "l7-ear-3",
+      "type": "listen",
+      "itemIds": ["l7-p-schedule", "l7-rapat", "l7-mulai"],
+      "evidence": "listening",
+      "prompt": "听，会议几点开始？",
+      "audio": "Rapat mulai jam sepuluh.",
+      "voice": "male",
+      "choices": [
+        { "text": "十点" },
+        { "text": "八点" },
+        { "text": "十二点" }
+      ],
+      "answer": ["十点"],
+      "hint": "sepuluh = 十。",
+      "why": "mulai jam sepuluh = 十点开始。"
+    },
+    {
+      "id": "l7-ear-4",
+      "type": "listen",
+      "itemIds": ["l7-akan", "l7-besok", "l7-rapat"],
+      "evidence": "listening",
+      "prompt": "听，明天的会议怎样？",
+      "audio": "Besok rapat akan mulai jam sembilan.",
+      "voice": "female",
+      "choices": [
+        { "text": "明天九点开始" },
+        { "text": "今天九点结束" },
+        { "text": "现在还没开始" }
+      ],
+      "answer": ["明天九点开始"],
+      "hint": "besok = 明天；akan = 将要。",
+      "why": "besok 说明明天，akan mulai jam sembilan 说明九点开始。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l7-prod-1",
+      "type": "type",
+      "itemIds": ["l7-p-time", "l7-jam-berapa"],
+      "evidence": "production",
+      "prompt": "用印尼语问：现在几点？",
+      "answer": ["Sekarang jam berapa?", "Jam berapa sekarang?"],
+      "audio": "Sekarang jam berapa?",
+      "voice": "female",
+      "hint": "Sekarang + jam berapa?",
+      "why": "两种语序都自然；问时间用 jam berapa。"
+    },
+    {
+      "id": "l7-prod-2",
+      "type": "type",
+      "itemIds": ["l7-p-status", "l7-sudah", "l7-rapat", "l7-mulai"],
+      "evidence": "production",
+      "prompt": "用印尼语写：会议已经开始了。",
+      "answer": ["Rapat sudah mulai."],
+      "audio": "Rapat sudah mulai.",
+      "voice": "male",
+      "hint": "Rapat + sudah + mulai。",
+      "why": "sudah 放在动词前，表示已经。"
+    },
+    {
+      "id": "l7-prod-3",
+      "type": "build",
+      "itemIds": ["l7-p-status", "l7-belum", "l7-rapat", "l7-selesai"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：会议还没结束。",
+      "tokens": ["Rapat", "belum", "selesai"],
+      "answer": ["Rapat belum selesai."],
+      "audio": "Rapat belum selesai.",
+      "voice": "female",
+      "hint": "Rapat + belum + selesai。",
+      "why": "belum 表示还没，放在动词前。"
+    },
+    {
+      "id": "l7-prod-4",
+      "type": "type",
+      "itemIds": ["l7-p-schedule", "l7-rapat", "l7-mulai"],
+      "evidence": "production",
+      "prompt": "用印尼语写：会议九点开始。",
+      "answer": ["Rapat mulai jam sembilan."],
+      "audio": "Rapat mulai jam sembilan.",
+      "voice": "female",
+      "hint": "Rapat + mulai + jam sembilan。",
+      "why": "口语里常用 mulai + jam + 数字。"
+    },
+    {
+      "id": "l7-prod-5",
+      "type": "type",
+      "itemIds": ["l7-p-status", "l7-akan", "l7-besok", "l7-kerja"],
+      "evidence": "production",
+      "prompt": "用印尼语写：明天我将要工作。",
+      "answer": ["Besok saya akan kerja.", "Saya akan kerja besok.", "Besok saya akan bekerja."],
+      "audio": "Besok saya akan kerja.",
+      "voice": "female",
+      "hint": "Besok + saya + akan + kerja。",
+      "why": "akan 放在动词前；besok 表示明天。更正式可以用 bekerja。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l7-transfer-1",
+      "type": "respond",
+      "itemIds": ["l7-p-schedule", "l7-rapat", "l7-mulai", "l7-besok"],
+      "evidence": "transfer",
+      "prompt": "换个场景：在家，朋友问 Besok rapat mulai jam berapa? 你回答“明天九点开始”。",
+      "scenario": "家里",
+      "answer": ["Besok rapat mulai jam sembilan.", "Rapat besok mulai jam sembilan."],
+      "audio": "Besok rapat mulai jam sembilan.",
+      "voice": "female",
+      "hint": "Besok + rapat + mulai + jam sembilan。",
+      "why": "把 jam berapa 换成具体时间；besok 放句首或 rapat 后都可以。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l7-exit-1",
+      "type": "type",
+      "itemIds": ["l7-p-time", "l7-jam-berapa"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“现在几点？”",
+      "answer": ["Sekarang jam berapa?", "Jam berapa sekarang?"],
+      "audio": "Sekarang jam berapa?",
+      "voice": "female",
+      "hint": "Sekarang + jam berapa?",
+      "why": "问时间用 jam berapa。"
+    },
+    {
+      "id": "l7-exit-2",
+      "type": "build",
+      "itemIds": ["l7-p-status", "l7-belum", "l7-rapat", "l7-selesai"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“会议还没结束。”",
+      "tokens": ["Rapat", "belum", "selesai"],
+      "answer": ["Rapat belum selesai."],
+      "audio": "Rapat belum selesai.",
+      "voice": "female",
+      "hint": "Rapat + belum + selesai。",
+      "why": "belum 放在动词前表示还没。"
+    },
+    {
+      "id": "l7-exit-3",
+      "type": "type",
+      "itemIds": ["l7-p-schedule", "l7-rapat", "l7-mulai"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“会议九点开始。”",
+      "answer": ["Rapat mulai jam sembilan."],
+      "audio": "Rapat mulai jam sembilan.",
+      "voice": "male",
+      "hint": "Rapat + mulai + jam sembilan。",
+      "why": "mulai 放在时间前面：mulai jam sembilan。"
+    }
+  ],
+  "wordFamily": {
+    "root": "jam",
+    "rootZh": "小时；点钟；钟表",
+    "intro": "jam 可以是“几点”，也可以是“一小时”或“钟表”。先认这些高频形式，不必一次背完所有词缀。",
+    "forms": [
+      {
+        "form": "sejam",
+        "zh": "一小时",
+        "process": "se- + jam",
+        "example": "Saya kerja sejam.",
+        "exampleZh": "我工作一小时。",
+        "tag": "数量"
+      },
+      {
+        "form": "berjam-jam",
+        "zh": "好几个小时",
+        "process": "ber- + 重复 jam",
+        "example": "Rapat berjam-jam.",
+        "exampleZh": "会议开了好几个小时。",
+        "tag": "时长"
+      },
+      {
+        "form": "jam tangan",
+        "zh": "手表",
+        "process": "jam + tangan（复合词）",
+        "example": "Ini jam tangan saya.",
+        "exampleZh": "这是我的手表。",
+        "tag": "复合词"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "label": "标准",
+      "text": "Sekarang jam berapa?",
+      "zh": "现在几点？",
+      "note": "也可以说 Jam berapa sekarang?"
+    },
+    {
+      "label": "日常口语",
+      "text": "Sekarang jam berapa, ya?",
+      "zh": "现在几点呀？",
+      "note": "ya 让问句更柔和。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Sekarang jam setengah sembilan.",
+    "zh": "现在八点半。",
+    "use": "setengah 后面接的是“下一个整点”：jam setengah sembilan = 8:30。听不懂时可以直接问 Jam berapa? 或看手机。"
+  },
+  "culture": "印尼语时间：jam + 数字；分钟可用 lewat（过）或 kurang（差）。setengah 指“到下一个整点的一半”。正式场合常用 pukul，如 pukul 08.00。"
+}

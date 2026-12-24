@@ -1,0 +1,627 @@
+{
+  "id": 9,
+  "slug": "naik-apa",
+  "anchor": "jalan",
+  "place": "Pinggir Jalan",
+  "placeZh": "街边",
+  "title": "Naik apa?",
+  "titleZh": "坐什么？",
+  "subtitle": "打车、问时长和价格、让司机停",
+  "minutes": 10,
+  "canDo": [
+    "问去某地坐什么交通工具",
+    "说坐出租车、摩的或公交",
+    "问“要多久”“大概多少钱”",
+    "请司机在车站前面或这里停车"
+  ],
+  "hook": {
+    "idn": "Ke stasiun naik apa? Sekitar lima belas menit.",
+    "zh": "去车站坐什么？大约十五分钟。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Permisi, Pak. Ke stasiun naik apa?",
+      "zh": "打扰一下，先生。去车站坐什么？"
+    },
+    {
+      "speaker": "Driver",
+      "role": "司机",
+      "voice": "male",
+      "idn": "Naik ojek atau taksi.",
+      "zh": "坐摩的或出租车。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Kalau taksi, berapa lama?",
+      "zh": "如果是出租车，要多久？"
+    },
+    {
+      "speaker": "Driver",
+      "role": "司机",
+      "voice": "male",
+      "idn": "Sekitar sepuluh menit.",
+      "zh": "大约十分钟。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Berapa harganya?",
+      "zh": "多少钱？"
+    },
+    {
+      "speaker": "Driver",
+      "role": "司机",
+      "voice": "male",
+      "idn": "Kira-kira tiga puluh ribu.",
+      "zh": "大概三万。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Baik. Saya naik taksi. Tolong berhenti di depan stasiun, ya.",
+      "zh": "好。我坐出租车。请停在车站前面，好吗？"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l9-naik",
+      "idn": "naik",
+      "zh": "乘坐；上",
+      "kind": "word",
+      "group": "action",
+      "note": "naik taksi / ojek / bis = 坐出租车/摩的/公交；naik tangga = 上楼梯。",
+      "contexts": [
+        { "idn": "Saya naik taksi.", "zh": "我坐出租车。", "scene": "jalan" },
+        { "idn": "Naik apa ke stasiun?", "zh": "去车站坐什么？", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-turun",
+      "idn": "turun",
+      "zh": "下（车）；下",
+      "kind": "word",
+      "group": "action",
+      "note": "turun di sini = 在这里下车；turun tangga = 下楼梯。",
+      "contexts": [
+        { "idn": "Saya turun di sini.", "zh": "我在这里下车。", "scene": "jalan" },
+        { "idn": "Turun di depan stasiun.", "zh": "在车站前面下车。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-ojek",
+      "idn": "ojek",
+      "zh": "摩的；摩托出租车",
+      "kind": "word",
+      "group": "thing",
+      "note": "ojek online 是网约摩的，口语常说 ojol。",
+      "contexts": [
+        { "idn": "Dari sini naik ojek.", "zh": "从这里坐摩的。", "scene": "jalan" },
+        { "idn": "Ojek online sekarang banyak.", "zh": "现在网约摩的很多。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-taksi",
+      "idn": "taksi",
+      "zh": "出租车",
+      "kind": "word",
+      "group": "thing",
+      "note": "也可以说 mobil taksi；坐车用 naik taksi。",
+      "contexts": [
+        { "idn": "Ada taksi di depan.", "zh": "前面有出租车。", "scene": "jalan" },
+        { "idn": "Saya naik taksi.", "zh": "我坐出租车。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-bis",
+      "idn": "bis",
+      "zh": "公交车",
+      "kind": "word",
+      "group": "thing",
+      "note": "也从英语 bus 来；印尼语拼作 bis。",
+      "contexts": [
+        { "idn": "Naik bis ke pasar.", "zh": "坐公交去市场。", "scene": "jalan" },
+        { "idn": "Bis ini ke kantor?", "zh": "这辆公交去办公室吗？", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-berapa-lama",
+      "idn": "berapa lama",
+      "zh": "多久",
+      "kind": "phrase",
+      "group": "time",
+      "note": "问时长：Berapa lama? = 要多久？",
+      "contexts": [
+        { "idn": "Naik taksi berapa lama?", "zh": "坐出租车要多久？", "scene": "jalan" },
+        { "idn": "Ke stasiun berapa lama?", "zh": "去车站要多久？", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-lama",
+      "idn": "lama",
+      "zh": "久；长时间",
+      "kind": "word",
+      "group": "time",
+      "note": "berapa lama 问多久；lama 也可以表示“旧的”。",
+      "contexts": [
+        { "idn": "Lama sekali.", "zh": "好久。", "scene": "jalan" },
+        { "idn": "Dia sudah lama di sini.", "zh": "他在这里很久了。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-menit",
+      "idn": "menit",
+      "zh": "分钟",
+      "kind": "word",
+      "group": "time",
+      "note": "数字放在 menit 前面：lima belas menit = 十五分钟。",
+      "contexts": [
+        { "idn": "Sekitar sepuluh menit.", "zh": "大约十分钟。", "scene": "jalan" },
+        { "idn": "Tunggu lima menit.", "zh": "等五分钟。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-sekitar",
+      "idn": "sekitar",
+      "zh": "大约；附近",
+      "kind": "word",
+      "note": "sekitar lima menit = 大约五分钟；di sekitar sini = 这附近。",
+      "contexts": [
+        { "idn": "Sekitar lima belas menit.", "zh": "大约十五分钟。", "scene": "jalan" },
+        { "idn": "Di sekitar stasiun ada ojek.", "zh": "车站附近有摩的。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-kira-kira",
+      "idn": "kira-kira",
+      "zh": "大概；大约",
+      "kind": "word",
+      "note": "和 sekitar 都可以表示“大约”；问价格时很常用。",
+      "contexts": [
+        { "idn": "Kira-kira tiga puluh ribu.", "zh": "大概三万。", "scene": "jalan" },
+        { "idn": "Kira-kira lima menit.", "zh": "大概五分钟。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-berhenti",
+      "idn": "berhenti",
+      "zh": "停；停止",
+      "kind": "word",
+      "group": "action",
+      "note": "让司机停车：Tolong berhenti di sini / di depan stasiun。",
+      "contexts": [
+        { "idn": "Tolong berhenti di sini.", "zh": "请在这里停。", "scene": "jalan" },
+        { "idn": "Taksi berhenti di depan.", "zh": "出租车停在前面。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-tolong",
+      "idn": "tolong",
+      "zh": "请；帮忙",
+      "kind": "word",
+      "note": "Tolong + 动词 = 请……；也可单独说 Tolong! 表示求助。",
+      "contexts": [
+        { "idn": "Tolong berhenti di sini.", "zh": "请在这里停。", "scene": "jalan" },
+        { "idn": "Tolong tunggu.", "zh": "请等一下。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-tunggu",
+      "idn": "tunggu",
+      "zh": "等",
+      "kind": "word",
+      "group": "action",
+      "note": "Tunggu di sini = 在这里等。",
+      "contexts": [
+        { "idn": "Tolong tunggu.", "zh": "请等一下。", "scene": "jalan" },
+        { "idn": "Saya tunggu di sini.", "zh": "我在这里等。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l9-jalan",
+      "idn": "jalan",
+      "zh": "路；走",
+      "kind": "word",
+      "group": "place",
+      "note": "jalan 可以是“路”，也可以是“走”；jalan-jalan = 逛一逛。",
+      "contexts": [
+        { "idn": "Jalan ini ke stasiun.", "zh": "这条路去车站。", "scene": "jalan" },
+        { "idn": "Saya jalan ke kantor.", "zh": "我走路去办公室。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l9-p-transport",
+      "label": "上车 / 下车",
+      "pattern": "[S] + naik + [kendaraan] / turun di + [tempat]",
+      "zh": "坐…… / 在……下车",
+      "explain": "naik 后直接接交通工具；问交通方式：Ke + 地点 + naik apa? turun di + 地点表示在某地下车。",
+      "examples": [
+        { "idn": "Saya naik taksi.", "zh": "我坐出租车。", "scene": "jalan" },
+        { "idn": "Saya turun di depan stasiun.", "zh": "我在车站前面下车。", "scene": "jalan" },
+        { "idn": "Ke stasiun naik apa?", "zh": "去车站坐什么？", "scene": "jalan" }
+      ]
+    },
+    {
+      "id": "l9-p-duration",
+      "label": "问时长",
+      "pattern": "[Ke + tempat] + berapa lama? / sekitar/kira-kira + [angka] menit",
+      "zh": "到……要多久？ / 大约……分钟",
+      "explain": "berapa lama 问多久；回答可以用 sekitar 或 kira-kira 表示“大约”。",
+      "examples": [
+        { "idn": "Ke stasiun berapa lama?", "zh": "去车站要多久？", "scene": "jalan" },
+        { "idn": "Sekitar lima belas menit.", "zh": "大约十五分钟。", "scene": "jalan" },
+        { "idn": "Kira-kira sepuluh menit.", "zh": "大概十分钟。", "scene": "jalan" }
+      ]
+    },
+    {
+      "id": "l9-p-stop",
+      "label": "请司机停",
+      "pattern": "Tolong + [verb] + di + [tempat]",
+      "zh": "请在…………",
+      "explain": "tolong 放在动词前，表示“请/帮忙”。让司机停车说 Tolong berhenti di sini 或 Tolong berhenti di depan stasiun。",
+      "examples": [
+        { "idn": "Tolong berhenti di sini.", "zh": "请在这里停。", "scene": "jalan" },
+        { "idn": "Tolong berhenti di depan stasiun.", "zh": "请停在车站前面。", "scene": "jalan" },
+        { "idn": "Tolong tunggu di sini.", "zh": "请在这里等。", "scene": "jalan" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Tolong berhenti di depan stasiun.",
+    "zh": "请停在车站前面。",
+    "blocks": [
+      { "text": "Tolong", "role": "other", "roleZh": "请" },
+      { "text": "berhenti", "role": "verb", "roleZh": "停" },
+      { "text": "di", "role": "prep", "roleZh": "在" },
+      { "text": "depan", "role": "place", "roleZh": "前面" },
+      { "text": "stasiun", "role": "place", "roleZh": "地方：车站" }
+    ],
+    "why": "tolong 放在动词前；berhenti 是“停”；地点用 di + 地点。di depan stasiun 比只说 di stasiun 更具体。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "交通、时长和停车",
+    "note": "换地点、换交通工具、换大约的时长。注意 Ke + 地点问交通，turun di + 地点表示下车。",
+    "frames": [
+      {
+        "id": "l9-frame-transport",
+        "slots": [
+          { "key": "ke", "label": "去", "fixed": "Ke" },
+          {
+            "key": "place",
+            "label": "地点",
+            "options": [
+              { "idn": "stasiun", "zh": "车站" },
+              { "idn": "pasar", "zh": "市场" },
+              { "idn": "kantor", "zh": "办公室" }
+            ]
+          },
+          { "key": "naik", "label": "坐", "fixed": "naik" },
+          {
+            "key": "vehicle",
+            "label": "交通工具",
+            "options": [
+              { "idn": "taksi", "zh": "出租车" },
+              { "idn": "ojek", "zh": "摩的" },
+              { "idn": "bis", "zh": "公交车" }
+            ]
+          }
+        ],
+        "zhTemplate": "去{place}坐{vehicle}"
+      },
+      {
+        "id": "l9-frame-duration",
+        "slots": [
+          {
+            "key": "approx",
+            "label": "大约",
+            "options": [
+              { "idn": "Sekitar", "zh": "大约" },
+              { "idn": "Kira-kira", "zh": "大概" }
+            ]
+          },
+          {
+            "key": "duration",
+            "label": "多久",
+            "options": [
+              { "idn": "sepuluh", "zh": "十" },
+              { "idn": "lima belas", "zh": "十五" },
+              { "idn": "dua puluh", "zh": "二十" }
+            ]
+          },
+          { "key": "menit", "label": "分钟", "fixed": "menit" }
+        ],
+        "zhTemplate": "{approx}{duration}分钟"
+      },
+      {
+        "id": "l9-frame-stop",
+        "slots": [
+          { "key": "tolong", "label": "请", "fixed": "Tolong" },
+          { "key": "berhenti", "label": "停", "fixed": "berhenti" },
+          { "key": "di", "label": "在", "fixed": "di" },
+          {
+            "key": "place",
+            "label": "哪里",
+            "options": [
+              { "idn": "sini", "zh": "这里" },
+              { "idn": "depan stasiun", "zh": "车站前面" },
+              { "idn": "depan kantor", "zh": "办公室前面" }
+            ]
+          }
+        ],
+        "zhTemplate": "请停在{place}"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l9-ear-1",
+      "type": "listen",
+      "itemIds": ["l9-ojek", "l9-p-transport"],
+      "evidence": "listening",
+      "prompt": "听，去市场坐什么？",
+      "audio": "Ke pasar naik ojek.",
+      "voice": "male",
+      "choices": [
+        { "text": "摩的" },
+        { "text": "出租车" },
+        { "text": "公交车" }
+      ],
+      "answer": ["摩的"],
+      "hint": "ojek = 摩的。",
+      "why": "naik ojek 就是坐摩的；naik taksi 是坐出租车。"
+    },
+    {
+      "id": "l9-ear-2",
+      "type": "listen",
+      "itemIds": ["l9-berapa-lama", "l9-menit", "l9-taksi"],
+      "evidence": "listening",
+      "prompt": "听，坐出租车到车站要多久？",
+      "audio": "Naik taksi sekitar lima belas menit.",
+      "voice": "male",
+      "choices": [
+        { "text": "大约十五分钟" },
+        { "text": "大约五十分钟" },
+        { "text": "大约五分钟" }
+      ],
+      "answer": ["大约十五分钟"],
+      "hint": "lima belas = 十五；menit = 分钟。",
+      "why": "sekitar 表示大约；lima belas menit 是十五分钟。"
+    },
+    {
+      "id": "l9-ear-3",
+      "type": "listen",
+      "itemIds": ["l9-kira-kira", "l4-ribu"],
+      "evidence": "listening",
+      "prompt": "听，车费大概多少？",
+      "audio": "Kira-kira tiga puluh ribu.",
+      "voice": "male",
+      "choices": [
+        { "text": "大概三万" },
+        { "text": "正好三万" },
+        { "text": "大概十三万" }
+      ],
+      "answer": ["大概三万"],
+      "hint": "kira-kira = 大概；tiga puluh ribu = 三万。",
+      "why": "puluh 是十位，tiga puluh ribu = 30,000。"
+    },
+    {
+      "id": "l9-ear-4",
+      "type": "listen",
+      "itemIds": ["l9-berhenti", "l9-p-stop", "l6-depan"],
+      "evidence": "listening",
+      "prompt": "听，司机应该在哪里停？",
+      "audio": "Tolong berhenti di depan stasiun.",
+      "voice": "female",
+      "choices": [
+        { "text": "车站前面" },
+        { "text": "车站后面" },
+        { "text": "这里" }
+      ],
+      "answer": ["车站前面"],
+      "hint": "di depan = 在……前面。",
+      "why": "di depan stasiun = 在车站前面；di belakang 才是在后面。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l9-prod-1",
+      "type": "type",
+      "itemIds": ["l9-p-transport", "l9-naik", "l6-di-mana"],
+      "evidence": "production",
+      "prompt": "用印尼语问：去车站坐什么？",
+      "answer": ["Ke stasiun naik apa?", "Naik apa ke stasiun?"],
+      "audio": "Ke stasiun naik apa?",
+      "voice": "female",
+      "hint": "Ke stasiun + naik apa?",
+      "why": "Ke + 地点问方向，naik apa 问交通方式。"
+    },
+    {
+      "id": "l9-prod-2",
+      "type": "type",
+      "itemIds": ["l9-p-duration", "l9-berapa-lama", "l9-taksi"],
+      "evidence": "production",
+      "prompt": "用印尼语问：坐出租车要多久？",
+      "answer": ["Naik taksi berapa lama?", "Berapa lama naik taksi?"],
+      "audio": "Naik taksi berapa lama?",
+      "voice": "female",
+      "hint": "Naik taksi + berapa lama?",
+      "why": "berapa lama 问时长，放在问句末尾也可以。"
+    },
+    {
+      "id": "l9-prod-3",
+      "type": "build",
+      "itemIds": ["l9-p-transport", "l9-ojek", "l3-ke"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：去车站坐摩的。",
+      "tokens": ["Ke", "stasiun", "naik", "ojek"],
+      "answer": ["Ke stasiun naik ojek."],
+      "audio": "Ke stasiun naik ojek.",
+      "voice": "male",
+      "hint": "Ke + 地点 + naik + 交通工具。",
+      "why": "交通方式用 naik，go to 用 ke。"
+    },
+    {
+      "id": "l9-prod-4",
+      "type": "type",
+      "itemIds": ["l9-p-duration", "l9-sekitar", "l9-menit"],
+      "evidence": "production",
+      "prompt": "用印尼语写：大约十分钟。",
+      "answer": ["Sekitar sepuluh menit.", "Kira-kira sepuluh menit."],
+      "audio": "Sekitar sepuluh menit.",
+      "voice": "female",
+      "hint": "Sekitar + sepuluh + menit。",
+      "why": "sekitar 和 kira-kira 都可以表示大约。"
+    },
+    {
+      "id": "l9-prod-5",
+      "type": "type",
+      "itemIds": ["l9-p-stop", "l9-tolong", "l9-berhenti", "l6-depan"],
+      "evidence": "production",
+      "prompt": "用印尼语对司机说：请停在车站前面。",
+      "answer": ["Tolong berhenti di depan stasiun."],
+      "audio": "Tolong berhenti di depan stasiun.",
+      "voice": "male",
+      "hint": "Tolong + berhenti + di depan stasiun。",
+      "why": "tolong 放在动词前；地点用 di。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l9-transfer-1",
+      "type": "respond",
+      "itemIds": ["l9-p-transport", "l9-p-duration", "l9-ojek"],
+      "evidence": "transfer",
+      "prompt": "换个场景：朋友问你去市场坐什么、要多久。你回答“坐摩的，大约十分钟”。",
+      "scenario": "另一个街区",
+      "answer": ["Ke pasar naik ojek. Sekitar sepuluh menit."],
+      "audio": "Ke pasar naik ojek. Sekitar sepuluh menit.",
+      "voice": "female",
+      "hint": "Ke pasar + naik ojek + Sekitar sepuluh menit。",
+      "why": "交通方式框架可以搬到任何街区；时长用 sekitar + 数字 + menit。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l9-exit-1",
+      "type": "type",
+      "itemIds": ["l9-p-transport", "l9-naik", "l3-ke"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“去车站坐什么？”",
+      "answer": ["Ke stasiun naik apa?", "Naik apa ke stasiun?"],
+      "audio": "Ke stasiun naik apa?",
+      "voice": "female",
+      "hint": "Ke stasiun + naik apa?",
+      "why": "Ke + 地点 + naik apa 是问交通方式的核心句。"
+    },
+    {
+      "id": "l9-exit-2",
+      "type": "build",
+      "itemIds": ["l9-p-stop", "l9-tolong", "l9-berhenti", "l6-depan"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“请停在车站前面。”",
+      "tokens": ["Tolong", "berhenti", "di", "depan", "stasiun"],
+      "answer": ["Tolong berhenti di depan stasiun."],
+      "audio": "Tolong berhenti di depan stasiun.",
+      "voice": "male",
+      "hint": "Tolong + berhenti + di + depan + stasiun。",
+      "why": "tolong 放在动词前，地点用 di depan。"
+    },
+    {
+      "id": "l9-exit-3",
+      "type": "type",
+      "itemIds": ["l9-p-duration", "l9-taksi", "l9-menit"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“坐出租车大约十五分钟。”",
+      "answer": ["Naik taksi sekitar lima belas menit.", "Naik taksi kira-kira lima belas menit."],
+      "audio": "Naik taksi sekitar lima belas menit.",
+      "voice": "female",
+      "hint": "Naik taksi + sekitar + lima belas menit。",
+      "why": "时长回答用 sekitar + 数字 + menit。"
+    }
+  ],
+  "wordFamily": {
+    "root": "jalan",
+    "rootZh": "路；走",
+    "intro": "jalan 可以指“路”，也可以指“走”；加前缀和后缀后变成“走/路程/逛”。先在常见形式里认脸。",
+    "forms": [
+      {
+        "form": "jalan",
+        "zh": "路；走",
+        "process": "词根",
+        "example": "Jalan ini ke stasiun.",
+        "exampleZh": "这条路去车站。",
+        "tag": "词根"
+      },
+      {
+        "form": "berjalan",
+        "zh": "走路",
+        "process": "ber- + jalan",
+        "example": "Saya berjalan ke kantor.",
+        "exampleZh": "我走路去办公室。",
+        "tag": "动词"
+      },
+      {
+        "form": "perjalanan",
+        "zh": "路程；旅行",
+        "process": "per- + jalan + -an",
+        "example": "Perjalanan ke bandara sekitar satu jam.",
+        "exampleZh": "去机场的路程大约一小时。",
+        "tag": "名词"
+      },
+      {
+        "form": "jalan-jalan",
+        "zh": "逛一逛",
+        "process": "重复 jalan",
+        "example": "Saya jalan-jalan di pasar.",
+        "exampleZh": "我在市场逛一逛。",
+        "tag": "口语"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "label": "标准",
+      "text": "Ke stasiun naik apa?",
+      "zh": "去车站坐什么？",
+      "note": "也可以说 Naik apa ke stasiun?"
+    },
+    {
+      "label": "日常口语",
+      "text": "Ke stasiun naik apa, ya?",
+      "zh": "去车站坐什么呀？",
+      "note": "加 ya 让问句更柔和；问摩的可以说 naik ojek。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Ke stasiun naik apa?",
+    "zh": "去车站坐什么？",
+    "use": "路边问交通时先 Permisi, Pak/Bu，再问 Ke ... naik apa? ojek online 口语常说 ojol。"
+  },
+  "culture": "在印尼，ojek 是摩托车出租，ojek online/ojol 是网约摩的，taksi 是出租车，bis 是公交。坐出租车前最好确认是否打表或先问好价格。"
+}

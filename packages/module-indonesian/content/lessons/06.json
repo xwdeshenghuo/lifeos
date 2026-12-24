@@ -1,0 +1,579 @@
+{
+  "id": 6,
+  "slug": "di-mana",
+  "anchor": "stasiun",
+  "place": "Stasiun Kota",
+  "placeZh": "城市车站",
+  "title": "Di mana?",
+  "titleZh": "在哪里？",
+  "subtitle": "位置、楼层、方向，和 di / ke / dari 的分工",
+  "minutes": 9,
+  "canDo": [
+    "问某地在哪里，并说明位置",
+    "分清 di（在）、ke（去）、dari（从）",
+    "听懂并使用左右、前后、楼上/楼下",
+    "说一段两步的方向：上楼梯，然后右转"
+  ],
+  "hook": {
+    "idn": "Toilet di mana? Di sebelah kiri, dekat loket.",
+    "zh": "洗手间在哪？在左边，靠近售票窗口。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Permisi, Pak. Toilet di mana?",
+      "zh": "打扰一下，先生。洗手间在哪里？"
+    },
+    {
+      "speaker": "Petugas",
+      "role": "车站工作人员",
+      "voice": "male",
+      "idn": "Di sebelah kiri. Dekat loket.",
+      "zh": "在左边。靠近售票窗口。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Kalau peron?",
+      "zh": "站台呢？"
+    },
+    {
+      "speaker": "Petugas",
+      "role": "车站工作人员",
+      "voice": "male",
+      "idn": "Peron di lantai dua. Naik tangga, lalu belok kanan.",
+      "zh": "站台在二楼。上楼梯，然后右转。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Terima kasih, Pak.",
+      "zh": "谢谢，先生。"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l6-di",
+      "idn": "di",
+      "zh": "在（某处）",
+      "kind": "word",
+      "note": "标记所在位置：di toilet（在洗手间）、di lantai dua（在二楼）。去某地用 ke；从某地用 dari。",
+      "contexts": [
+        { "idn": "Toilet di lantai dua.", "zh": "洗手间在二楼。", "scene": "stasiun" },
+        { "idn": "Saya di kantor.", "zh": "我在办公室。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-di-mana",
+      "idn": "di mana",
+      "zh": "在哪里",
+      "kind": "phrase",
+      "group": "place",
+      "note": "问所在位置：Toilet di mana? 也可以把 di mana 放句首：Di mana toilet? 两种都对。",
+      "contexts": [
+        { "idn": "Toilet di mana?", "zh": "洗手间在哪里？", "scene": "stasiun" },
+        { "idn": "Di mana loket?", "zh": "售票窗口在哪里？", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-toilet",
+      "idn": "toilet",
+      "zh": "洗手间",
+      "kind": "word",
+      "group": "place",
+      "note": "也可说 WC 或 kamar kecil。toilet 最通用。",
+      "contexts": [
+        { "idn": "Toilet di mana?", "zh": "洗手间在哪里？", "scene": "stasiun" },
+        { "idn": "Toilet di sebelah kiri.", "zh": "洗手间在左边。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-loket",
+      "idn": "loket",
+      "zh": "售票窗口；柜台",
+      "kind": "word",
+      "group": "place",
+      "note": "loket tiket = 售票窗口；loket check-in = 值机柜台。",
+      "contexts": [
+        { "idn": "Dekat loket.", "zh": "靠近售票窗口。", "scene": "stasiun" },
+        { "idn": "Loket di sebelah kiri.", "zh": "售票窗口在左边。", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-peron",
+      "idn": "peron",
+      "zh": "站台",
+      "kind": "word",
+      "group": "place",
+      "note": "火车站/地铁站上下车的地方：peron di lantai dua。",
+      "contexts": [
+        { "idn": "Peron di lantai dua.", "zh": "站台在二楼。", "scene": "stasiun" },
+        { "idn": "Peron di sebelah kanan.", "zh": "站台在右边。", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-lantai",
+      "idn": "lantai",
+      "zh": "楼层；地面",
+      "kind": "word",
+      "group": "place",
+      "note": "lantai dua = 二楼；数字放在 lantai 后。lantai juga 可指地板。",
+      "contexts": [
+        { "idn": "Peron di lantai dua.", "zh": "站台在二楼。", "scene": "stasiun" },
+        { "idn": "Toilet di lantai satu.", "zh": "洗手间在一楼。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-tangga",
+      "idn": "tangga",
+      "zh": "楼梯",
+      "kind": "word",
+      "group": "thing",
+      "note": "naik tangga = 上楼梯；turun tangga = 下楼梯。lift = 电梯。",
+      "contexts": [
+        { "idn": "Naik tangga, lalu belok kanan.", "zh": "上楼梯，然后右转。", "scene": "stasiun" },
+        { "idn": "Tangga ada di sebelah kiri.", "zh": "楼梯在左边。", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-kiri",
+      "idn": "kiri",
+      "zh": "左；左边",
+      "kind": "word",
+      "group": "place",
+      "note": "di sebelah kiri = 在左边；belok kiri = 左转。",
+      "contexts": [
+        { "idn": "Di sebelah kiri.", "zh": "在左边。", "scene": "stasiun" },
+        { "idn": "Belok kiri.", "zh": "左转。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-kanan",
+      "idn": "kanan",
+      "zh": "右；右边",
+      "kind": "word",
+      "group": "place",
+      "note": "di sebelah kanan = 在右边；belok kanan = 右转。",
+      "contexts": [
+        { "idn": "Belok kanan.", "zh": "右转。", "scene": "stasiun" },
+        { "idn": "Peron di sebelah kanan.", "zh": "站台在右边。", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-lurus",
+      "idn": "lurus",
+      "zh": "直；一直",
+      "kind": "word",
+      "note": "jalan lurus = 直走；lurus saja = 一直走就行。",
+      "contexts": [
+        { "idn": "Jalan lurus.", "zh": "直走。", "scene": "jalan" },
+        { "idn": "Lurus saja.", "zh": "一直走就行。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-belok",
+      "idn": "belok",
+      "zh": "转；拐弯",
+      "kind": "word",
+      "note": "belok kiri/kanan = 左转/右转。后面直接接方向词。",
+      "contexts": [
+        { "idn": "Belok kanan.", "zh": "右转。", "scene": "stasiun" },
+        { "idn": "Belok kiri, lalu lurus.", "zh": "左转，然后直走。", "scene": "jalan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-depan",
+      "idn": "depan",
+      "zh": "前面",
+      "kind": "word",
+      "group": "place",
+      "note": "di depan = 在……前面；di depan stasiun = 在车站前面。",
+      "contexts": [
+        { "idn": "Toilet di depan.", "zh": "洗手间在前面。", "scene": "stasiun" },
+        { "idn": "Di depan stasiun ada taksi.", "zh": "车站前面有出租车。", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-belakang",
+      "idn": "belakang",
+      "zh": "后面",
+      "kind": "word",
+      "group": "place",
+      "note": "di belakang = 在……后面。",
+      "contexts": [
+        { "idn": "Taman di belakang.", "zh": "花园在后面。", "scene": "kantor" },
+        { "idn": "Parkir di belakang.", "zh": "停车场在后面。", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l6-sebelah",
+      "idn": "sebelah",
+      "zh": "一侧；旁边",
+      "kind": "word",
+      "group": "place",
+      "note": "di sebelah kiri/kanan = 在左边/右边；sebelah 前面加 di 表示位置。",
+      "contexts": [
+        { "idn": "Di sebelah kiri.", "zh": "在左边。", "scene": "stasiun" },
+        { "idn": "Toilet di sebelah loket.", "zh": "洗手间在售票窗口旁边。", "scene": "stasiun" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l6-p-place",
+      "label": "在 / 去 / 从",
+      "pattern": "di + tempat / ke + tempat / dari + tempat",
+      "zh": "在…… / 去…… / 从……",
+      "explain": "di 是所在位置，ke 是移动方向，dari 是来源。问所在位置用 di mana；问方向用 ke mana；问来处用 dari mana。",
+      "examples": [
+        { "idn": "Toilet di mana?", "zh": "洗手间在哪里？", "scene": "stasiun" },
+        { "idn": "Saya mau ke toilet.", "zh": "我想去洗手间。", "scene": "stasiun" },
+        { "idn": "Saya dari stasiun.", "zh": "我从车站来。", "scene": "jalan" }
+      ]
+    },
+    {
+      "id": "l6-p-position",
+      "label": "位置放在名词后",
+      "pattern": "[N] + di + [位置]",
+      "zh": "……在……",
+      "explain": "印尼语先说“什么”，再说“在哪里”：Peron di lantai dua。短答时 di 有时省略：Di sebelah kiri。",
+      "examples": [
+        { "idn": "Peron di lantai dua.", "zh": "站台在二楼。", "scene": "stasiun" },
+        { "idn": "Toilet di sebelah kiri.", "zh": "洗手间在左边。", "scene": "stasiun" },
+        { "idn": "Loket di sebelah kanan.", "zh": "售票窗口在右边。", "scene": "stasiun" }
+      ]
+    },
+    {
+      "id": "l6-p-directions",
+      "label": "两步方向",
+      "pattern": "[aksi 1] + lalu + [aksi 2]",
+      "zh": "先……，然后……",
+      "explain": "lalu = 然后。方向指令用动词开头即可，不需要“你”；一条指令接一条：Naik tangga, lalu belok kanan.",
+      "examples": [
+        { "idn": "Naik tangga, lalu belok kanan.", "zh": "上楼梯，然后右转。", "scene": "stasiun" },
+        { "idn": "Belok kiri, lalu lurus.", "zh": "左转，然后直走。", "scene": "jalan" },
+        { "idn": "Jalan lurus, lalu belok kiri.", "zh": "直走，然后左转。", "scene": "jalan" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Peron di lantai dua.",
+    "zh": "站台在二楼。",
+    "blocks": [
+      { "text": "Peron", "role": "subject", "roleZh": "什么：站台" },
+      { "text": "di", "role": "prep", "roleZh": "在" },
+      { "text": "lantai", "role": "place", "roleZh": "地方：楼层" },
+      { "text": "dua", "role": "modifier", "roleZh": "第几：二" }
+    ],
+    "why": "先说“站台”，再说“在”，最后是“二楼”。楼层的数字在 lantai 后面：lantai dua，不是 dua lantai（dua lantai 是“两层楼”的意思）。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "在哪儿、怎么走",
+    "note": "选一个地方，再看它在哪儿。最后试试两步方向：先上/下楼梯，然后左/右转。",
+    "frames": [
+      {
+        "id": "l6-frame-location",
+        "slots": [
+          {
+            "key": "thing",
+            "label": "什么",
+            "options": [
+              { "idn": "Toilet", "zh": "洗手间" },
+              { "idn": "Peron", "zh": "站台" },
+              { "idn": "Loket", "zh": "售票窗口" }
+            ]
+          },
+          { "key": "di", "label": "在", "fixed": "di" },
+          {
+            "key": "place",
+            "label": "哪儿",
+            "options": [
+              { "idn": "sebelah kiri", "zh": "左边" },
+              { "idn": "sebelah kanan", "zh": "右边" },
+              { "idn": "lantai dua", "zh": "二楼" }
+            ]
+          }
+        ],
+        "zhTemplate": "{thing}在{place}"
+      },
+      {
+        "id": "l6-frame-go",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Saya", "zh": "我" },
+              { "idn": "Anda", "zh": "您" }
+            ]
+          },
+          { "key": "mau", "label": "想", "fixed": "mau" },
+          { "key": "ke", "label": "去", "fixed": "ke" },
+          {
+            "key": "place",
+            "label": "哪儿",
+            "options": [
+              { "idn": "toilet", "zh": "洗手间" },
+              { "idn": "peron", "zh": "站台" },
+              { "idn": "loket", "zh": "售票窗口" }
+            ]
+          }
+        ],
+        "zhTemplate": "{subject}想去{place}"
+      },
+      {
+        "id": "l6-frame-route",
+        "slots": [
+          {
+            "key": "first",
+            "label": "先",
+            "options": [
+              { "idn": "Naik tangga", "zh": "上楼梯" },
+              { "idn": "Turun tangga", "zh": "下楼梯" }
+            ]
+          },
+          { "key": "lalu", "label": "然后", "fixed": "lalu" },
+          {
+            "key": "second",
+            "label": "再",
+            "options": [
+              { "idn": "belok kiri", "zh": "左转" },
+              { "idn": "belok kanan", "zh": "右转" }
+            ]
+          }
+        ],
+        "zhTemplate": "{first}，然后{second}"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l6-ear-1",
+      "type": "listen",
+      "itemIds": ["l6-kiri", "l6-sebelah"],
+      "evidence": "listening",
+      "prompt": "听，选出方向",
+      "audio": "Di sebelah kiri.",
+      "voice": "male",
+      "choices": [
+        { "text": "在左边" },
+        { "text": "在右边" },
+        { "text": "在楼上" }
+      ],
+      "answer": ["在左边"],
+      "hint": "kiri = 左；kanan = 右。",
+      "why": "di sebelah kiri = 在左边；kiri 和 kanan 不要混。"
+    },
+    {
+      "id": "l6-ear-2",
+      "type": "listen",
+      "itemIds": ["l6-p-position", "l6-peron", "l6-lantai"],
+      "evidence": "listening",
+      "prompt": "听，站台在哪里？",
+      "audio": "Peron di lantai dua.",
+      "voice": "male",
+      "choices": [
+        { "text": "二楼" },
+        { "text": "左边" },
+        { "text": "售票窗口旁边" }
+      ],
+      "answer": ["二楼"],
+      "hint": "lantai dua = 二楼。",
+      "why": "lantai 是楼层；dua 放在它后面。"
+    },
+    {
+      "id": "l6-ear-3",
+      "type": "listen",
+      "itemIds": ["l6-p-directions", "l6-belok", "l6-tangga"],
+      "evidence": "listening",
+      "prompt": "听，选出正确的路线",
+      "audio": "Naik tangga, lalu belok kanan.",
+      "voice": "male",
+      "choices": [
+        { "text": "上楼梯，然后右转。" },
+        { "text": "下楼梯，然后左转。" },
+        { "text": "上楼梯，然后左转。" }
+      ],
+      "answer": ["上楼梯，然后右转。"],
+      "hint": "naik = 上；belok kanan = 右转。",
+      "why": "naik tangga 是上楼梯；turun 才是下。lalu 连接两个动作。"
+    },
+    {
+      "id": "l6-ear-4",
+      "type": "listen",
+      "itemIds": ["l6-loket"],
+      "evidence": "listening",
+      "prompt": "Sari 说 Kalau peron? 她是什么意思？",
+      "audio": "Kalau peron?",
+      "voice": "female",
+      "choices": [
+        { "text": "那站台呢？" },
+        { "text": "站台在哪里？" },
+        { "text": "我要去站台吗？" }
+      ],
+      "answer": ["那站台呢？"],
+      "hint": "kalau 在这里不是“如果”，而是接着问“那……呢？”",
+      "why": "对话中先问了洗手间，接着用 Kalau peron? 省略问“那站台呢？”。这是很自然的口语追问。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l6-prod-1",
+      "type": "type",
+      "itemIds": ["l6-p-place", "l6-di-mana", "l6-toilet"],
+      "evidence": "production",
+      "prompt": "用印尼语问：洗手间在哪里？",
+      "answer": ["Toilet di mana?", "Di mana toilet?"],
+      "audio": "Toilet di mana?",
+      "voice": "female",
+      "hint": "Toilet + di mana? 或 Di mana + toilet?",
+      "why": "di mana 问所在位置，两种语序都自然。"
+    },
+    {
+      "id": "l6-prod-2",
+      "type": "type",
+      "itemIds": ["l6-p-position", "l6-peron", "l6-lantai"],
+      "evidence": "production",
+      "prompt": "用印尼语写：站台在二楼。",
+      "answer": ["Peron di lantai dua."],
+      "audio": "Peron di lantai dua.",
+      "voice": "female",
+      "hint": "Peron + di + lantai dua。",
+      "why": "地点在前，位置在后；数字放在 lantai 后面。"
+    },
+    {
+      "id": "l6-prod-3",
+      "type": "build",
+      "itemIds": ["l6-p-directions", "l6-tangga", "l6-belok"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：上楼梯，然后右转。",
+      "tokens": ["Naik", "tangga,", "lalu", "belok", "kanan"],
+      "answer": ["Naik tangga, lalu belok kanan."],
+      "audio": "Naik tangga, lalu belok kanan.",
+      "voice": "male",
+      "hint": "先上楼梯，lalu 然后，转右。",
+      "why": "lalu 连接两个动作；belok kanan 是固定搭配。"
+    },
+    {
+      "id": "l6-prod-4",
+      "type": "type",
+      "itemIds": ["l6-p-position", "l6-loket", "l6-kiri"],
+      "evidence": "production",
+      "prompt": "用印尼语写：售票窗口在左边。",
+      "answer": ["Loket di sebelah kiri."],
+      "audio": "Loket di sebelah kiri.",
+      "voice": "male",
+      "hint": "Loket + di + sebelah kiri。",
+      "why": "sebelah kiri 是“左边”；不要漏掉 di。"
+    },
+    {
+      "id": "l6-prod-5",
+      "type": "type",
+      "itemIds": ["l6-p-place", "l6-loket", "l3-ke"],
+      "evidence": "production",
+      "prompt": "用印尼语写：我想去售票窗口。",
+      "answer": ["Saya mau ke loket."],
+      "audio": "Saya mau ke loket.",
+      "voice": "female",
+      "hint": "Saya + mau + ke + loket。",
+      "why": "有方向“去”用 ke，不是 di；所在位置才用 di。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l6-transfer-1",
+      "type": "respond",
+      "itemIds": ["l6-p-position", "l6-toilet", "l6-kiri"],
+      "evidence": "transfer",
+      "prompt": "换个场景：在办公室，同事告诉你 Toilet di sebelah kiri. 你要转告同行的朋友，用印尼语说。",
+      "scenario": "办公室",
+      "answer": ["Toilet di sebelah kiri."],
+      "audio": "Toilet di sebelah kiri.",
+      "voice": "female",
+      "hint": "Toilet + di + sebelah kiri。",
+      "why": "地点+位置的结构可以原样搬到办公室；不需要因为场景变化而改词序。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l6-exit-1",
+      "type": "type",
+      "itemIds": ["l6-p-place", "l6-di-mana", "l6-toilet"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“洗手间在哪里？”",
+      "answer": ["Toilet di mana?", "Di mana toilet?"],
+      "audio": "Toilet di mana?",
+      "voice": "female",
+      "hint": "Toilet + di mana?",
+      "why": "问所在位置用 di mana。"
+    },
+    {
+      "id": "l6-exit-2",
+      "type": "build",
+      "itemIds": ["l6-p-position", "l6-peron", "l6-lantai"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“站台在二楼。”",
+      "tokens": ["Peron", "di", "lantai", "dua"],
+      "answer": ["Peron di lantai dua."],
+      "audio": "Peron di lantai dua.",
+      "voice": "female",
+      "hint": "什么 + 在 + 楼层 + 数字。",
+      "why": "楼层的数字放在 lantai 后。"
+    },
+    {
+      "id": "l6-exit-3",
+      "type": "type",
+      "itemIds": ["l6-p-directions", "l6-tangga", "l6-belok"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“上楼梯，然后右转。”",
+      "answer": ["Naik tangga, lalu belok kanan."],
+      "audio": "Naik tangga, lalu belok kanan.",
+      "voice": "male",
+      "hint": "Naik tangga + lalu + belok kanan。",
+      "why": "方向指令用动词开头，用 lalu 接第二步。"
+    }
+  ],
+  "wordFamily": null,
+  "variants": [
+    {
+      "label": "标准",
+      "text": "Toilet di mana?",
+      "zh": "洗手间在哪里？",
+      "note": "通用；也可以说 Di mana toilet?"
+    },
+    {
+      "label": "日常口语",
+      "text": "Toiletnya di mana, ya?",
+      "zh": "洗手间在哪儿呀？",
+      "note": "-nya 指双方都知道的“洗手间”，ya 让语气更柔和。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Permisi, Pak. Toilet di mana?",
+    "zh": "打扰一下，先生。洗手间在哪里？",
+    "use": "先 Permisi + 称呼，再问位置。对工作人员/路人用 Pak/Bu 比直接 Anda 更自然。"
+  },
+  "culture": "问路前先说 Permisi，再称呼 Pak/Bu。toilet、WC、kamar kecil 都能指洗手间。指方向时用整只手或下巴示意，不要用食指指着人。"
+}

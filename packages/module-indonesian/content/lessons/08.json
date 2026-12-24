@@ -1,0 +1,604 @@
+{
+  "id": 8,
+  "slug": "pesan-apa",
+  "anchor": "rumah-makan",
+  "place": "Rumah Makan",
+  "placeZh": "小饭馆",
+  "title": "Pesan apa?",
+  "titleZh": "点什么？",
+  "subtitle": "点餐、忌口、打包和结账",
+  "minutes": 10,
+  "canDo": [
+    "在饭馆点一份食物和饮料",
+    "说“不要辣”“不加糖”等要求",
+    "要求打包，并问一共多少钱",
+    "用“名词 + 修饰语”理解菜名"
+  ],
+  "hook": {
+    "idn": "Saya mau pesan nasi goreng, tidak pedas. Dibungkus, ya.",
+    "zh": "我要点炒饭，不要辣。打包，好吗？"
+  },
+  "dialogue": [
+    {
+      "speaker": "Pelayan",
+      "role": "服务员",
+      "voice": "male",
+      "idn": "Selamat siang, mau pesan apa?",
+      "zh": "中午好，要点什么？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Saya mau pesan nasi goreng. Tidak pedas, ya.",
+      "zh": "我要点炒饭。不要辣，好吗？"
+    },
+    {
+      "speaker": "Pelayan",
+      "role": "服务员",
+      "voice": "male",
+      "idn": "Minumnya apa?",
+      "zh": "喝点什么？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Es teh, tanpa gula.",
+      "zh": "冰茶，不加糖。"
+    },
+    {
+      "speaker": "Pelayan",
+      "role": "服务员",
+      "voice": "male",
+      "idn": "Dibungkus atau makan di sini?",
+      "zh": "打包还是在这里吃？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Dibungkus. Berapa semuanya?",
+      "zh": "打包。一共多少钱？"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l8-pesan",
+      "idn": "pesan",
+      "zh": "点（餐）；预订",
+      "kind": "word",
+      "group": "action",
+      "note": "mau pesan apa? = 要点什么？也可以说 Saya mau nasi goreng，省略 pesan。",
+      "contexts": [
+        { "idn": "Mau pesan apa?", "zh": "要点什么？", "scene": "rumah-makan" },
+        { "idn": "Saya mau pesan nasi goreng.", "zh": "我要点炒饭。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-makan",
+      "idn": "makan",
+      "zh": "吃",
+      "kind": "word",
+      "group": "action",
+      "note": "makan di sini = 在这里吃；makanan = 食物。",
+      "contexts": [
+        { "idn": "Makan di sini?", "zh": "在这里吃吗？", "scene": "rumah-makan" },
+        { "idn": "Saya mau makan.", "zh": "我想吃。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-minum",
+      "idn": "minum",
+      "zh": "喝；饮料",
+      "kind": "word",
+      "group": "action",
+      "note": "minumnya apa? = 喝点什么？minuman = 饮料。",
+      "contexts": [
+        { "idn": "Minumnya apa?", "zh": "喝点什么？", "scene": "rumah-makan" },
+        { "idn": "Saya mau minum es teh.", "zh": "我想喝冰茶。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-nasi-goreng",
+      "idn": "nasi goreng",
+      "zh": "炒饭",
+      "kind": "phrase",
+      "group": "thing",
+      "note": "nasi = 米饭；goreng = 炒/炸。修饰语放在名词后面。",
+      "contexts": [
+        { "idn": "Saya mau pesan nasi goreng.", "zh": "我要点炒饭。", "scene": "rumah-makan" },
+        { "idn": "Nasi goreng tidak pedas.", "zh": "炒饭不要辣。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-pedas",
+      "idn": "pedas",
+      "zh": "辣",
+      "kind": "word",
+      "note": "不辣说 tidak pedas；太辣说 terlalu pedas。",
+      "contexts": [
+        { "idn": "Tidak pedas, ya.", "zh": "不要辣，好吗？", "scene": "rumah-makan" },
+        { "idn": "Ini pedas.", "zh": "这个辣。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-es-teh",
+      "idn": "es teh",
+      "zh": "冰茶",
+      "kind": "phrase",
+      "group": "thing",
+      "note": "es = 冰；teh = 茶。热茶说 teh panas。",
+      "contexts": [
+        { "idn": "Saya mau es teh.", "zh": "我要冰茶。", "scene": "rumah-makan" },
+        { "idn": "Es teh tanpa gula.", "zh": "冰茶不加糖。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-gula",
+      "idn": "gula",
+      "zh": "糖",
+      "kind": "word",
+      "group": "thing",
+      "note": "不加糖说 tanpa gula；少糖可以说 kurang gula。",
+      "contexts": [
+        { "idn": "Tanpa gula, ya.", "zh": "不加糖，好吗？", "scene": "rumah-makan" },
+        { "idn": "Teh ini pakai gula.", "zh": "这茶加了糖。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-tanpa",
+      "idn": "tanpa",
+      "zh": "不加；没有",
+      "kind": "word",
+      "note": "tanpa 直接接名词：tanpa gula = 不加糖。也可以说 tidak pakai gula。",
+      "contexts": [
+        { "idn": "Es teh tanpa gula.", "zh": "冰茶不加糖。", "scene": "rumah-makan" },
+        { "idn": "Saya mau es teh tanpa gula.", "zh": "我要不加糖的冰茶。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-dibungkus",
+      "idn": "dibungkus",
+      "zh": "打包（被包起来）",
+      "kind": "word",
+      "note": "点餐时说 Dibungkus, ya. 就是“打包，好吗？”。",
+      "contexts": [
+        { "idn": "Dibungkus, ya.", "zh": "打包，好吗？", "scene": "rumah-makan" },
+        { "idn": "Dibungkus atau makan di sini?", "zh": "打包还是在这里吃？", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-semua",
+      "idn": "semua",
+      "zh": "全部",
+      "kind": "word",
+      "note": "semuanya = 全部/一共；Berapa semuanya? = 一共多少钱？",
+      "contexts": [
+        { "idn": "Berapa semuanya?", "zh": "一共多少钱？", "scene": "rumah-makan" },
+        { "idn": "Semua sudah selesai.", "zh": "全部都完成了。", "scene": "kantor" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-enak",
+      "idn": "enak",
+      "zh": "好吃；舒服",
+      "kind": "word",
+      "note": "makanan ini enak = 这个食物好吃。",
+      "contexts": [
+        { "idn": "Nasi goreng ini enak.", "zh": "这个炒饭好吃。", "scene": "rumah-makan" },
+        { "idn": "Enak sekali.", "zh": "非常好吃。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-apa-yang-enak",
+      "idn": "apa yang enak",
+      "zh": "有什么好吃的？",
+      "kind": "phrase",
+      "note": "字面是“什么好吃的？”；在饭馆可以直接问 Apa yang enak?",
+      "contexts": [
+        { "idn": "Apa yang enak di sini?", "zh": "这里有什么好吃的？", "scene": "rumah-makan" },
+        { "idn": "Apa yang enak?", "zh": "有什么好吃的？", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-makan-di-sini",
+      "idn": "makan di sini",
+      "zh": "在这里吃",
+      "kind": "phrase",
+      "note": "和打包相对：Dibungkus atau makan di sini?",
+      "contexts": [
+        { "idn": "Makan di sini, ya.", "zh": "在这里吃，好吗？", "scene": "rumah-makan" },
+        { "idn": "Dibungkus atau makan di sini?", "zh": "打包还是在这里吃？", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-porsi",
+      "idn": "porsi",
+      "zh": "份",
+      "kind": "word",
+      "note": "satu porsi = 一份。",
+      "contexts": [
+        { "idn": "Saya mau satu porsi nasi goreng.", "zh": "我要一份炒饭。", "scene": "rumah-makan" },
+        { "idn": "Porsinya besar.", "zh": "份量很大。", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l8-air",
+      "idn": "air",
+      "zh": "水",
+      "kind": "word",
+      "group": "thing",
+      "note": "air putih = 白水；air es = 冰水。",
+      "contexts": [
+        { "idn": "Saya mau air.", "zh": "我要水。", "scene": "rumah-makan" },
+        { "idn": "Air putih, ya.", "zh": "白水，好吗？", "scene": "rumah-makan" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l8-p-order",
+      "label": "点餐",
+      "pattern": "[Saya] + mau + pesan + [makanan/minuman]",
+      "zh": "我要点……",
+      "explain": "pesan 后面直接接食物或饮料；也可以省略 pesan，说 Saya mau nasi goreng。",
+      "examples": [
+        { "idn": "Saya mau pesan nasi goreng.", "zh": "我要点炒饭。", "scene": "rumah-makan" },
+        { "idn": "Saya mau pesan satu porsi nasi goreng.", "zh": "我要点一份炒饭。", "scene": "rumah-makan" },
+        { "idn": "Saya mau es teh.", "zh": "我要冰茶。", "scene": "rumah-makan" }
+      ]
+    },
+    {
+      "id": "l8-p-modifier",
+      "label": "名词 + 修饰语",
+      "pattern": "[N] + [修饰语]",
+      "zh": "……的……",
+      "explain": "印尼语的修饰语放在名词后面：nasi goreng（炒饭，字面“饭 炒”）、es teh（冰茶，字面“冰 茶”）。",
+      "examples": [
+        { "idn": "nasi goreng", "zh": "炒饭", "scene": "rumah-makan" },
+        { "idn": "es teh", "zh": "冰茶", "scene": "rumah-makan" },
+        { "idn": "es teh tanpa gula", "zh": "不加糖的冰茶", "scene": "rumah-makan" }
+      ]
+    },
+    {
+      "id": "l8-p-restriction",
+      "label": "不要 / 不加",
+      "pattern": "[N] + tidak + [形容词] / tanpa + [N]",
+      "zh": "不要…… / 不加……",
+      "explain": "tidak 否定形容词或动词；tanpa 直接接名词，表示“不加/没有”。点餐时加 ya 会更自然。",
+      "examples": [
+        { "idn": "Nasi goreng tidak pedas.", "zh": "炒饭不要辣。", "scene": "rumah-makan" },
+        { "idn": "Es teh tanpa gula.", "zh": "冰茶不加糖。", "scene": "rumah-makan" },
+        { "idn": "Tidak pedas, ya.", "zh": "不要辣，好吗？", "scene": "rumah-makan" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Saya mau pesan nasi goreng, tidak pedas.",
+    "zh": "我要点炒饭，不要辣。",
+    "blocks": [
+      { "text": "Saya", "role": "subject", "roleZh": "谁：我" },
+      { "text": "mau", "role": "verb", "roleZh": "想" },
+      { "text": "pesan", "role": "verb", "roleZh": "点" },
+      { "text": "nasi goreng", "role": "object", "roleZh": "什么：炒饭" },
+      { "text": "tidak", "role": "negative", "roleZh": "不" },
+      { "text": "pedas", "role": "modifier", "roleZh": "辣" }
+    ],
+    "why": "点餐框架：谁 + mau + pesan + 什么 + 忌口。nasi goreng 是“饭 + 炒”，修饰语在名词后；tidak 否定形容词 pedas。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "点餐、辣度和打包",
+    "note": "换食物、换辣度、换堂食/打包。注意不要辣的 tidak 放在 pedas 前。",
+    "frames": [
+      {
+        "id": "l8-frame-order",
+        "slots": [
+          { "key": "subject", "label": "谁", "fixed": "Saya" },
+          { "key": "mau", "label": "想", "fixed": "mau" },
+          { "key": "pesan", "label": "点", "fixed": "pesan" },
+          {
+            "key": "food",
+            "label": "什么",
+            "options": [
+              { "idn": "nasi goreng", "zh": "炒饭" },
+              { "idn": "es teh", "zh": "冰茶" },
+              { "idn": "air", "zh": "水" }
+            ]
+          }
+        ],
+        "zhTemplate": "我要点{food}"
+      },
+      {
+        "id": "l8-frame-spice",
+        "slots": [
+          { "key": "food", "label": "什么", "fixed": "Nasi goreng" },
+          { "key": "tidak", "label": "不", "fixed": "tidak" },
+          {
+            "key": "level",
+            "label": "辣度",
+            "options": [
+              { "idn": "pedas", "zh": "辣" },
+              { "idn": "terlalu pedas", "zh": "太辣" }
+            ]
+          }
+        ],
+        "zhTemplate": "炒饭不{level}"
+      },
+      {
+        "id": "l8-frame-takeaway",
+        "slots": [
+          {
+            "key": "option",
+            "label": "怎么吃",
+            "options": [
+              { "idn": "Dibungkus", "zh": "打包" },
+              { "idn": "Makan di sini", "zh": "在这里吃" }
+            ]
+          }
+        ],
+        "zhTemplate": "{option}"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l8-ear-1",
+      "type": "listen",
+      "itemIds": ["l8-pesan", "l8-nasi-goreng"],
+      "evidence": "listening",
+      "prompt": "听，顾客点了什么？",
+      "audio": "Saya mau pesan nasi goreng.",
+      "voice": "female",
+      "choices": [
+        { "text": "炒饭" },
+        { "text": "炒面" },
+        { "text": "白饭" }
+      ],
+      "answer": ["炒饭"],
+      "hint": "nasi goreng = 炒饭。",
+      "why": "nasi = 饭，goreng = 炒/炸；修饰语在名词后。"
+    },
+    {
+      "id": "l8-ear-2",
+      "type": "listen",
+      "itemIds": ["l8-pedas", "l8-p-restriction"],
+      "evidence": "listening",
+      "prompt": "听，顾客要辣吗？",
+      "audio": "Tidak pedas, ya.",
+      "voice": "female",
+      "choices": [
+        { "text": "不要辣" },
+        { "text": "要辣" },
+        { "text": "不太辣" }
+      ],
+      "answer": ["不要辣"],
+      "hint": "tidak = 不；pedas = 辣。",
+      "why": "tidak pedas 是“不要辣”；tidak terlalu pedas 才是“不太辣”。"
+    },
+    {
+      "id": "l8-ear-3",
+      "type": "listen",
+      "itemIds": ["l8-es-teh", "l8-tanpa", "l8-gula"],
+      "evidence": "listening",
+      "prompt": "听，饮料怎么要求？",
+      "audio": "Es teh tanpa gula.",
+      "voice": "female",
+      "choices": [
+        { "text": "冰茶不加糖" },
+        { "text": "冰茶加糖" },
+        { "text": "热茶不加糖" }
+      ],
+      "answer": ["冰茶不加糖"],
+      "hint": "tanpa gula = 不加糖。",
+      "why": "es = 冰；tanpa = 不加；gula = 糖。"
+    },
+    {
+      "id": "l8-ear-4",
+      "type": "listen",
+      "itemIds": ["l8-dibungkus", "l8-makan-di-sini"],
+      "evidence": "listening",
+      "prompt": "听，顾客要在这里吃还是打包？",
+      "audio": "Dibungkus, ya.",
+      "voice": "male",
+      "choices": [
+        { "text": "打包" },
+        { "text": "在这里吃" },
+        { "text": "现在吃" }
+      ],
+      "answer": ["打包"],
+      "hint": "dibungkus = 打包。",
+      "why": "makan di sini 才是在这里吃。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l8-prod-1",
+      "type": "type",
+      "itemIds": ["l8-p-order", "l8-pesan", "l8-nasi-goreng"],
+      "evidence": "production",
+      "prompt": "用印尼语写：我要点炒饭。",
+      "answer": ["Saya mau pesan nasi goreng."],
+      "audio": "Saya mau pesan nasi goreng.",
+      "voice": "female",
+      "hint": "Saya + mau + pesan + nasi goreng。",
+      "why": "pesan 后面直接接食物；也可以省略 pesan。"
+    },
+    {
+      "id": "l8-prod-2",
+      "type": "type",
+      "itemIds": ["l8-p-restriction", "l8-pedas"],
+      "evidence": "production",
+      "prompt": "用印尼语写：不要辣。",
+      "answer": ["Tidak pedas.", "Tidak pedas, ya."],
+      "audio": "Tidak pedas, ya.",
+      "voice": "female",
+      "hint": "Tidak + pedas。",
+      "why": "tidak 否定形容词 pedas。"
+    },
+    {
+      "id": "l8-prod-3",
+      "type": "build",
+      "itemIds": ["l8-p-restriction", "l8-es-teh", "l8-tanpa", "l8-gula"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：冰茶不加糖。",
+      "tokens": ["Es", "teh", "tanpa", "gula"],
+      "answer": ["Es teh tanpa gula."],
+      "audio": "Es teh tanpa gula.",
+      "voice": "female",
+      "hint": "Es teh + tanpa + gula。",
+      "why": "tanpa 直接接名词 gula，表示不加糖。"
+    },
+    {
+      "id": "l8-prod-4",
+      "type": "type",
+      "itemIds": ["l8-dibungkus"],
+      "evidence": "production",
+      "prompt": "用印尼语说：打包。",
+      "answer": ["Dibungkus, ya.", "Dibungkus."],
+      "audio": "Dibungkus, ya.",
+      "voice": "male",
+      "hint": "Dibungkus + ya。",
+      "why": "点餐时说 Dibungkus, ya. 很自然。"
+    },
+    {
+      "id": "l8-prod-5",
+      "type": "type",
+      "itemIds": ["l8-apa-yang-enak", "l8-enak"],
+      "evidence": "production",
+      "prompt": "用印尼语问：有什么好吃的？",
+      "answer": ["Apa yang enak?", "Apa yang enak di sini?"],
+      "audio": "Apa yang enak?",
+      "voice": "female",
+      "hint": "Apa + yang + enak?",
+      "why": "apa yang enak 字面是“什么好吃的？”，在饭馆很自然。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l8-transfer-1",
+      "type": "respond",
+      "itemIds": ["l8-p-order", "l8-porsi", "l8-nasi-goreng", "l8-pedas"],
+      "evidence": "transfer",
+      "prompt": "换个场景：在办公室，同事帮你订午餐，问你要什么。你说：我要一份炒饭，不要辣。",
+      "scenario": "办公室",
+      "answer": [
+        "Saya mau satu porsi nasi goreng, tidak pedas.",
+        "Saya mau pesan satu porsi nasi goreng, tidak pedas."
+      ],
+      "audio": "Saya mau satu porsi nasi goreng, tidak pedas.",
+      "voice": "female",
+      "hint": "Saya + mau + satu porsi + nasi goreng + tidak pedas。",
+      "why": "点餐框架可以搬到办公室订餐；porsi 表示“份”。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l8-exit-1",
+      "type": "type",
+      "itemIds": ["l8-p-order", "l8-pesan", "l8-nasi-goreng"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“我要点炒饭。”",
+      "answer": ["Saya mau pesan nasi goreng.", "Saya mau nasi goreng."],
+      "audio": "Saya mau pesan nasi goreng.",
+      "voice": "female",
+      "hint": "Saya + mau + pesan + nasi goreng。",
+      "why": "点餐用 mau pesan + 食物。"
+    },
+    {
+      "id": "l8-exit-2",
+      "type": "build",
+      "itemIds": ["l8-p-restriction", "l8-es-teh", "l8-tanpa", "l8-gula"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“冰茶不加糖。”",
+      "tokens": ["Es", "teh", "tanpa", "gula"],
+      "answer": ["Es teh tanpa gula."],
+      "audio": "Es teh tanpa gula.",
+      "voice": "female",
+      "hint": "Es teh + tanpa + gula。",
+      "why": "tanpa 表示不加，直接接名词。"
+    },
+    {
+      "id": "l8-exit-3",
+      "type": "type",
+      "itemIds": ["l8-dibungkus"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“打包，好吗？”",
+      "answer": ["Dibungkus, ya."],
+      "audio": "Dibungkus, ya.",
+      "voice": "male",
+      "hint": "Dibungkus + ya。",
+      "why": "dibungkus 是打包，加 ya 让语气更自然。"
+    }
+  ],
+  "wordFamily": {
+    "root": "makan",
+    "rootZh": "吃",
+    "intro": "makan 是“吃”；加 -an 变成“食物”，加 di- 表示“被吃”。先认这些高频形式。",
+    "forms": [
+      {
+        "form": "makan",
+        "zh": "吃",
+        "process": "词根",
+        "example": "Saya makan nasi.",
+        "exampleZh": "我吃米饭。",
+        "tag": "词根"
+      },
+      {
+        "form": "makanan",
+        "zh": "食物",
+        "process": "makan + -an",
+        "example": "Makanan ini enak.",
+        "exampleZh": "这个食物很好吃。",
+        "tag": "名词"
+      },
+      {
+        "form": "dimakan",
+        "zh": "被吃",
+        "process": "di- + makan",
+        "example": "Nasi itu dimakan Sari.",
+        "exampleZh": "那碗饭被 Sari 吃了。",
+        "tag": "被动"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "label": "标准",
+      "text": "Saya mau pesan nasi goreng.",
+      "zh": "我要点炒饭。",
+      "note": "完整、礼貌；也可以省略 pesan。"
+    },
+    {
+      "label": "日常口语",
+      "text": "Mau nasi goreng, ya.",
+      "zh": "要炒饭，好吗？",
+      "note": "口语常省略 Saya，用 Mau 开头，加 ya 更自然。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Dibungkus, ya.",
+    "zh": "打包，好吗？",
+    "use": "在小饭馆点餐时说 Dibungkus, ya. 就行。需要勺子或纸巾可以问 Bisa minta ...?"
+  },
+  "culture": "在印尼小饭馆，点餐常直接说 Mau pesan ...；辣度用 pedas / tidak pedas，甜度可用 tanpa gula / kurang gula。饭馆里常用的饮料是 es teh。"
+}

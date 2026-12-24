@@ -1,0 +1,610 @@
+{
+  "id": 5,
+  "slug": "bisa-kurang",
+  "anchor": "pasar",
+  "place": "Pasar Pagi",
+  "placeZh": "早市",
+  "title": "Bisa kurang?",
+  "titleZh": "能便宜点吗？",
+  "subtitle": "砍价、付款、找零，把数字用起来",
+  "minutes": 10,
+  "canDo": [
+    "在传统市场礼貌地还价",
+    "说买多少、怎么付款",
+    "听懂总价和找零",
+    "用 -nya 说“它的/那个已知的”",
+    "认出 beli/jual 词族的买、卖、买家、卖家"
+  ],
+  "hook": {
+    "idn": "Bisa lima belas ribu? — Boleh.",
+    "zh": "一万五可以吗？——可以。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Bu, mangga ini berapa harganya?",
+      "zh": "女士，这芒果多少钱？"
+    },
+    {
+      "speaker": "Penjual",
+      "role": "水果摊主",
+      "voice": "female",
+      "idn": "Satu kilo dua puluh ribu.",
+      "zh": "一公斤两万。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Mahal sedikit, Bu. Bisa lima belas ribu?",
+      "zh": "有点贵，女士。一万五可以吗？"
+    },
+    {
+      "speaker": "Penjual",
+      "role": "水果摊主",
+      "voice": "female",
+      "idn": "Boleh. Mau berapa kilo?",
+      "zh": "可以。要几公斤？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Satu kilo saja. Ini uangnya dua puluh ribu.",
+      "zh": "只要一公斤。这是钱，两万。"
+    },
+    {
+      "speaker": "Penjual",
+      "role": "水果摊主",
+      "voice": "female",
+      "idn": "Ini mangganya. Kembaliannya lima ribu.",
+      "zh": "这是您的芒果。找零五千。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Terima kasih, Bu.",
+      "zh": "谢谢，女士。"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l5-jual",
+      "idn": "jual",
+      "zh": "卖",
+      "kind": "word",
+      "note": "jual 是词根；日常直接说 jual，正式说 menjual。mangga ini dijual = 这芒果出售/被卖。",
+      "contexts": [
+        { "idn": "Bu Sri jual mangga.", "zh": "布迪阿姨卖芒果。", "scene": "pasar" },
+        { "idn": "Mangga ini dijual per kilo.", "zh": "这芒果按公斤卖。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-bayar",
+      "idn": "bayar",
+      "zh": "付款",
+      "kind": "word",
+      "note": "bayar tunai = 付现金；bayar pakai kartu = 刷卡。",
+      "contexts": [
+        { "idn": "Saya bayar tunai.", "zh": "我付现金。", "scene": "pasar" },
+        { "idn": "Bayar pakai kartu, ya.", "zh": "用卡付，好吗？", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-uang",
+      "idn": "uang",
+      "zh": "钱",
+      "kind": "word",
+      "note": "uangnya = 那个钱/它的钱。Ini uangnya dua puluh ribu. = 这是两万。",
+      "contexts": [
+        { "idn": "Ini uangnya dua puluh ribu.", "zh": "这是钱，两万。", "scene": "pasar" },
+        { "idn": "Saya tidak punya uang kecil.", "zh": "我没有零钱。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-kembalian",
+      "idn": "kembalian",
+      "zh": "找零",
+      "kind": "word",
+      "note": "kembali = 回来；kembalian = 找回来的钱。Kembaliannya lima ribu. = 找零五千。",
+      "contexts": [
+        { "idn": "Kembaliannya lima ribu.", "zh": "找零五千。", "scene": "pasar" },
+        { "idn": "Ini kembaliannya, Pak.", "zh": "这是找零，先生。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-tunai",
+      "idn": "tunai",
+      "zh": "现金",
+      "kind": "word",
+      "note": "bayar tunai = 付现金；口语也常问 “Tunai atau kartu?”（现金还是卡？）",
+      "contexts": [
+        { "idn": "Saya bayar tunai.", "zh": "我付现金。", "scene": "pasar" },
+        { "idn": "Tunai atau kartu?", "zh": "现金还是刷卡？", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-bisa",
+      "idn": "bisa",
+      "zh": "能；可以",
+      "kind": "word",
+      "note": "问能力/可能性；请求时 Bisa + ...? 很自然。boleh 更偏“允许/可以吗”。",
+      "contexts": [
+        { "idn": "Bisa lima belas ribu?", "zh": "一万五可以吗？", "scene": "pasar" },
+        { "idn": "Bisa dibungkus?", "zh": "能打包吗？", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-boleh",
+      "idn": "boleh",
+      "zh": "可以；允许",
+      "kind": "word",
+      "note": "Boleh. = 可以/行。问许可：Boleh saya lihat? = 我可以看看吗？",
+      "contexts": [
+        { "idn": "Boleh. Mau berapa kilo?", "zh": "可以。要几公斤？", "scene": "pasar" },
+        { "idn": "Boleh saya lihat?", "zh": "我可以看看吗？", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-mahal",
+      "idn": "mahal",
+      "zh": "贵",
+      "kind": "word",
+      "note": "Mahal sedikit. = 有点贵。语气要礼貌，可以加 Bu/Pak。",
+      "contexts": [
+        { "idn": "Mahal sedikit, Bu.", "zh": "有点贵，女士。", "scene": "pasar" },
+        { "idn": "Ini mahal.", "zh": "这个贵。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-murah",
+      "idn": "murah",
+      "zh": "便宜",
+      "kind": "word",
+      "note": "反义词 mahal。Bisa lebih murah? = 能再便宜点吗？",
+      "contexts": [
+        { "idn": "Ini murah.", "zh": "这个便宜。", "scene": "pasar" },
+        { "idn": "Bisa lebih murah?", "zh": "能再便宜点吗？", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-kurang",
+      "idn": "kurang",
+      "zh": "少；不够",
+      "kind": "word",
+      "note": "Bisa kurang? = 能便宜/少一点吗？字面是“能少吗”。kurang 也能表示“不够”。",
+      "contexts": [
+        { "idn": "Bisa kurang?", "zh": "能少一点吗？", "scene": "pasar" },
+        { "idn": "Uangnya kurang.", "zh": "钱不够。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-mangga",
+      "idn": "mangga",
+      "zh": "芒果",
+      "kind": "word",
+      "group": "thing",
+      "note": "mangga ini = 这芒果；mangganya = 那个芒果/它的芒果。",
+      "contexts": [
+        { "idn": "Mangga ini berapa harganya?", "zh": "这芒果多少钱？", "scene": "pasar" },
+        { "idn": "Ini mangganya.", "zh": "这是您的芒果。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-kilo",
+      "idn": "kilo",
+      "zh": "公斤",
+      "kind": "word",
+      "note": "satu kilo = 一公斤；berapa kilo = 几公斤。",
+      "contexts": [
+        { "idn": "Satu kilo dua puluh ribu.", "zh": "一公斤两万。", "scene": "pasar" },
+        { "idn": "Saya mau satu kilo.", "zh": "我要一公斤。", "scene": "pasar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l5-saja",
+      "idn": "saja",
+      "zh": "就；只",
+      "kind": "word",
+      "note": "Satu kilo saja. = 只要一公斤。放在要限制的东西后面。",
+      "contexts": [
+        { "idn": "Satu kilo saja.", "zh": "只要一公斤。", "scene": "pasar" },
+        { "idn": "Saya mau air saja.", "zh": "我只要水。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l5-p-bargain",
+      "label": "还价",
+      "pattern": "[Bisa/Boleh] + [harga/kurang]?",
+      "zh": "能……吗？可以……吗？",
+      "explain": "在传统市场，先礼貌称呼 Bu/Pak，再说 Mahal sedikit，然后是 Bisa + 你想要的价？或 Bisa kurang?。Boleh 更偏“允许”，Bisa 更偏“能不能做到”。",
+      "examples": [
+        { "idn": "Bisa kurang?", "zh": "能少一点吗？", "scene": "pasar" },
+        { "idn": "Bisa lima belas ribu?", "zh": "一万五可以吗？", "scene": "pasar" },
+        { "idn": "Boleh kurang?", "zh": "可以便宜点吗？", "scene": "pasar" }
+      ]
+    },
+    {
+      "id": "l5-p-bayar",
+      "label": "付款方式",
+      "pattern": "[Saya] + bayar + [tunai / pakai kartu / pakai QRIS]",
+      "zh": "我付现金 / 刷卡 / 用 QRIS",
+      "explain": "bayar 直接接方式；用某种工具说 pakai（使用）。问对方：Tunai atau kartu?",
+      "examples": [
+        { "idn": "Saya bayar tunai.", "zh": "我付现金。", "scene": "pasar" },
+        { "idn": "Saya bayar pakai kartu.", "zh": "我刷卡。", "scene": "warung" },
+        { "idn": "Tunai atau kartu?", "zh": "现金还是刷卡？", "scene": "warung" }
+      ]
+    },
+    {
+      "id": "l5-p-nya",
+      "label": "-nya：那个已知的",
+      "pattern": "[N] + -nya",
+      "zh": "它的 / 那个（已提到过的）",
+      "explain": "-nya 不只是“他的/她的”，也常指“双方都知道的那个”：harganya（它的价格）、mangganya（那些芒果）、kembaliannya（找零）。",
+      "examples": [
+        { "idn": "Ini mangganya.", "zh": "这是您的芒果（我们说的那个）。", "scene": "pasar" },
+        { "idn": "Kembaliannya lima ribu.", "zh": "找零是五千。", "scene": "pasar" },
+        { "idn": "Harganya dua puluh ribu.", "zh": "价格是两万。", "scene": "warung" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Kembaliannya lima ribu.",
+    "zh": "找零五千。",
+    "blocks": [
+      { "text": "Kembaliannya", "role": "object", "roleZh": "找零（-nya 指那笔已知的钱）" },
+      { "text": "lima", "role": "quantity", "roleZh": "数量：五" },
+      { "text": "ribu", "role": "measure", "roleZh": "单位：千" }
+    ],
+    "why": "kembali 是“回来”，kembalian 是“找回来的钱”，再加 -nya 指双方都知道的那笔钱。数字 lima ribu 放在后面说明多少。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "买、付、还价",
+    "note": "换主语、换东西、换付款方式。试着用你真实想买的东西说一遍。",
+    "frames": [
+      {
+        "id": "l5-frame-buy",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Saya", "zh": "我" },
+              { "idn": "Anda", "zh": "您" }
+            ]
+          },
+          { "key": "mau", "label": "想", "fixed": "mau" },
+          { "key": "buy", "label": "买", "fixed": "beli" },
+          {
+            "key": "thing",
+            "label": "买什么",
+            "options": [
+              { "idn": "satu kilo mangga", "zh": "一公斤芒果" },
+              { "idn": "dua botol air", "zh": "两瓶水" }
+            ]
+          }
+        ],
+        "zhTemplate": "{subject}想买{thing}"
+      },
+      {
+        "id": "l5-frame-pay",
+        "slots": [
+          {
+            "key": "subject",
+            "label": "谁",
+            "options": [
+              { "idn": "Saya", "zh": "我" },
+              { "idn": "Anda", "zh": "您" }
+            ]
+          },
+          { "key": "pay", "label": "付", "fixed": "bayar" },
+          {
+            "key": "method",
+            "label": "怎么付",
+            "options": [
+              { "idn": "tunai", "zh": "现金" },
+              { "idn": "pakai kartu", "zh": "刷卡" },
+              { "idn": "pakai QRIS", "zh": "用 QRIS" }
+            ]
+          }
+        ],
+        "zhTemplate": "{subject}付{method}"
+      },
+      {
+        "id": "l5-frame-bargain",
+        "slots": [
+          {
+            "key": "modal",
+            "label": "能不能",
+            "options": [
+              { "idn": "Bisa", "zh": "能" },
+              { "idn": "Boleh", "zh": "可以" }
+            ]
+          },
+          {
+            "key": "amount",
+            "label": "什么条件",
+            "options": [
+              { "idn": "kurang", "zh": "少一点" },
+              { "idn": "lima belas ribu", "zh": "一万五" }
+            ]
+          }
+        ],
+        "zhTemplate": "{modal}{amount}吗？"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l5-ear-1",
+      "type": "listen",
+      "itemIds": ["l5-p-bargain", "l5-bisa", "l5-kurang"],
+      "evidence": "listening",
+      "prompt": "听，选出你听到的意思",
+      "audio": "Bisa kurang?",
+      "voice": "female",
+      "choices": [
+        { "text": "能便宜一点吗？" },
+        { "text": "能走吗？" },
+        { "text": "还有吗？" }
+      ],
+      "answer": ["能便宜一点吗？"],
+      "hint": "kurang 在这里是“少一点”。",
+      "why": "Bisa kurang? 是市场里最常用的还价句，字面是“能少吗”。"
+    },
+    {
+      "id": "l5-ear-2",
+      "type": "listen",
+      "itemIds": ["l5-mahal"],
+      "evidence": "listening",
+      "prompt": "听，选出正确的意思",
+      "audio": "Mahal sedikit, Bu.",
+      "voice": "female",
+      "choices": [
+        { "text": "有点贵，女士。" },
+        { "text": "很便宜，女士。" },
+        { "text": "太多了，女士。" }
+      ],
+      "answer": ["有点贵，女士。"],
+      "hint": "mahal = 贵；sedikit = 一点。",
+      "why": "mahal 是“贵”，murah 是“便宜”；sedikit 让语气更委婉。"
+    },
+    {
+      "id": "l5-ear-3",
+      "type": "listen",
+      "itemIds": ["l5-kembalian", "l5-p-nya"],
+      "evidence": "listening",
+      "prompt": "听，选出正确的意思",
+      "audio": "Kembaliannya lima ribu.",
+      "voice": "female",
+      "choices": [
+        { "text": "找零是五千。" },
+        { "text": "价格是五千。" },
+        { "text": "她付了五千。" }
+      ],
+      "answer": ["找零是五千。"],
+      "hint": "kembalian = 找零。",
+      "why": "kembalian 是名词“找零”；不是 harga（价格），也不是 bayar（付）。"
+    },
+    {
+      "id": "l5-ear-4",
+      "type": "listen",
+      "itemIds": ["l5-p-bayar", "l5-tunai", "l5-bayar"],
+      "evidence": "listening",
+      "prompt": "听，顾客打算怎么付款？",
+      "audio": "Saya bayar tunai.",
+      "voice": "female",
+      "choices": [
+        { "text": "现金" },
+        { "text": "刷卡" },
+        { "text": "找零" }
+      ],
+      "answer": ["现金"],
+      "hint": "tunai = 现金。",
+      "why": "bayar tunai = 付现金；刷卡是 bayar pakai kartu。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l5-prod-1",
+      "type": "type",
+      "itemIds": ["l5-p-bargain", "l5-bisa", "l5-kurang"],
+      "evidence": "production",
+      "prompt": "用印尼语问：能便宜一点吗？",
+      "answer": ["Bisa kurang?", "Bisa kurang, Bu?", "Boleh kurang?"],
+      "audio": "Bisa kurang?",
+      "voice": "female",
+      "hint": "Bisa + kurang?",
+      "why": "Bisa kurang? 是字面“能少吗”，在市场/小摊非常自然。"
+    },
+    {
+      "id": "l5-prod-2",
+      "type": "type",
+      "itemIds": ["l5-p-bargain", "l5-boleh", "l4-lima", "l4-ribu"],
+      "evidence": "production",
+      "prompt": "摊主要一公斤两万。你想还到一万五，怎么说？",
+      "answer": ["Bisa lima belas ribu?", "Bisa lima belas ribu, Bu?", "Boleh lima belas ribu?", "Lima belas ribu boleh?"],
+      "audio": "Bisa lima belas ribu?",
+      "voice": "female",
+      "hint": "Bisa/Boleh + lima belas ribu + ?",
+      "why": "四种都很自然；加 Bu/Pak 会更礼貌。"
+    },
+    {
+      "id": "l5-prod-3",
+      "type": "build",
+      "itemIds": ["l5-p-bargain", "l5-mangga", "l5-kilo"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：我要买一公斤芒果。",
+      "tokens": ["Saya", "mau", "beli", "satu", "kilo", "mangga"],
+      "answer": ["Saya mau beli satu kilo mangga."],
+      "audio": "Saya mau beli satu kilo mangga.",
+      "voice": "female",
+      "hint": "谁 + 想 + 买 + 数量 + 量词 + 东西。",
+      "why": "satu kilo 是数量，mangga 是东西；顺序不能倒成 mangga satu kilo。"
+    },
+    {
+      "id": "l5-prod-4",
+      "type": "type",
+      "itemIds": ["l5-p-bayar", "l5-bayar", "l5-tunai"],
+      "evidence": "production",
+      "prompt": "用印尼语写：我付现金。",
+      "answer": ["Saya bayar tunai."],
+      "audio": "Saya bayar tunai.",
+      "voice": "female",
+      "hint": "Saya + bayar + tunai。",
+      "why": "bayar 后面直接接付款方式，不需要介词。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l5-transfer-1",
+      "type": "type",
+      "itemIds": ["l5-p-bargain", "l5-p-bayar", "l5-mangga"],
+      "evidence": "transfer",
+      "prompt": "换个场景：在机场商店，你问一瓶水多少钱，然后说你刷卡。写成两句印尼语。",
+      "scenario": "机场商店",
+      "answer": ["Air ini berapa harganya? Saya bayar pakai kartu.", "Berapa harga air ini? Saya bayar pakai kartu.", "Air ini berapa harganya? Saya bayar pakai kartu"],
+      "audio": "Air ini berapa harganya? Saya bayar pakai kartu.",
+      "voice": "female",
+      "hint": "先问价，再说 bayar pakai kartu。",
+      "why": "同一组句型可以搬到机场商店；机场通常不砍价，但问价和付款方式照常用。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l5-exit-1",
+      "type": "build",
+      "itemIds": ["l5-p-bargain", "l5-mangga", "l5-kilo"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“我要买一公斤芒果。”",
+      "tokens": ["Saya", "mau", "beli", "satu", "kilo", "mangga"],
+      "answer": ["Saya mau beli satu kilo mangga."],
+      "audio": "Saya mau beli satu kilo mangga.",
+      "voice": "female",
+      "hint": "数量 + 量词 + 东西。",
+      "why": "把数量说完，再把东西放最后。"
+    },
+    {
+      "id": "l5-exit-2",
+      "type": "type",
+      "itemIds": ["l5-p-bargain", "l5-bisa", "l5-boleh"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“一万五可以吗？”",
+      "answer": ["Bisa lima belas ribu?", "Boleh lima belas ribu?", "Lima belas ribu boleh?"],
+      "audio": "Bisa lima belas ribu?",
+      "voice": "female",
+      "hint": "Bisa/Boleh + lima belas ribu。",
+      "why": "这是市场里最实用的还价句之一。可以加 Bu/Pak。"
+    },
+    {
+      "id": "l5-exit-3",
+      "type": "type",
+      "itemIds": ["l5-p-bayar", "l5-bayar", "l5-tunai"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“我付现金。”",
+      "answer": ["Saya bayar tunai."],
+      "audio": "Saya bayar tunai.",
+      "voice": "female",
+      "hint": "Saya + bayar + tunai。",
+      "why": "付款方式直接跟在 bayar 后面。"
+    }
+  ],
+  "wordFamily": {
+    "root": "beli / jual",
+    "rootZh": "买 / 卖",
+    "intro": "词根 beli（买）和 jual（卖）加上不同前缀，会改变“谁做、被做、做的人”。先认脸，口语里直接用 beli/jual 也完全自然。",
+    "forms": [
+      {
+        "form": "membeli",
+        "zh": "买（主动、较正式）",
+        "process": "meN- + beli",
+        "example": "Saya membeli mangga.",
+        "exampleZh": "我买芒果。",
+        "tag": "主动"
+      },
+      {
+        "form": "dibeli",
+        "zh": "被买",
+        "process": "di- + beli",
+        "example": "Mangga ini dibeli Sari.",
+        "exampleZh": "这芒果被萨莉买了。",
+        "tag": "被动"
+      },
+      {
+        "form": "pembeli",
+        "zh": "买家",
+        "process": "peN- + beli",
+        "example": "Pembeli membayar di kasir.",
+        "exampleZh": "买家在收银台付款。",
+        "tag": "人物"
+      },
+      {
+        "form": "menjual",
+        "zh": "卖（主动、较正式）",
+        "process": "meN- + jual",
+        "example": "Bu Sri menjual mangga.",
+        "exampleZh": "布迪阿姨卖芒果。",
+        "tag": "主动"
+      },
+      {
+        "form": "dijual",
+        "zh": "被卖；出售",
+        "process": "di- + jual",
+        "example": "Mangga ini dijual per kilo.",
+        "exampleZh": "这芒果按公斤卖。",
+        "tag": "被动"
+      },
+      {
+        "form": "penjual",
+        "zh": "卖家；摊主",
+        "process": "peN- + jual",
+        "example": "Penjual itu ramah.",
+        "exampleZh": "那个摊主很友好。",
+        "tag": "人物"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "label": "标准 / 礼貌",
+      "text": "Saya mau beli satu kilo mangga. Saya bayar tunai.",
+      "zh": "我要买一公斤芒果。我付现金。",
+      "note": "第一次去摊位、对不熟的摊主，最稳妥。"
+    },
+    {
+      "label": "日常口语",
+      "text": "Aku mau beli mangga sekilo. Aku bayar tunai.",
+      "zh": "我想买一公斤芒果。我付现金。",
+      "note": "sekilo = satu kilo；aku 只适合亲近关系。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Bisa kurang?",
+    "zh": "能便宜一点吗？",
+    "use": "传统市场/小摊可以这样还价；先称呼 Bu/Pak，语气放软。商场、机场、连锁店通常不讲价。"
+  },
+  "culture": "在印尼传统市场（pasar）可以讲价，但要礼貌、带笑，先问价再还价；如果摊主说 harga pas（固定价），就接受。机场、商场、连锁便利店通常按标价。付款前确认总价和找零，QRIS 扫码支付也很常见。"
+}

@@ -1,0 +1,537 @@
+{
+  "id": 4,
+  "slug": "berapa-harganya",
+  "anchor": "warung",
+  "place": "Warung Bu Sri",
+  "placeZh": "布迪阿姨的小卖部",
+  "title": "Berapa harganya?",
+  "titleZh": "多少钱？",
+  "subtitle": "数字、量词、问价，和把价格听清楚",
+  "minutes": 11,
+  "canDo": [
+    "听懂并说出 1–10 和以 ribu 为单位的价格",
+    "理解 se- 表示“一”，能推出 sepuluh/sebelas/seratus/seribu",
+    "用 berapa harganya 问价",
+    "用“数量 + 量词 + 东西”说买多少"
+  ],
+  "hook": {
+    "idn": "Air kecil lima ribu. Dua botol sepuluh ribu.",
+    "zh": "小瓶水五千。两瓶一万。"
+  },
+  "dialogue": [
+    {
+      "speaker": "Bu Sri",
+      "role": "小卖部老板",
+      "voice": "female",
+      "idn": "Selamat pagi, Bu. Mau beli apa?",
+      "zh": "早上好，女士。要买什么？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Air ini berapa harganya?",
+      "zh": "这水多少钱？"
+    },
+    {
+      "speaker": "Bu Sri",
+      "role": "小卖部老板",
+      "voice": "female",
+      "idn": "Air kecil lima ribu.",
+      "zh": "小瓶水五千。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Kalau air besar?",
+      "zh": "大瓶的呢？"
+    },
+    {
+      "speaker": "Bu Sri",
+      "role": "小卖部老板",
+      "voice": "female",
+      "idn": "Tujuh ribu.",
+      "zh": "七千。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "顾客",
+      "voice": "female",
+      "idn": "Saya mau dua botol air kecil. Jadi berapa?",
+      "zh": "我要两瓶小水。总共多少？"
+    },
+    {
+      "speaker": "Bu Sri",
+      "role": "小卖部老板",
+      "voice": "female",
+      "idn": "Sepuluh ribu, Bu.",
+      "zh": "一万，女士。"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l4-satu",
+      "idn": "satu",
+      "zh": "一（1）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Satu botol air.", "zh": "一瓶水。", "scene": "warung" },
+        { "idn": "Saya mau satu.", "zh": "我要一个。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-dua",
+      "idn": "dua",
+      "zh": "二（2）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Dua botol air kecil.", "zh": "两瓶小水。", "scene": "warung" },
+        { "idn": "Saya mau dua.", "zh": "我要两个。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-tiga",
+      "idn": "tiga",
+      "zh": "三（3）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Tiga botol air.", "zh": "三瓶水。", "scene": "warung" },
+        { "idn": "Tiga ribu.", "zh": "三千。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-empat",
+      "idn": "empat",
+      "zh": "四（4）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Empat puluh ribu.", "zh": "四万。", "scene": "warung" },
+        { "idn": "Empat botol.", "zh": "四瓶。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-lima",
+      "idn": "lima",
+      "zh": "五（5）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Lima ribu.", "zh": "五千。", "scene": "warung" },
+        { "idn": "Lima belas ribu.", "zh": "一万五千。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-enam",
+      "idn": "enam",
+      "zh": "六（6）",
+      "kind": "word",
+      "group": "number",
+      "note": "e 在这里读轻短的 /ə/，像“呃”。",
+      "contexts": [
+        { "idn": "Enam ribu.", "zh": "六千。", "scene": "warung" },
+        { "idn": "Enam botol.", "zh": "六瓶。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-tujuh",
+      "idn": "tujuh",
+      "zh": "七（7）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Tujuh ribu.", "zh": "七千。", "scene": "warung" },
+        { "idn": "Tujuh belas ribu.", "zh": "一万七千。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-delapan",
+      "idn": "delapan",
+      "zh": "八（8）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Delapan ribu.", "zh": "八千。", "scene": "warung" },
+        { "idn": "Delapan belas ribu.", "zh": "一万八千。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-sembilan",
+      "idn": "sembilan",
+      "zh": "九（9）",
+      "kind": "word",
+      "group": "number",
+      "contexts": [
+        { "idn": "Sembilan ribu.", "zh": "九千。", "scene": "warung" },
+        { "idn": "Sembilan belas ribu.", "zh": "一万九千。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-sepuluh",
+      "idn": "sepuluh",
+      "zh": "十（10）",
+      "kind": "word",
+      "group": "number",
+      "note": "se-（一）+ puluh（十）。印尼语用“一十”，不用“十”。",
+      "contexts": [
+        { "idn": "Sepuluh ribu.", "zh": "一万。", "scene": "warung" },
+        { "idn": "Sepuluh ribu, Bu.", "zh": "一万，女士。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-berapa",
+      "idn": "berapa",
+      "zh": "多少；几",
+      "kind": "word",
+      "note": "问数量/价格。berapa harganya = 多少钱；berapa lama = 多久（第 9 课）。",
+      "contexts": [
+        { "idn": "Berapa harganya?", "zh": "多少钱？", "scene": "warung" },
+        { "idn": "Ini berapa?", "zh": "这个多少钱？", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-harga",
+      "idn": "harga",
+      "zh": "价格",
+      "kind": "word",
+      "note": "harganya = 它的价格。问价最常用 Berapa harganya?",
+      "contexts": [
+        { "idn": "Berapa harganya?", "zh": "多少钱？", "scene": "warung" },
+        { "idn": "Harga air kecil lima ribu.", "zh": "小瓶水的价格是五千。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-ribu",
+      "idn": "ribu",
+      "zh": "千",
+      "kind": "word",
+      "group": "number",
+      "note": "lima ribu = 5,000；lima puluh ribu = 50,000；lima ratus ribu = 500,000。",
+      "contexts": [
+        { "idn": "Lima ribu.", "zh": "五千。", "scene": "warung" },
+        { "idn": "Dua puluh ribu.", "zh": "两万。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-rupiah",
+      "idn": "rupiah",
+      "zh": "印尼盾",
+      "kind": "word",
+      "note": "口语里价格常省略 rupiah，只听到“lima ribu”；写价格时 Rp 在前，例如 Rp5.000。",
+      "contexts": [
+        { "idn": "Lima ribu rupiah.", "zh": "五千印尼盾。", "scene": "warung" },
+        { "idn": "Harganya dua puluh ribu rupiah.", "zh": "价格是两万印尼盾。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-botol",
+      "idn": "botol",
+      "zh": "瓶（量词）",
+      "kind": "word",
+      "note": "dua botol air = 两瓶水。数量在量词前，东西在量词后。",
+      "contexts": [
+        { "idn": "Dua botol air kecil.", "zh": "两瓶小水。", "scene": "warung" },
+        { "idn": "Satu botol, ya.", "zh": "一瓶，好吗？", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-kecil",
+      "idn": "kecil",
+      "zh": "小",
+      "kind": "word",
+      "note": "修饰语放在名词后：air kecil = 小瓶水/小份水；kamar kecil = 小房间。",
+      "contexts": [
+        { "idn": "Air kecil lima ribu.", "zh": "小瓶水五千。", "scene": "warung" },
+        { "idn": "Kamar ini kecil.", "zh": "这个房间很小。", "scene": "kamar" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l4-besar",
+      "idn": "besar",
+      "zh": "大",
+      "kind": "word",
+      "note": "air besar = 大瓶水；rumah besar = 大房子。形容词在名词后。",
+      "contexts": [
+        { "idn": "Air besar tujuh ribu.", "zh": "大瓶水七千。", "scene": "warung" },
+        { "idn": "Botol besar.", "zh": "大瓶。", "scene": "warung" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l4-p-price",
+      "label": "问价格",
+      "pattern": "[Barang] + berapa harganya?",
+      "zh": "……多少钱？",
+      "explain": "harganya = harga + -nya（它的价格）。手里拿着/指着东西时，口语只说 Berapa harganya? 或 Ini berapa? 就够了。",
+      "examples": [
+        { "idn": "Air ini berapa harganya?", "zh": "这水多少钱？", "scene": "warung" },
+        { "idn": "Berapa harganya?", "zh": "多少钱？", "scene": "warung" },
+        { "idn": "Ini berapa?", "zh": "这个多少钱？（口语）", "scene": "warung" }
+      ]
+    },
+    {
+      "id": "l4-p-quantity",
+      "label": "数量 + 量词 + 东西",
+      "pattern": "[jumlah] + [satuan] + [benda]",
+      "zh": "数量 + 量词 + 东西",
+      "explain": "数量放在量词前，量词放在东西前：dua botol air（两瓶水）。印尼语名词不靠加 -s 表复数，数量词已经说明“两个”。",
+      "examples": [
+        { "idn": "Dua botol air kecil.", "zh": "两瓶小水。", "scene": "warung" },
+        { "idn": "Satu botol air besar.", "zh": "一瓶大瓶水。", "scene": "warung" },
+        { "idn": "Tiga botol air.", "zh": "三瓶水。", "scene": "warung" }
+      ]
+    },
+    {
+      "id": "l4-p-se",
+      "label": "se- = 一",
+      "pattern": "se- + puluh/belas/ratus/ribu",
+      "zh": "十/十一/一百/一千",
+      "explain": "印尼语用 se- 表示“一”：se-puluh（一十=10）、se-belas（一十几=11）、se-ratus（一百=100）、se-ribu（一千=1,000）。学会一个，就能推出一串。",
+      "examples": [
+        { "idn": "sepuluh", "zh": "十（10）", "scene": "warung" },
+        { "idn": "sebelas", "zh": "十一（11）", "scene": "warung" },
+        { "idn": "seratus", "zh": "一百（100）", "scene": "warung" },
+        { "idn": "seribu", "zh": "一千（1.000）", "scene": "warung" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Dua botol air kecil.",
+    "zh": "两瓶小水。",
+    "blocks": [
+      { "text": "Dua", "role": "quantity", "roleZh": "数量：二" },
+      { "text": "botol", "role": "measure", "roleZh": "量词：瓶" },
+      { "text": "air", "role": "object", "roleZh": "东西：水" },
+      { "text": "kecil", "role": "modifier", "roleZh": "修饰：小" }
+    ],
+    "why": "先说数量，再说“瓶”，然后才是“水”；“小”放在最后。中文“两小瓶水”的语序正好相反。"
+  },
+  "lab": {
+    "kind": "numbers",
+    "title": "Mesin Harga / 价格机",
+    "note": "点数字或输入金额，听印尼语读法。注意：5.000 是 lima ribu，50.000 是 lima puluh ribu，500.000 是 lima ratus ribu。",
+    "frames": []
+  },
+  "ear": [
+    {
+      "id": "l4-ear-1",
+      "type": "listen",
+      "itemIds": ["l4-ribu", "l4-lima"],
+      "evidence": "listening",
+      "prompt": "听，选出这个价格",
+      "audio": "Lima ribu rupiah.",
+      "voice": "female",
+      "choices": [
+        { "text": "Rp5.000" },
+        { "text": "Rp50.000" },
+        { "text": "Rp500.000" }
+      ],
+      "answer": ["Rp5.000"],
+      "hint": "ribu = 千；lima = 五。",
+      "why": "lima ribu = 5 × 1.000 = 5,000。若说 lima puluh ribu 才是 50,000。"
+    },
+    {
+      "id": "l4-ear-2",
+      "type": "listen",
+      "itemIds": ["l4-ribu", "l4-dua", "l4-lima"],
+      "evidence": "listening",
+      "prompt": "听，选出这个价格",
+      "audio": "Dua puluh lima ribu.",
+      "voice": "female",
+      "choices": [
+        { "text": "Rp25.000" },
+        { "text": "Rp2.500" },
+        { "text": "Rp250.000" }
+      ],
+      "answer": ["Rp25.000"],
+      "hint": "dua puluh = 二十；再加 lima ribu。",
+      "why": "dua puluh lima ribu = 25 × 1.000 = 25,000。ribu 是最后一层单位。"
+    },
+    {
+      "id": "l4-ear-3",
+      "type": "listen",
+      "itemIds": ["l4-p-se", "l4-ribu"],
+      "evidence": "listening",
+      "prompt": "听，选出这个价格",
+      "audio": "Seratus ribu.",
+      "voice": "female",
+      "choices": [
+        { "text": "Rp100.000" },
+        { "text": "Rp10.000" },
+        { "text": "Rp1.000.000" }
+      ],
+      "answer": ["Rp100.000"],
+      "hint": "seratus = 一百；后面还有 ribu。",
+      "why": "seratus ribu = 100 × 1.000 = 100,000。sepuluh ribu 是 10,000；satu juta 是 1,000,000。"
+    },
+    {
+      "id": "l4-ear-4",
+      "type": "listen",
+      "itemIds": ["l4-p-price", "l4-berapa", "l4-harga"],
+      "evidence": "listening",
+      "prompt": "听，选出这句话在做什么",
+      "audio": "Air ini berapa harganya?",
+      "voice": "female",
+      "choices": [
+        { "text": "问这水的价格" },
+        { "text": "问这水在哪里" },
+        { "text": "问要几瓶水" }
+      ],
+      "answer": ["问这水的价格"],
+      "hint": "berapa harganya = 多少钱。",
+      "why": "berapa 问数量/价格；harganya 是“它的价格”。问地方会用 di mana。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l4-prod-1",
+      "type": "type",
+      "itemIds": ["l4-p-price", "l4-berapa", "l4-harga"],
+      "evidence": "production",
+      "prompt": "用印尼语问：这水多少钱？",
+      "answer": ["Air ini berapa harganya?", "Berapa harga air ini?"],
+      "audio": "Air ini berapa harganya?",
+      "voice": "female",
+      "hint": "Air ini + berapa harganya?",
+      "why": "Air ini 是“这水”，berapa harganya 是“多少钱”。两个说法都对。"
+    },
+    {
+      "id": "l4-prod-2",
+      "type": "type",
+      "itemIds": ["l4-p-se", "l4-ribu", "l4-lima"],
+      "evidence": "production",
+      "prompt": "用印尼语写：一万五千印尼盾。",
+      "answer": ["Lima belas ribu rupiah.", "Lima belas ribu."],
+      "audio": "Lima belas ribu rupiah.",
+      "voice": "female",
+      "hint": "belas = 十几中的“十几”；lima belas = 15。",
+      "why": "lima belas (15) + ribu = 15,000。sebelas 是 11，dua belas 是 12。"
+    },
+    {
+      "id": "l4-prod-3",
+      "type": "build",
+      "itemIds": ["l4-p-quantity", "l4-dua", "l4-botol", "l4-kecil"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：我要两瓶小水。",
+      "tokens": ["Saya", "mau", "dua", "botol", "air", "kecil"],
+      "answer": ["Saya mau dua botol air kecil."],
+      "audio": "Saya mau dua botol air kecil.",
+      "voice": "female",
+      "hint": "谁 + 想 + 数量 + 量词 + 东西 + 小。",
+      "why": "数量 + 量词 + 名词 + 修饰语；kecil 最后。不要加表示复数的 -s。"
+    },
+    {
+      "id": "l4-prod-4",
+      "type": "type",
+      "itemIds": ["l4-ribu", "l4-lima"],
+      "evidence": "production",
+      "prompt": "用印尼语写：五万。",
+      "answer": ["Lima puluh ribu.", "Lima puluh ribu rupiah."],
+      "audio": "Lima puluh ribu.",
+      "voice": "female",
+      "hint": "五万 = 50 × 1.000：lima puluh + ribu。",
+      "why": "puluh = 十；lima puluh = 50。结尾的 ribu 不能漏，否则只有 50。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l4-transfer-1",
+      "type": "respond",
+      "itemIds": ["l4-ribu", "l4-dua", "l4-lima"],
+      "evidence": "transfer",
+      "numeric": true,
+      "prompt": "换个场景：出租车司机说 Dua puluh lima ribu. 这趟多少钱？用数字写。",
+      "scenario": "出租车",
+      "audio": "Dua puluh lima ribu.",
+      "voice": "male",
+      "answer": ["25000", "25.000", "Rp25.000"],
+      "hint": "dua puluh lima = 25；ribu = 千。",
+      "why": "同样的价格表达出现在车上：25 × 1,000 = 25,000 印尼盾。"
+    }
+  ],
+  "exit": [
+    {
+      "id": "l4-exit-1",
+      "type": "build",
+      "itemIds": ["l4-p-quantity", "l4-dua", "l4-botol", "l4-kecil"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“我要两瓶小水。”",
+      "tokens": ["Saya", "mau", "dua", "botol", "air", "kecil"],
+      "answer": ["Saya mau dua botol air kecil."],
+      "audio": "Saya mau dua botol air kecil.",
+      "voice": "female",
+      "hint": "数量在量词前，kecil 在最后。",
+      "why": "这句话把数量、量词、东西和修饰语都按印尼语顺序排好了。"
+    },
+    {
+      "id": "l4-exit-2",
+      "type": "type",
+      "itemIds": ["l4-p-price", "l4-berapa", "l4-harga"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“这水多少钱？”",
+      "answer": ["Air ini berapa harganya?", "Berapa harga air ini?"],
+      "audio": "Air ini berapa harganya?",
+      "voice": "female",
+      "hint": "Air ini + berapa harganya?",
+      "why": "问价不需要选项。到小卖部，看着东西问出这一句。"
+    },
+    {
+      "id": "l4-exit-3",
+      "type": "respond",
+      "itemIds": ["l4-ribu", "l4-dua", "l4-lima"],
+      "evidence": "listening",
+      "numeric": true,
+      "prompt": "出门条：听价格，写出数字。",
+      "audio": "Dua puluh lima ribu.",
+      "voice": "female",
+      "answer": ["25000", "25.000", "Rp25.000"],
+      "hint": "dua puluh lima = 25。",
+      "why": "听到 dua puluh lima ribu，就是 25,000。"
+    }
+  ],
+  "wordFamily": null,
+  "variants": [
+    {
+      "label": "标准",
+      "text": "Air ini berapa harganya?",
+      "zh": "这水多少钱？",
+      "note": "完整、清楚，任何小卖部/市场都能用。"
+    },
+    {
+      "label": "日常口语",
+      "text": "Ini berapa, Bu?",
+      "zh": "这个多少钱，女士？",
+      "note": "手里拿着东西时很自然；Bu 是称呼，不是句子成分。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Ini berapa, Bu?",
+    "zh": "这个多少钱，女士？",
+    "use": "指着/拿着商品时的省略问法。正式一点就说 Berapa harganya?"
+  },
+  "culture": "印尼盾金额大，日常说话常省略 rupiah：lima ribu 就是 5,000。注意 ribu（千）和 juta（百万）不要混。市场可以讲价，便利店、机场和连锁店通常按标价。"
+}

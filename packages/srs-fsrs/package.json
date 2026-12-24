@@ -1,0 +1,14 @@
+{
+  "name": "@lifeos/srs-fsrs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@lifeos/learning": "0.1.0",
+    "ts-fsrs": "^6.0.1"
+  }
+}

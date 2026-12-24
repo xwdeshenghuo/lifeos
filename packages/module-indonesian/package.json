@@ -1,0 +1,23 @@
+{
+  "name": "@lifeos/module-indonesian",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@lifeos/kernel": "0.1.0",
+    "@lifeos/language-id": "0.1.0",
+    "@lifeos/learning": "0.1.0"
+  },
+  "devDependencies": {
+    "@lifeos/data": "0.1.0",
+    "@lifeos/srs-fsrs": "0.1.0"
+  }
+}

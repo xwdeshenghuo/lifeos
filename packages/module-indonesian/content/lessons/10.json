@@ -1,0 +1,650 @@
+{
+  "id": 10,
+  "slug": "ke-bandara",
+  "anchor": "bandara",
+  "place": "Bandara",
+  "placeZh": "机场",
+  "title": "Ke bandara",
+  "titleZh": "去机场",
+  "subtitle": "值机、行李、登机口和转机",
+  "minutes": 11,
+  "canDo": [
+    "在机场说目的地、出示护照和机票",
+    "说行李和航班时间",
+    "找值机柜台和登机口",
+    "问有没有转机，听懂出发/到达指示"
+  ],
+  "hook": {
+    "idn": "Penerbangan saya jam sepuluh. Check-in di loket mana?",
+    "zh": "我的航班十点。在哪里值机？"
+  },
+  "dialogue": [
+    {
+      "speaker": "Petugas",
+      "role": "机场工作人员",
+      "voice": "female",
+      "idn": "Selamat pagi. Mau ke mana?",
+      "zh": "早上好。去哪里？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Saya mau ke Jakarta. Ini paspor saya.",
+      "zh": "我要去雅加达。这是我的护照。"
+    },
+    {
+      "speaker": "Petugas",
+      "role": "机场工作人员",
+      "voice": "female",
+      "idn": "Penerbangan jam berapa?",
+      "zh": "航班几点？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Jam sepuluh.",
+      "zh": "十点。"
+    },
+    {
+      "speaker": "Petugas",
+      "role": "机场工作人员",
+      "voice": "female",
+      "idn": "Ada bagasi?",
+      "zh": "有行李吗？"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Ada. Satu koper.",
+      "zh": "有。一件行李箱。"
+    },
+    {
+      "speaker": "Petugas",
+      "role": "机场工作人员",
+      "voice": "female",
+      "idn": "Baik. Gerbang keberangkatan di lantai dua. Boarding jam sembilan tiga puluh.",
+      "zh": "好。登机口在二楼。九点半登机。"
+    },
+    {
+      "speaker": "Sari",
+      "role": "乘客",
+      "voice": "female",
+      "idn": "Terima kasih. Ada transit?",
+      "zh": "谢谢。有转机吗？"
+    },
+    {
+      "speaker": "Petugas",
+      "role": "机场工作人员",
+      "voice": "female",
+      "idn": "Tidak, langsung ke Jakarta.",
+      "zh": "没有，直飞雅加达。"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "l10-bandara",
+      "idn": "bandara",
+      "zh": "机场",
+      "kind": "word",
+      "group": "place",
+      "note": "bandara = bandar udara。Ke bandara = 去机场；di bandara = 在机场。",
+      "contexts": [
+        { "idn": "Saya mau ke bandara.", "zh": "我要去机场。", "scene": "bandara" },
+        { "idn": "Taksi di depan bandara.", "zh": "出租车在机场前面。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-pesawat",
+      "idn": "pesawat",
+      "zh": "飞机",
+      "kind": "word",
+      "group": "thing",
+      "note": "pesawat = 飞机；pesawat terbang 也是“飞机”。",
+      "contexts": [
+        { "idn": "Pesawat itu besar.", "zh": "那架飞机很大。", "scene": "bandara" },
+        { "idn": "Saya lihat pesawat.", "zh": "我看见飞机。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-terbang",
+      "idn": "terbang",
+      "zh": "飞",
+      "kind": "word",
+      "group": "action",
+      "note": "terbang = 飞；penerbangan = 航班。",
+      "contexts": [
+        { "idn": "Pesawat terbang ke Jakarta.", "zh": "飞机飞往雅加达。", "scene": "bandara" },
+        { "idn": "Saya mau terbang besok.", "zh": "我想明天飞。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-penerbangan",
+      "idn": "penerbangan",
+      "zh": "航班",
+      "kind": "word",
+      "group": "thing",
+      "note": "Penerbangan saya jam sepuluh. = 我的航班十点。Boarding jam sembilan tiga puluh. = 九点半登机；boarding 是英语借词。",
+      "contexts": [
+        { "idn": "Penerbangan saya jam sepuluh.", "zh": "我的航班十点。", "scene": "bandara" },
+        { "idn": "Penerbangan ke Jakarta jam berapa?", "zh": "去雅加达的航班几点？", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-berangkat",
+      "idn": "berangkat",
+      "zh": "出发",
+      "kind": "word",
+      "group": "action",
+      "note": "berangkat = 出发；keberangkatan = 出发/离港。",
+      "contexts": [
+        { "idn": "Pesawat berangkat jam sepuluh.", "zh": "飞机十点出发。", "scene": "bandara" },
+        { "idn": "Saya berangkat besok pagi.", "zh": "我明天早上出发。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-keberangkatan",
+      "idn": "keberangkatan",
+      "zh": "出发；离港",
+      "kind": "word",
+      "group": "place",
+      "note": "Gerbang keberangkatan = 登机口；Lantai keberangkatan = 出发层。",
+      "contexts": [
+        { "idn": "Gerbang keberangkatan di lantai dua.", "zh": "登机口在二楼。", "scene": "bandara" },
+        { "idn": "Keberangkatan jam sepuluh.", "zh": "十点出发。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-kedatangan",
+      "idn": "kedatangan",
+      "zh": "到达；抵达",
+      "kind": "word",
+      "group": "place",
+      "note": "kedatangan 和 keberangkatan 相对；Lantai kedatangan = 到达层。",
+      "contexts": [
+        { "idn": "Kedatangan di lantai satu.", "zh": "到达在一楼。", "scene": "bandara" },
+        { "idn": "Loket kedatangan di sebelah kiri.", "zh": "到达柜台在左边。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-check-in",
+      "idn": "check-in",
+      "zh": "值机",
+      "kind": "word",
+      "note": "loket check-in = 值机柜台；check-in di loket mana? = 在哪个柜台值机？",
+      "contexts": [
+        { "idn": "Check-in di loket mana?", "zh": "在哪个柜台值机？", "scene": "bandara" },
+        { "idn": "Loket check-in di sebelah kiri.", "zh": "值机柜台在左边。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-paspor",
+      "idn": "paspor",
+      "zh": "护照",
+      "kind": "word",
+      "group": "thing",
+      "note": "Ini paspor saya. = 这是我的护照。",
+      "contexts": [
+        { "idn": "Ini paspor saya.", "zh": "这是我的护照。", "scene": "bandara" },
+        { "idn": "Paspor ada di tas.", "zh": "护照在包里。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-tiket",
+      "idn": "tiket",
+      "zh": "票；机票",
+      "kind": "word",
+      "group": "thing",
+      "note": "tiket pesawat = 机票；tiket 也可以指车票。",
+      "contexts": [
+        { "idn": "Ini tiket saya.", "zh": "这是我的票。", "scene": "bandara" },
+        { "idn": "Tiket pesawat ada di mana?", "zh": "机票在哪里？", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-bagasi",
+      "idn": "bagasi",
+      "zh": "行李",
+      "kind": "word",
+      "group": "thing",
+      "note": "Ada bagasi? = 有行李吗？Berapa bagasi? = 几件行李？",
+      "contexts": [
+        { "idn": "Ada bagasi?", "zh": "有行李吗？", "scene": "bandara" },
+        { "idn": "Bagasi saya satu.", "zh": "我有一件行李。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-koper",
+      "idn": "koper",
+      "zh": "行李箱",
+      "kind": "word",
+      "group": "thing",
+      "note": "koper 是行李箱；tas 是包。",
+      "contexts": [
+        { "idn": "Koper ini.", "zh": "这个行李箱。", "scene": "bandara" },
+        { "idn": "Koper saya besar.", "zh": "我的行李箱很大。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-gerbang",
+      "idn": "gerbang",
+      "zh": "门；登机口",
+      "kind": "word",
+      "group": "place",
+      "note": "gerbang keberangkatan = 登机口；gerbang kedatangan = 到达口。",
+      "contexts": [
+        { "idn": "Gerbang keberangkatan di lantai dua.", "zh": "登机口在二楼。", "scene": "bandara" },
+        { "idn": "Gerbang ada di sebelah kanan.", "zh": "登机口在右边。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-transit",
+      "idn": "transit",
+      "zh": "转机",
+      "kind": "word",
+      "note": "Ada transit? = 有转机吗？Tidak ada transit = 没有转机。",
+      "contexts": [
+        { "idn": "Ada transit?", "zh": "有转机吗？", "scene": "bandara" },
+        { "idn": "Saya transit di Jakarta.", "zh": "我在雅加达转机。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-langsung",
+      "idn": "langsung",
+      "zh": "直接；直飞",
+      "kind": "word",
+      "note": "langsung ke Jakarta = 直飞雅加达。",
+      "contexts": [
+        { "idn": "Langsung ke Jakarta.", "zh": "直飞雅加达。", "scene": "bandara" },
+        { "idn": "Penerbangan ini langsung.", "zh": "这班航班是直飞的。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    },
+    {
+      "id": "l10-ada",
+      "idn": "ada",
+      "zh": "有；存在",
+      "kind": "word",
+      "note": "Ada + 名词？= 有……吗？Tidak ada = 没有。",
+      "contexts": [
+        { "idn": "Ada bagasi?", "zh": "有行李吗？", "scene": "bandara" },
+        { "idn": "Tidak ada transit.", "zh": "没有转机。", "scene": "bandara" }
+      ],
+      "tags": ["core"]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "l10-p-exist",
+      "label": "有 / 没有",
+      "pattern": "Ada + [N]? / Ada + [N] / Tidak ada + [N]",
+      "zh": "有……吗？ / 有…… / 没有……",
+      "explain": "ada 表示“有/存在”。问有没有东西直接 Ada + 名词；回答 Ada 或 Tidak ada，不需要加“是”。",
+      "examples": [
+        { "idn": "Ada bagasi?", "zh": "有行李吗？", "scene": "bandara" },
+        { "idn": "Ada taksi di depan?", "zh": "前面有出租车吗？", "scene": "bandara" },
+        { "idn": "Tidak ada transit.", "zh": "没有转机。", "scene": "bandara" }
+      ]
+    },
+    {
+      "id": "l10-p-flight",
+      "label": "航班时间",
+      "pattern": "[Penerbangan] + [S] + jam + [angka]",
+      "zh": "……的航班……点",
+      "explain": "印尼语说 Penerbangan saya jam sepuluh。不需要系动词；航班、时间、目的地按顺序放。",
+      "examples": [
+        { "idn": "Penerbangan saya jam sepuluh.", "zh": "我的航班十点。", "scene": "bandara" },
+        { "idn": "Penerbangan ke Jakarta jam sembilan.", "zh": "去雅加达的航班九点。", "scene": "bandara" },
+        { "idn": "Penerbangan ini dari mana?", "zh": "这班航班从哪里来？", "scene": "bandara" }
+      ]
+    },
+    {
+      "id": "l10-p-terminal",
+      "label": "出发 / 到达",
+      "pattern": "[keberangkatan/kedatangan] + di + [tempat]",
+      "zh": "出发/到达在……",
+      "explain": "keberangkatan = 出发/离港，kedatangan = 到达；地点用 di + 地方。Gerbang keberangkatan di lantai dua.",
+      "examples": [
+        { "idn": "Gerbang keberangkatan di lantai dua.", "zh": "登机口在二楼。", "scene": "bandara" },
+        { "idn": "Kedatangan di lantai satu.", "zh": "到达在一楼。", "scene": "bandara" },
+        { "idn": "Loket check-in di sebelah kiri.", "zh": "值机柜台在左边。", "scene": "bandara" }
+      ]
+    }
+  ],
+  "bongkar": {
+    "sentence": "Gerbang keberangkatan di lantai dua.",
+    "zh": "登机口在二楼。",
+    "blocks": [
+      { "text": "Gerbang", "role": "subject", "roleZh": "什么：门/闸口" },
+      { "text": "keberangkatan", "role": "modifier", "roleZh": "出发" },
+      { "text": "di", "role": "prep", "roleZh": "在" },
+      { "text": "lantai", "role": "place", "roleZh": "楼层" },
+      { "text": "dua", "role": "modifier", "roleZh": "二" }
+    ],
+    "why": "gerbang keberangkatan = 登机口，修饰语放在 gerbang 后；地点用 di + lantai dua。keberangkatan 和 kedatangan 是一对。"
+  },
+  "lab": {
+    "kind": "slots",
+    "title": "航班、行李和登机口",
+    "note": "换航班时间、换有没有东西、换出发/到达楼层。注意 Ada 和 di 的位置。",
+    "frames": [
+      {
+        "id": "l10-frame-flight",
+        "slots": [
+          { "key": "penerbangan", "label": "航班", "fixed": "Penerbangan" },
+          { "key": "saya", "label": "我的", "fixed": "saya" },
+          { "key": "jam", "label": "点", "fixed": "jam" },
+          {
+            "key": "hour",
+            "label": "几点",
+            "options": [
+              { "idn": "sembilan", "zh": "九" },
+              { "idn": "sepuluh", "zh": "十" },
+              { "idn": "sebelas", "zh": "十一" }
+            ]
+          }
+        ],
+        "zhTemplate": "我的航班{hour}点"
+      },
+      {
+        "id": "l10-frame-exist",
+        "slots": [
+          { "key": "ada", "label": "有", "fixed": "Ada" },
+          {
+            "key": "thing",
+            "label": "什么",
+            "options": [
+              { "idn": "bagasi", "zh": "行李" },
+              { "idn": "tiket", "zh": "机票" },
+              { "idn": "koper", "zh": "行李箱" }
+            ]
+          }
+        ],
+        "zhTemplate": "有{thing}吗？"
+      },
+      {
+        "id": "l10-frame-gate",
+        "slots": [
+          { "key": "gerbang", "label": "口", "fixed": "Gerbang" },
+          {
+            "key": "type",
+            "label": "出发/到达",
+            "options": [
+              { "idn": "keberangkatan", "zh": "出发" },
+              { "idn": "kedatangan", "zh": "到达" }
+            ]
+          },
+          { "key": "di", "label": "在", "fixed": "di" },
+          { "key": "lantai", "label": "楼层", "fixed": "lantai" },
+          {
+            "key": "floor",
+            "label": "几楼",
+            "options": [
+              { "idn": "satu", "zh": "一" },
+              { "idn": "dua", "zh": "二" },
+              { "idn": "tiga", "zh": "三" }
+            ]
+          }
+        ],
+        "zhTemplate": "{type}口在{floor}楼"
+      }
+    ]
+  },
+  "ear": [
+    {
+      "id": "l10-ear-1",
+      "type": "listen",
+      "itemIds": ["l10-penerbangan", "l10-p-flight"],
+      "evidence": "listening",
+      "prompt": "听，航班几点？",
+      "audio": "Penerbangan saya jam sepuluh.",
+      "voice": "female",
+      "choices": [
+        { "text": "十点" },
+        { "text": "九点" },
+        { "text": "十二点" }
+      ],
+      "answer": ["十点"],
+      "hint": "sepuluh = 十。",
+      "why": "Penerbangan saya jam sepuluh. = 我的航班十点。"
+    },
+    {
+      "id": "l10-ear-2",
+      "type": "listen",
+      "itemIds": ["l10-ada", "l10-koper", "l10-bagasi"],
+      "evidence": "listening",
+      "prompt": "听，有几件行李？",
+      "audio": "Ada satu koper.",
+      "voice": "female",
+      "choices": [
+        { "text": "有一件行李" },
+        { "text": "没有行李" },
+        { "text": "有两件行李" }
+      ],
+      "answer": ["有一件行李"],
+      "hint": "satu = 一；koper = 行李箱。",
+      "why": "Ada satu koper. = 有一个行李箱/一件行李。"
+    },
+    {
+      "id": "l10-ear-3",
+      "type": "listen",
+      "itemIds": ["l10-gerbang", "l10-keberangkatan", "l6-lantai"],
+      "evidence": "listening",
+      "prompt": "听，登机口在哪里？",
+      "audio": "Gerbang keberangkatan di lantai dua.",
+      "voice": "female",
+      "choices": [
+        { "text": "二楼" },
+        { "text": "一楼" },
+        { "text": "三楼" }
+      ],
+      "answer": ["二楼"],
+      "hint": "lantai dua = 二楼。",
+      "why": "di lantai dua = 在二楼。"
+    },
+    {
+      "id": "l10-ear-4",
+      "type": "listen",
+      "itemIds": ["l10-transit", "l10-langsung", "l10-ada"],
+      "evidence": "listening",
+      "prompt": "听，有转机吗？",
+      "audio": "Tidak, langsung ke Jakarta.",
+      "voice": "female",
+      "choices": [
+        { "text": "没有，直飞雅加达" },
+        { "text": "有，在雅加达转机" },
+        { "text": "有，在登机口转机" }
+      ],
+      "answer": ["没有，直飞雅加达"],
+      "hint": "tidak = 没有；langsung = 直飞。",
+      "why": "Tidak, langsung ke Jakarta. 表示没有转机，直飞雅加达。"
+    }
+  ],
+  "produce": [
+    {
+      "id": "l10-prod-1",
+      "type": "type",
+      "itemIds": ["l10-p-exist", "l10-ada", "l10-bagasi"],
+      "evidence": "production",
+      "prompt": "用印尼语问：有行李吗？",
+      "answer": ["Ada bagasi?"],
+      "audio": "Ada bagasi?",
+      "voice": "female",
+      "hint": "Ada + bagasi?",
+      "why": "问有没有东西直接用 Ada + 名词。"
+    },
+    {
+      "id": "l10-prod-2",
+      "type": "type",
+      "itemIds": ["l10-p-flight", "l10-penerbangan"],
+      "evidence": "production",
+      "prompt": "用印尼语写：我的航班十点。",
+      "answer": ["Penerbangan saya jam sepuluh."],
+      "audio": "Penerbangan saya jam sepuluh.",
+      "voice": "female",
+      "hint": "Penerbangan + saya + jam sepuluh。",
+      "why": "不需要系动词；penerbangan saya = 我的航班。"
+    },
+    {
+      "id": "l10-prod-3",
+      "type": "build",
+      "itemIds": ["l10-p-terminal", "l10-gerbang", "l10-keberangkatan"],
+      "evidence": "production",
+      "prompt": "把词块排成一句话：登机口在二楼。",
+      "tokens": ["Gerbang", "keberangkatan", "di", "lantai", "dua"],
+      "answer": ["Gerbang keberangkatan di lantai dua."],
+      "audio": "Gerbang keberangkatan di lantai dua.",
+      "voice": "female",
+      "hint": "Gerbang + keberangkatan + di + lantai + dua。",
+      "why": "gerbang keberangkatan = 登机口；二楼是 lantai dua。"
+    },
+    {
+      "id": "l10-prod-4",
+      "type": "type",
+      "itemIds": ["l10-p-exist", "l10-ada", "l10-langsung"],
+      "evidence": "production",
+      "prompt": "用印尼语写：没有，直飞雅加达。",
+      "answer": ["Tidak, langsung ke Jakarta."],
+      "audio": "Tidak, langsung ke Jakarta.",
+      "voice": "female",
+      "hint": "Tidak + langsung + ke Jakarta。",
+      "why": "Tidak 可单独否定；langsung ke Jakarta 表示直飞。"
+    },
+    {
+      "id": "l10-prod-5",
+      "type": "type",
+      "itemIds": ["l10-check-in", "l6-p-position", "l6-loket"],
+      "evidence": "production",
+      "prompt": "用印尼语问：值机柜台在哪里？",
+      "answer": ["Loket check-in di mana?", "Di mana loket check-in?"],
+      "audio": "Loket check-in di mana?",
+      "voice": "female",
+      "hint": "Loket check-in + di mana?",
+      "why": "第 6 课的 di mana 可以直接用来找值机柜台。"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "l10-transfer-1",
+      "type": "respond",
+      "itemIds": ["l10-p-exist", "l10-ada", "l10-transit", "l3-ke"],
+      "evidence": "transfer",
+      "prompt": "换个场景：在值机柜台，工作人员问 Mau ke mana? 你回答去雅加达，并问有没有转机。",
+      "scenario": "值机柜台",
+      "answer": ["Saya mau ke Jakarta. Ada transit?"],
+      "audio": "Saya mau ke Jakarta. Ada transit?",
+      "voice": "female",
+      "hint": "Saya mau ke Jakarta. + Ada transit?",
+      "why": "目的地用 ke + 地名；有没有转机用 Ada transit? "
+    }
+  ],
+  "exit": [
+    {
+      "id": "l10-exit-1",
+      "type": "type",
+      "itemIds": ["l10-p-exist", "l10-ada", "l10-bagasi"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“有行李吗？”",
+      "answer": ["Ada bagasi?"],
+      "audio": "Ada bagasi?",
+      "voice": "female",
+      "hint": "Ada + bagasi?",
+      "why": "问有没有东西用 Ada + 名词？"
+    },
+    {
+      "id": "l10-exit-2",
+      "type": "build",
+      "itemIds": ["l10-p-flight", "l10-penerbangan"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：把词块组成“我的航班十点。”",
+      "tokens": ["Penerbangan", "saya", "jam", "sepuluh"],
+      "answer": ["Penerbangan saya jam sepuluh."],
+      "audio": "Penerbangan saya jam sepuluh.",
+      "voice": "female",
+      "hint": "Penerbangan + saya + jam + sepuluh。",
+      "why": "航班时间不需要系动词。"
+    },
+    {
+      "id": "l10-exit-3",
+      "type": "type",
+      "itemIds": ["l10-p-terminal", "l10-gerbang", "l10-keberangkatan"],
+      "evidence": "production",
+      "gate": true,
+      "prompt": "出门条：不看选项，写出“登机口在二楼。”",
+      "answer": ["Gerbang keberangkatan di lantai dua."],
+      "audio": "Gerbang keberangkatan di lantai dua.",
+      "voice": "female",
+      "hint": "Gerbang keberangkatan + di + lantai dua。",
+      "why": "登机口是 gerbang keberangkatan；楼层数字放在 lantai 后。"
+    }
+  ],
+  "wordFamily": {
+    "root": "terbang",
+    "rootZh": "飞",
+    "intro": "terbang 是“飞”；penerbangan 是“航班”，penerbang 是“飞行员”。先认这些和机场直接相关的形式。",
+    "forms": [
+      {
+        "form": "terbang",
+        "zh": "飞",
+        "process": "词根",
+        "example": "Pesawat terbang ke Jakarta.",
+        "exampleZh": "飞机飞往雅加达。",
+        "tag": "词根"
+      },
+      {
+        "form": "penerbangan",
+        "zh": "航班",
+        "process": "peN- + terbang + -an",
+        "example": "Penerbangan saya jam sepuluh.",
+        "exampleZh": "我的航班十点。",
+        "tag": "名词"
+      },
+      {
+        "form": "penerbang",
+        "zh": "飞行员",
+        "process": "peN- + terbang",
+        "example": "Penerbang itu dari Jakarta.",
+        "exampleZh": "那位飞行员来自雅加达。",
+        "tag": "人"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "label": "标准",
+      "text": "Penerbangan saya jam sepuluh.",
+      "zh": "我的航班十点。",
+      "note": "完整、标准；机场里最常用。"
+    },
+    {
+      "label": "日常口语",
+      "text": "Pesawat saya jam sepuluh.",
+      "zh": "我的飞机十点。",
+      "note": "口语里有时用 pesawat 代指航班；check-in 也保留英语借词形式。"
+    }
+  ],
+  "streetNote": {
+    "spoken": "Ada bagasi?",
+    "zh": "有行李吗？",
+    "use": "值机时工作人员常问 Ada bagasi? 或 Berapa bagasi?；回答 Satu koper 或 Tidak ada。"
+  },
+  "culture": "机场指示：Keberangkatan = 出发/离港；Kedatangan = 到达；Gerbang = 登机口；Transit = 转机；直飞 = langsung。值机时说 ke + 目的地，例如 Saya mau ke Jakarta。"
+}
